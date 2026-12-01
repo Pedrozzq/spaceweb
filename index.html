@@ -1579,7 +1579,8 @@
         .sp-dica-x:hover { background: rgba(255,255,255,.16); color: #fff; }
         .sp-dica.sp-saindo { animation: spDicaSai .3s ease forwards; }
         @keyframes spDicaSai { to { opacity: 0; transform: translateY(-6px) scale(.98); } }
-        .sp-dica-ic { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #fff; font-size: 18px; }
+        .sp-dica-ic { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--sp-cor, rgba(255,255,255,.1)); color: #fff; font-size: 18px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+        .sp-dica-acao i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--sp-cor, #111); color: #fff; font-size: 14px; }
         .sp-dica-passo { display: block; color: rgba(255,255,255,.5); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
         .sp-dica-tit { display: block; color: #fff; font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
         .sp-dica-txt { margin: 9px 0 0; color: rgba(255,255,255,.74); font-size: 13.5px; line-height: 1.45; }
@@ -2809,11 +2810,11 @@
                     </div>
                     <div class="flex flex-col gap-2 md:gap-3 w-full">
                         <div class="sp-cfg" id="sp-cfg">
-                            <label class="sp-row sp-anim" style="--i:1" for="sp-site">
+                            <div class="sp-row sp-anim" style="--i:1">
                                 <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" decoding="async"></span>
                                 <span class="sp-txt"><em class="sp-val">R$ 597</em><b>Site Profissional</b><span class="sp-beneficio">Sua marca em destaque, com domínio próprio.</span></span>
                                 <span class="sp-tog"><input id="sp-site" data-item="site" type="checkbox" role="switch" checked aria-label="Incluir site por R$ 597"><i></i></span>
-                            </label>
+                            </div>
                             <div class="sp-row sp-anim" style="--i:2">
                                 <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" decoding="async"></div>
                                 <div class="sp-txt"><em class="sp-val">R$ 35 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora.</span></div>
@@ -2841,11 +2842,11 @@
                                         <button type="button" data-passo="1" data-alvo="sp-g" aria-label="Adicionar uma tag"><i class="ph ph-plus"></i></button>
                                 </div>
                             </div>
-                            <label class="sp-row sp-anim" style="--i:5" for="sp-crm">
+                            <div class="sp-row sp-anim" style="--i:5">
                                 <span class="sp-thumb sp-thumb-ic"><i class="ph ph-users-three" aria-hidden="true"></i></span>
                                 <span class="sp-txt"><em class="sp-val">R$ 89,90/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Controle e gestão de clientes e vendas</span></span>
                                 <span class="sp-tog"><input id="sp-crm" data-item="crm" type="checkbox" role="switch" aria-label="Incluir CRM: 1º mês de R$ 89,90 junto com o pedido"><i></i></span>
-                            </label>
+                            </div>
                             <a class="sp-oque sp-anim" style="--i:5" id="sp-oque" href="crm.html">O que é CRM?<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                             <div class="sp-total sp-anim" style="--i:6">
                                 <div><span class="sp-rot">Total</span><span class="sp-det" id="sp-det">Site Profissional</span></div>
@@ -2886,7 +2887,7 @@
                 <div id="card-inner-flip" class="w-full h-full relative preserve-3d">
 
                     <div id="hero-3d-card-bg" class="absolute inset-0 rounded-[1.25rem] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.55)] overflow-hidden backface-hidden bg-black">
-                        <img id="hero-3d-card-img" src="cartoes/prime-perfumes-v2.png" alt="Cartão NFC produzido pela Saturno" class="absolute inset-0 w-full h-full object-cover" decoding="async">
+                        <img id="hero-3d-card-img" src="cartoes/terapya.png" alt="Cartão NFC produzido pela Saturno" class="absolute inset-0 w-full h-full object-cover" decoding="async">
                     </div>
                 </div>
                 
@@ -3097,11 +3098,11 @@
 
                 <!-- MONTADOR NA PÁGINA: usa os mesmos valores do montador em popup -->
                 <div class="sp-cfg sps-cfg" id="sps-cfg">
-                    <label class="sp-row" for="sps-site">
+                    <div class="sp-row">
                         <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" loading="lazy" decoding="async"></span>
                         <span class="sp-txt"><em class="sp-val">R$ 597</em><b>Site Profissional</b><span class="sp-beneficio">Sua marca em destaque, com domínio próprio.</span></span>
                         <span class="sp-tog"><input id="sps-site" data-item="site" type="checkbox" role="switch" checked aria-label="Incluir site por R$ 597"><i></i></span>
-                    </label>
+                    </div>
                     <div class="sp-row">
                         <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" loading="lazy" decoding="async"></div>
                         <div class="sp-txt"><em class="sp-val">R$ 35 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora.</span></div>
@@ -3129,11 +3130,11 @@
                             <button type="button" data-passo="1" data-alvo="sp-g" aria-label="Adicionar uma tag"><i class="ph ph-plus"></i></button>
                         </div>
                     </div>
-                    <label class="sp-row" for="sps-crm">
+                    <div class="sp-row">
                         <span class="sp-thumb sp-thumb-ic"><i class="ph ph-users-three" aria-hidden="true"></i></span>
                         <span class="sp-txt"><em class="sp-val">R$ 89,90/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Controle e gestão de clientes e vendas</span></span>
                         <span class="sp-tog"><input id="sps-crm" data-item="crm" type="checkbox" role="switch" aria-label="Incluir CRM: 1º mês de R$ 89,90 junto com o pedido"><i></i></span>
-                    </label>
+                    </div>
                     <a class="sp-oque" href="crm.html">O que é CRM?<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                     <div class="sp-total">
                         <div><span class="sp-rot">Total</span><span class="sp-det" id="sps-det">Site Profissional</span></div>
@@ -3983,23 +3984,20 @@
                 });
             }
             // ---------- guia: explica cada item só quando a pessoa toca nele ----------
-            // Balão de conversa acima do item tocado. Cada item explica uma vez só (fica salvo no
-            // navegador); o X fecha. O item tocado não sai do lugar (a rolagem compensa o balão).
+            // Balão de conversa acima do item tocado, toda vez que a pessoa toca num item; o X fecha.
+            // O item tocado não sai do lugar (a rolagem compensa o balão).
             (function () {
                 var cfg = document.getElementById('sp-cfg');
                 if (!cfg) return;
-                var VISTOS = 'saturno_guia_itens_vistos';
-                var vistos = {};
-                try { vistos = JSON.parse(localStorage.getItem(VISTOS) || '{}') || {}; } catch (e) {}
                 var linhas = [].slice.call(cfg.querySelectorAll(':scope > .sp-row')).concat([cfg.querySelector(':scope > .sp-total')]).filter(Boolean);
-                // [ícone, título, o que é, o que fazer, ícone da ação, controle que a mão toca]
+                // [ícone, título, o que é, o que fazer, ícone da ação, controle que a mão toca, cor do ícone]
                 var ITENS = [
-                    ['ph-globe', 'Site Profissional', 'A página da sua empresa, com domínio próprio, fotos e botões de contato.', 'Já vem incluído. Toque na chave para tirar ou colocar.', 'ph-toggle-right', '.sp-tog'],
-                    ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app.', 'Toque no + para adicionar cartões.', 'ph-plus-circle', '[data-passo="1"]'],
-                    ['ph-instagram-logo', 'Chaveiro Instagram', 'Aproximou, abre o Instagram da sua empresa para o cliente seguir.', 'Toque no + para adicionar chaveiros.', 'ph-plus-circle', '[data-passo="1"]'],
-                    ['ph-star', 'Tag Google', 'Fica no balcão: o cliente encosta o celular e já avalia sua empresa no Google.', 'Toque no + para adicionar tags.', 'ph-plus-circle', '[data-passo="1"]'],
-                    ['ph-users-three', 'CRM', 'Organiza seus clientes, conversas e vendas num só lugar, por R$ 89,90/mês.', 'Ligue a chave se quiser incluir.', 'ph-toggle-right', '.sp-tog'],
-                    ['ph-check-circle', 'Total do pedido', 'O valor atualiza na hora conforme você escolhe. 4x sem juros e frete grátis.', 'Toque em “Fazer meu pedido” para finalizar.', 'ph-hand-tap', '#sp-pedir']
+                    ['ph-globe', 'Site Profissional', 'A página da sua empresa, com domínio próprio, fotos e botões de contato.', 'Já vem incluído. Toque na chave para tirar ou colocar.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#4da3ff,#0a64e0)'],
+                    ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app.', 'Toque no + para adicionar cartões.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(145deg,#ffd84d,#f29a0b)'],
+                    ['ph-instagram-logo', 'Chaveiro Instagram', 'Aproximou, abre o Instagram da sua empresa para o cliente seguir.', 'Toque no + para adicionar chaveiros.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(45deg,#f9a83a,#e1306c 55%,#8a3ab9)'],
+                    ['ph-star', 'Tag Google', 'Fica no balcão: o cliente encosta o celular e já avalia sua empresa no Google.', 'Toque no + para adicionar tags.', 'ph-plus-circle', '[data-passo="1"]', 'conic-gradient(from 200deg,#4285f4,#34a853,#fbbc05,#ea4335,#4285f4)'],
+                    ['ph-users-three', 'CRM', 'Organiza seus clientes, conversas e vendas num só lugar, por R$ 89,90/mês.', 'Ligue a chave se quiser incluir.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#c77dff,#7b2cbf)'],
+                    ['ph-check-circle', 'Total do pedido', 'O valor atualiza na hora conforme você escolhe. 4x sem juros e frete grátis.', 'Toque em “Fazer meu pedido” para finalizar.', 'ph-hand-tap', '#sp-pedir', 'linear-gradient(145deg,#4be37a,#16a34a)']
                 ];
                 var n = Math.min(linhas.length, ITENS.length);
                 var dica = document.createElement('div');
@@ -4009,7 +4007,6 @@
                 mao.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5V9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.9-2.6l-3-4.4a1.6 1.6 0 0 1 2.4-2.1L9 15V2.5Z"/></svg>';
                 var atual = -1, tMao = null;
 
-                function salvar() { try { localStorage.setItem(VISTOS, JSON.stringify(vistos)); } catch (e) {} }
                 function tirarFoco() { linhas.forEach(function (x) { x.classList.remove('sp-foco'); }); clearTimeout(tMao); mao.remove(); }
                 function fechar() {
                     if (atual < 0) return;
@@ -4029,8 +4026,9 @@
                 function abrir(k) {
                     var I = ITENS[k], l = linhas[k], antes = l.getBoundingClientRect().top;
                     tirarFoco();
-                    atual = k; vistos[k] = 1; salvar();
+                    atual = k;
                     l.classList.add('sp-foco');
+                    dica.style.setProperty('--sp-cor', I[6] || 'rgba(255,255,255,.1)');
                     dica.innerHTML =
                         '<div class="sp-dica-topo"><span class="sp-dica-ic"><i class="ph ' + I[0] + '" aria-hidden="true"></i></span>' +
                             '<span class="sp-dica-tit">' + I[1] + '</span>' +
@@ -4047,7 +4045,6 @@
                     if (k >= n) return;
                     l.addEventListener('click', function () {
                         if (k === atual) return;          // já aberto: deixa a pessoa usar o item à vontade
-                        if (vistos[k]) { if (atual >= 0) fechar(); return; }   // já explicado antes
                         abrir(k);
                     });
                 });
@@ -4399,18 +4396,20 @@
         // --- 6. CARTÃO 3D INTERATIVO (Lógica Importada) ---
         // --- Cartão 3D do topo: alterna entre os cartões já produzidos (mesma animação de giro) ---
         const heroCards = [
-            // cartões mais recentes primeiro
+            // primeiro, nesta ordem: Terapya, Botânico, Maia Produtor, Vênus, Kidestino, PorElas
+            'cartoes/terapya.png',
+            'img/botanico.png',
+            'cartoes/maia.png',
+            'cartoes/venus.png',
+            'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png',
+            'cartoes/8.png',
+            // depois, os demais cartões (JP Joias e OuroPack saíram)
             'cartoes/prime-perfumes-v2.png',
             'cartoes/zoo-tabacaria.png',
-            'cartoes/terapya.png',
-            'cartoes/maia.png',
             'cartoes/forma.png',
-            'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png',
             'cartoes/dddddd.png',
             'cartoes/panoramaaa.png',
             'cartoes/carolfariaa.png',
-            'cartoes/venus.png',
-            'cartoes/8.png',
             'cartoes/3.png'
         ];
         heroCards.forEach(src => { const i = new Image(); i.src = src; });
@@ -4420,7 +4419,11 @@
 
         if (cardInner && cardImg) {
             let heroCardIndex = 0;
-            setInterval(() => {
+            // só começa a alternar quando o cartão aparece na tela (e pausa quando sai),
+            // para a pessoa ver a sequência desde o primeiro cartão ao chegar na seção
+            let cartaoNaTela = false, girando = null;
+            function trocarCartao() {
+                if (!cartaoNaTela) return;
                 if (document.body.classList.contains('popup-aberto')) return;   // popup aberto: cartão parado
                 // Fase 1: Inicia o giro
                 cardInner.style.transition = 'transform 0.4s ease-in, filter 0.4s ease-in';
@@ -4442,7 +4445,14 @@
                     cardInner.style.transform = 'rotateY(0deg) scale(1)';
                     cardInner.style.filter = 'brightness(1)';
                 }, 400);
-            }, 3000);
+            }
+            const alvoCartao = document.getElementById('card-3d-wrapper') || cardInner;
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((es) => {
+                    cartaoNaTela = es[0].isIntersecting;
+                    if (cartaoNaTela && !girando) girando = setInterval(trocarCartao, 3000);   // 1ª troca 3 s depois de chegar
+                }, { threshold: 0.5 }).observe(alvoCartao);
+            } else { cartaoNaTela = true; girando = setInterval(trocarCartao, 3000); }
         }
 
         // --- MARQUEE DO PORTFÓLIO (mobile): pausa a animação ao tocar/segurar um card ---
@@ -4868,6 +4878,10 @@
         .orb-op-pg{border-color:#1d1d1f;background:#1d1d1f;color:#fff}
         .orb-op-pg:hover{border-color:#000;background:#000}
         .orb-op-pg small{color:#c7c7cc}
+        /* "Realizar pedido pelo WhatsApp": ícone e borda verdes */
+        #orbZap{border:1.5px solid #25D366}
+        #orbZap:hover{border-color:#1ebe5a;background:#f1fcf5}
+        #orbZap i{color:#25D366}
         .orb-card.m-resultado .orb-res-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:15.5px;font-weight:600;text-decoration:none}
         .orb-falha.on{display:block;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#fff1f0;color:#b3261e;font-size:13.5px;line-height:1.35}
         .orb-volta{align-items:center;gap:5px;margin:12px auto 0;padding:6px 10px;border:0;background:none;color:#6e6e73;font:inherit;font-size:13.5px;cursor:pointer}
@@ -4896,7 +4910,7 @@
             </div>
             <div class="orb-esc orb-in d2" id="orbEsc">
                 <button type="button" class="orb-op orb-op-pg" id="orbPagar"><i class="ph ph-credit-card" aria-hidden="true"></i><span><b>Realizar pagamento pelo site</b><small>4x sem juros no cartão ou Pix</small></span></button>
-                <button type="button" class="orb-op" id="orbZap"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span><b>Continuar para o WhatsApp</b><small>Fale com a gente antes de pagar</small></span></button>
+                <button type="button" class="orb-op" id="orbZap"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span><b>Realizar pedido pelo WhatsApp</b><small>Fale com a gente antes de pagar</small></span></button>
             </div>
             <a class="orb-res-btn orb-in d2" id="orbResBtn" target="_blank" rel="noopener noreferrer"></a>
             <p class="orb-falha" id="orbFalha" role="alert"></p>
