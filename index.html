@@ -2854,6 +2854,11 @@
                             </div>
                             <button type="button" class="sp-pedir sp-anim" id="sp-pedir" style="--i:7">Fazer meu pedido</button>
                             <span class="sp-frete sp-frete-neon sp-anim" style="--i:8"><i class="ph ph-truck"></i> Frete grátis. Entrega em 3 a 7 dias úteis, conforme o projeto.</span>
+                    <!-- Descrição de impacto, logo abaixo do prazo de entrega -->
+                    <p id="frase-impacto" class="text-center text-gray-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto px-2 pt-1 pb-1 prata-brilho">
+                    <span class="fi-linha">Seus clientes acessam seu site aproximando o cartão do celular.</span>
+                    <span class="fi-linha">Simples, rápido, sem precisar instalar aplicativos, em iPhone e Android.</span>
+                    </p>
                         </div>
                         <a href="#conheca-tecnologia" class="btn-plano-tech">
                             <span class="bp-desk"><svg class="bp-nfc" viewBox="0 0 22 16" width="20" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="1" y="2" width="8" height="12" rx="1.6"/><path d="M13 5.2a4 4 0 0 1 0 5.6M16.2 3a7.2 7.2 0 0 1 0 10"/></svg> Como funciona o NFC <i class="ph ph-caret-right"></i></span>
@@ -2895,10 +2900,6 @@
                 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] border border-blue-500/10 rounded-[1.5rem] -z-20 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite_1.5s]"></div>
             </div>
         </div>
-            <!-- Descrição de impacto, logo abaixo dos cartões -->
-            <p class="text-center text-gray-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto px-4 pt-0 pb-6 stagger-item prata-brilho" style="animation-delay: 0.3s;">
-                Seus clientes acessam seu site aproximando o celular do cartão.<br>Simples, rápido, sem precisar instalar aplicativos, em iPhone e Android.
-            </p>
         </div>
         <!-- /STICKY STACK (card-stack-front) -->
         </div>
@@ -2945,7 +2946,7 @@
         </section>
 
         <!-- Cena do celular espalhada pela página: projeto Kidestino (montada pelo script a partir de #tap-scene) -->
-        <section class="w-full cena-espalhada" aria-label="Kidestino na prática">
+        <section class="w-full cena-espalhada" aria-label="Terapya Bar na prática">
             <p class="cena-olho">Projeto real na prática</p>
             <div class="tap-scene" data-projeto="1"></div>
         </section>
@@ -4102,11 +4103,13 @@
                     { r: [3.5, 58.2, 96.5, 85.2], ic: 'ph-list-bullets', t: 'Todos os serviços', d: 'Agendamento, transfer para o aeroporto e transporte corporativo, cada um com seu botão.' },
                     { r: [82, 81.1, 95.5, 87.4], ic: 'ph-whatsapp-logo', t: 'WhatsApp sempre à mão', d: 'Botão flutuante acompanha o cliente em toda a página.' }
                 ]},
-                { name: 'Kidestino', card: 'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png', site: 'img/mockup-kidestino.webp', ar: 740 / 1600,
-                    tema: { tc: '#ff9f2e', tc2: '#e26a00', tbg1: 'rgba(24,46,98,.95)', tbg2: 'rgba(11,22,56,.96)', ttx: '#ffffff', tdesc: '#c6d3f0' }, funcs: [
-                    { r: [27.5, 24.8, 72.5, 29.6], ic: 'ph-clock', t: 'Aberto ou fechado', d: 'Mostra na hora se a agência está atendendo e o horário de funcionamento.' },
-                    { r: [3.8, 36.2, 96.8, 51.5], ic: 'ph-images', t: 'Vitrine de destinos', d: 'Fotos dos destinos; um toque já preenche a cotação do cliente.' },
-                    { r: [3.6, 57.9, 96.4, 90.2], ic: 'ph-clipboard-text', t: 'Cotação pelo site', d: 'O cliente monta o pedido e ele chega pronto no seu WhatsApp.' }
+                { name: 'Terapya Bar', card: 'cartoes/terapya.png', site: 'img/mockup-terapya.webp', ar: 740 / 1600,
+                    tema: { tc: '#3ee6f0', tc2: '#ff3d6e', tbg1: 'rgba(12,14,26,.95)', tbg2: 'rgba(4,5,12,.96)', ttx: '#ffffff', tdesc: '#c9d3e6' }, funcs: [
+                    { r: [18.6, 73.4, 81.4, 77.7], ic: 'ph-star', t: 'Nota do Google em destaque', d: 'A nota 4,8 e as 127 avaliações passam confiança antes da visita.' },
+                    { r: [20, 92.6, 40.8, 99.4], ic: 'ph-map-pin', t: 'Como chegar', d: 'Um toque abre a rota até o bar no mapa do celular.' },
+                    { r: [42.4, 90.2, 57.6, 99.4], ic: 'ph-martini', t: 'Cardápio na mão', d: 'Chapas, picanhas e drinks autorais, com fotos, num botão em destaque.' },
+                    { r: [61.2, 92.6, 78, 99.4], ic: 'ph-whatsapp-logo', t: 'Reserva pelo WhatsApp', d: 'O cliente reserva a mesa e a mensagem já chega pronta no seu WhatsApp.' },
+                    { r: [81, 92.6, 97.6, 99.4], ic: 'ph-thumbs-up', t: 'Avaliar no Google', d: 'Um toque leva o cliente direto para deixar a avaliação do bar no Google.' }
                 ]},
                 { name: 'PorElas Sem Glúten', card: 'cartoes/8.png', site: 'img/mockup-por-elas.webp', ar: 740 / 1600,
                     tema: { tc: '#c8684a', tc2: '#7a3f28', tbg1: 'rgba(252,247,240,.97)', tbg2: 'rgba(240,230,215,.97)', ttx: '#3a2a22', tdesc: '#6b5a4e' }, funcs: [
@@ -6876,7 +6879,32 @@ function linhaEu(texto) {
 .selos-saturno li i + i{margin-left:-3px}
 @media (max-width:380px){.selos-saturno{gap:6px}.selos-saturno li{font-size:11.5px;padding:6px 10px}}
 </style>
-<style>#gestao-saturno{scroll-margin-top:28px}</style>
+<style>#gestao-saturno{scroll-margin-top:28px}
+#frase-impacto{width:100%;max-width:100%;min-width:0;align-self:stretch}#frase-impacto .fi-linha{display:block;overflow:hidden}
+@media (max-width:767px){#frase-impacto{padding-left:2px;padding-right:2px}#frase-impacto .fi-linha{white-space:nowrap}}</style>
+<script>
+/* Frase abaixo dos cartões: no celular cada frase fica em 1 linha (a fonte diminui até as duas caberem, mesmo tamanho) */
+(function () {
+    var p = document.getElementById('frase-impacto');
+    if (!p) return;
+    var linhas = [].slice.call(p.querySelectorAll('.fi-linha'));
+    var mq = window.matchMedia('(max-width: 767px)');
+    function caber() {
+        p.style.fontSize = '';
+        if (!mq.matches || !p.clientWidth) return;
+        var cs = getComputedStyle(p), largura = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var tam = parseFloat(cs.fontSize);
+        while (tam > 8 && linhas.some(function (l) { return l.scrollWidth > largura; })) {
+            tam -= 0.25; p.style.fontSize = tam + 'px';
+        }
+    }
+    var t; function agendar() { clearTimeout(t); t = setTimeout(caber, 60); }
+    window.addEventListener('resize', agendar);
+    window.addEventListener('load', caber);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(caber);
+    caber();
+})();
+</script>
 <style>.cena-espalhada{position:relative;margin:2rem 0 3rem}.tap-scene,.tap-scene *{overflow-anchor:none}.cena-olho{text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:.4em;font-size:9px;color:#ff4d5e;margin:0 0 -.5rem;position:relative;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.9)}.plans-section .cena-espalhada .tap-scene{margin:0 -1rem}</style>
 <style>.sp-txt span.sp-beneficio{white-space:normal;overflow:visible;text-overflow:clip}</style>
 <script>
