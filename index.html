@@ -1159,6 +1159,9 @@
         @keyframes ipDedo { 0%,100% { transform: translate(0,0) scale(1); } 45% { transform: translate(-2px,-4px) scale(.88); } }
 
         @media (max-width: 767px) { #chat-widget { transition: opacity .3s; } body.tour-on #chat-widget { opacity: 0; pointer-events: none; } }
+        /* WhatsApp flutuante só aparece depois de passar "Conectamos sua empresa ao cliente em segundos" */
+        #chat-widget { transition: opacity .4s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+        body:not(.wa-liberado) #chat-widget { opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none; }
         /* cartão explicativo da função em destaque (cores do cliente) */
         .tap-func {
             position: absolute; z-index: 8; left: 50%; bottom: 2.5%; transform: translateX(-50%);
@@ -1678,6 +1681,20 @@
         .sp-anim { opacity: 0; transform: translateY(18px); filter: blur(6px); }
         .plm-ov.on .sp-anim { animation: spSobe .75s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i, 0) * .09s) forwards; }
         @keyframes spSobe { to { opacity: 1; transform: none; filter: none; } }
+        /* Seção 1 (montador sempre aberto): os produtos são revelados um a um, devagar,
+           só depois que o carregamento sai (#linktree-buttons ganha .buttons-ready) */
+        #linktree-buttons .plm-inline .sp-anim { animation: none; opacity: 0; transform: translateY(26px) scale(.97); filter: blur(10px);
+            clip-path: inset(0 0 100% 0 round 18px); }
+        #linktree-buttons.buttons-ready .plm-inline.on .sp-anim {
+            animation: spRevela 1.05s cubic-bezier(.16,1,.3,1) calc(.25s + var(--i, 0) * .34s) forwards; }
+        #linktree-buttons .plm-inline .sp-row .sp-thumb { opacity: 0; transform: scale(.6) rotate(-6deg); }
+        #linktree-buttons.buttons-ready .plm-inline.on .sp-row .sp-thumb {
+            animation: spThumb .9s cubic-bezier(.34,1.56,.64,1) calc(.55s + var(--i, 0) * .34s) forwards; }
+        @keyframes spRevela {
+            0%   { opacity: 0; transform: translateY(26px) scale(.97); filter: blur(10px); clip-path: inset(0 0 100% 0 round 18px); }
+            55%  { opacity: 1; filter: blur(0); clip-path: inset(0 0 0 0 round 18px); }
+            100% { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0 round 18px); } }
+        @keyframes spThumb { to { opacity: 1; transform: none; } }
         .sp-row { display: flex; align-items: center; gap: 11px; padding: 9px 12px 9px 10px; border-radius: 16px; background: rgba(28,28,30,.92); border: 1px solid rgba(255,255,255,.06); transition: background .25s ease; }
         .sp-row:hover { background: rgba(38,38,41,.95); }
         .sp-thumb { flex: none; width: 44px; height: 44px; border-radius: 11px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(160deg, #2c2c2e, #18181a); }
@@ -3412,7 +3429,9 @@
             const preloader = document.getElementById('preloader');
             // garantia: a logo do topo nunca fica escondida, mesmo se o carregamento falhar
             setTimeout(function () { var a = document.querySelector('.hero-logo'); if (a) a.classList.remove('hero-logo-espera'); }, 12000);
-            if (!preloader) { var hl = document.querySelector('.hero-logo'); if (hl) hl.classList.remove('hero-logo-espera'); return; }
+            // garantia: os produtos da seção 1 sempre aparecem, mesmo se o carregamento falhar
+            setTimeout(function () { var lt = document.getElementById('linktree-buttons'); if (lt) lt.classList.add('buttons-ready'); }, 6000);
+            if (!preloader) { var hl = document.querySelector('.hero-logo'); if (hl) hl.classList.remove('hero-logo-espera'); var lt0 = document.getElementById('linktree-buttons'); if (lt0) lt0.classList.add('buttons-ready'); return; }
 
             let hiding = false;
             function hidePreloader() {
@@ -5774,12 +5793,34 @@
         <span class="sai-rot">Monte seu pedido com a IA<small>Pronto em menos de 1 minuto</small></span>
     </button>
     <script>
-        // botão da IA: aparece depois de 3 s, só com a esfera; 2 s depois a descrição abre ao lado
+        // Botões flutuantes por rolagem:
+        //  - IA ("Monte seu pedido com a IA"): só a partir da seção 3 (#como-funciona); a descrição abre 2 s depois
+        //  - WhatsApp (#chat-widget): só depois de passar "Conectamos sua empresa ao cliente em segundos"
+        //    (a seção 1 é sticky, então "passou" = o cartão 3D já cobriu o título ou ele saiu da tela)
         (function () {
-            var b = document.getElementById('sai-btn');
-            if (!b) return;
-            setTimeout(function () { b.classList.add('visivel'); }, 3000);
-            setTimeout(function () { b.classList.add('aberto'); }, 5000);
+            var ia = document.getElementById('sai-btn');
+            var sec3 = document.getElementById('como-funciona');
+            var titulo = document.querySelector('#linktree-buttons h2');
+            var pilha = document.getElementById('card-stack-front');
+            var abriu = false, agendado = false;
+            function checar() {
+                agendado = false;
+                var vh = window.innerHeight;
+                if (ia && sec3) {
+                    var mostra = sec3.getBoundingClientRect().top < vh * 0.85;
+                    ia.classList.toggle('visivel', mostra);
+                    if (mostra && !abriu) { abriu = true; setTimeout(function () { ia.classList.add('aberto'); }, 2000); }
+                }
+                if (titulo) {
+                    var t = titulo.getBoundingClientRect();
+                    var passou = t.bottom < 0 || (pilha && pilha.getBoundingClientRect().top < t.top);
+                    document.body.classList.toggle('wa-liberado', !!passou);
+                }
+            }
+            function pedir() { if (!agendado) { agendado = true; requestAnimationFrame(checar); } }
+            window.addEventListener('scroll', pedir, { passive: true });
+            window.addEventListener('resize', pedir);
+            checar();
         })();
     </script>
 
