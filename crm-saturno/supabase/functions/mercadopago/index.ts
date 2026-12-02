@@ -25,9 +25,9 @@ const API = "https://api.mercadopago.com";
 const SITE = "https://www.saturnonfc.com.br";
 // proposta.saturnonfc.com.br: propostas comerciais com "Monte seu plano" (repositório propostas)
 const ORIGENS = [SITE, "https://saturnonfc.com.br", "https://proposta.saturnonfc.com.br"];
-// crm: 1º mês do CRM (R$ 89,90/mês), cobrado junto com o pedido; as mensalidades seguintes
+// crm: 1º mês do CRM (R$ 90,00/mês), cobrado junto com o pedido; as mensalidades seguintes
 // vão por link de assinatura do Stripe, enviado pela equipe depois de 1 mês.
-const PRECOS = { site: 597, cartao: 35, tag: 40, chaveiro: 30, crm: 89.9 };
+const PRECOS = { site: 630, cartao: 35, tag: 40, chaveiro: 30, crm: 90 };
 const MAX_QTD = 200;
 const MAX_POR_HORA = 60;
 

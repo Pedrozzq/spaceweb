@@ -31,7 +31,7 @@ Abra o `index.html` sem configurar nada para ver o **modo demonstração** (dado
 | **Tarefas** | Lembretes de follow-up: atrasadas, hoje, próximos 7 dias |
 | **Pedidos** | Novo → Criação da arte → Aguardando aprovação → Em produção → Enviado → Entregue. Pago/a receber, rastreio, prazo, personalização por item, etiqueta de envio 10×15 cm (PDF), CSV |
 | **Clientes** | Empresa, CPF/CNPJ, endereço (CEP completa sozinho), link da página NFC, link de avaliação Google do cliente, pedidos, assinaturas e negócios |
-| **Assinaturas** | Mensalidades (ex.: manutenção da página R$ 89,90): receita recorrente, vencimentos, atrasos, "Recebido" registra o pagamento e passa para o mês seguinte |
+| **Assinaturas** | Mensalidades (ex.: manutenção da página R$ 90,00): receita recorrente, vencimentos, atrasos, "Recebido" registra o pagamento e passa para o mês seguinte |
 | **Produtos** | Preço, estoque (baixa sozinha a cada pedido; cancelado devolve), ativo, cobrança mensal |
 | **Margem de lucro** | Custo, frete, impostos, lucro e margem; calculadora de preço pela margem desejada |
 | **Plataformas** | Assinaturas que a Saturno paga (Supabase, VPS, domínio, Canva…): adiciona, edita nome/categoria/valor/cobrança e marca ativa direto na tabela. Mostra custo mensal (anual ÷ 12), custo anual e quanto sobra da receita recorrente. Rode o `supabase/plataformas.sql` antes de usar |
@@ -148,7 +148,7 @@ A conversa fica só no Chatwoot: não aparece na aba WhatsApp da CRM e não vira
 
 ## Catálogo inicial
 
-Criado pelo `schema.sql` com os preços do site: Plano Essencial R$ 600, Profissional R$ 1.000, Fora de Órbita R$ 2.000, Cartão Google Avaliação R$ 60, Kit 2 cartões R$ 100 e Manutenção mensal R$ 89,90.
+Criado pelo `schema.sql` com os preços do site: Plano Essencial R$ 600, Profissional R$ 1.000, Fora de Órbita R$ 2.000, Cartão Google Avaliação R$ 60, Kit 2 cartões R$ 100 e Manutenção mensal R$ 90,00.
 **Cartão NFC avulso** e **Espelho Instagramável** entram com preço R$ 0: defina em **Produtos**.
 
 ## Notificações no celular (leads, pedidos, conversas, atualizações)

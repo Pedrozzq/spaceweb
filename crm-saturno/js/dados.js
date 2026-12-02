@@ -173,7 +173,7 @@ function demoApi() {
     ['Cartão Google Avaliação', 'Google Avaliação', 60, false, '1 cartão de avaliação no Google'],
     ['Kit 2 Cartões Google Avaliação', 'Google Avaliação', 100, false, '2 cartões de avaliação no Google'],
     ['Espelho Instagramável', 'Espelhos', 890, false, 'Espelho com logo e NFC'],
-    ['Manutenção da página NFC (mensal)', 'Serviços', 89.9, true, 'Alterações ilimitadas, relatórios e suporte']
+    ['Manutenção da página NFC (mensal)', 'Serviços', 90, true, 'Alterações ilimitadas, relatórios e suporte']
   ].map(([nome, categoria, preco, recorrente, descricao], i) => ({id: uid(), nome, categoria, preco, recorrente, descricao, ativo: true, excluido: false,
     estoque: categoria === 'Google Avaliação' ? 40 : categoria === 'Espelhos' ? 3 : null, criado_em: iso(now - 200 * D + i)}));
   const P = n => produtos.find(p => p.nome === n);

@@ -35,10 +35,10 @@ diagnóstico apenas quando a resposta ainda não estiver disponível.
 - Em saúde e serviços profissionais, usar apresentação informativa, preservar sigilo e adaptar a comunicação às regras profissionais aplicáveis. Não oferecer diagnóstico, promessa de cura, aprovação ou êxito.
 
 ### Produtos e preços vigentes
-- Site personalizado com domínio próprio: R$ 597
+- Site personalizado com domínio próprio: R$ 630
 - Cartão NFC (abre o site): R$ 35 cada
 - Chaveiro Instagram (abre o Instagram da empresa): R$ 30 cada
 - Tag Avaliação Google: R$ 40 cada
-- CRM Saturno: R$ 89,90/mês (o 1º mês vai junto com o pedido)
+- CRM Saturno: R$ 90,00/mês (o 1º mês vai junto com o pedido)
 - Pagamento em até 4x sem juros e frete grátis
 - Na linha `#PEDIDO#`, escreva as quantidades por extenso, por exemplo: `Site + 4 cartões NFC + 2 chaveiros Instagram + 1 tag + CRM`.

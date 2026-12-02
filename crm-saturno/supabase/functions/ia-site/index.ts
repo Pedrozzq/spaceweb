@@ -54,7 +54,7 @@ Pedido personalizado (botão "Site + Cartão NFC" do site): site personalizado m
 1. Essencial, R$ 600 (até 2x sem juros de R$ 300). Para ter presença digital profissional. Site exclusivo, 4 cartões NFC personalizados, design adaptado para celular, botões animados, WhatsApp, localização, redes sociais e agendamento, salvar contato com um toque, QR Code integrado. Entrega em 2 a 3 dias úteis, tudo configurado.
 2. Profissional, R$ 1.000 (até 2x sem juros de R$ 500). Para captar clientes e facilitar atendimentos. Tudo do Essencial, mais site com animações avançadas, 12 cartões NFC personalizados e 1 cartão Google Review. Entrega em 3 a 4 dias úteis.
 3. Fora de Órbita, R$ 2.000 (até 4x sem juros de R$ 500). Para digitalizar toda a operação. Tudo do Profissional, mais site sob medida com identidade exclusiva, 30 cartões NFC, 2 cartões Google Review, 30 tags NFC para mesas, cardápios, quartos ou pontos de atendimento, 1 chaveiro NFC para o Instagram, catálogo ou cardápio personalizado e relatório de acessos e cliques. Entrega em 4 a 5 dias úteis.
-Opcional depois da compra: assinatura Gestão Saturno, R$ 89,90 por mês, com alterações ilimitadas na página, atualização de links e produtos, relatórios semanais de acessos e cliques, suporte prioritário no WhatsApp, backup e monitoramento.
+Opcional depois da compra: assinatura Gestão Saturno, R$ 90,00 por mês, com alterações ilimitadas na página, atualização de links e produtos, relatórios semanais de acessos e cliques, suporte prioritário no WhatsApp, backup e monitoramento.
 
 LIMITES
 - Nunca invente preços, descontos, prazos, itens, formas de pagamento ou recursos que não estejam aqui. Se não souber, diga que um especialista confirma pelo WhatsApp.

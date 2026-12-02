@@ -544,7 +544,7 @@ select * from (values
   ('Cartão Google Avaliação',             'Google Avaliação',   60.00, false, '1 cartão de avaliação no Google'),
   ('Kit 2 Cartões Google Avaliação',      'Google Avaliação',  100.00, false, '2 cartões de avaliação no Google'),
   ('Espelho Instagramável',               'Espelhos',            0.00, false, 'Defina o preço no CRM'),
-  ('Manutenção da página NFC (mensal)',   'Serviços',           89.90, true,  'Alterações ilimitadas, relatórios e suporte')
+  ('Manutenção da página NFC (mensal)',   'Serviços',           90.00, true,  'Alterações ilimitadas, relatórios e suporte')
 ) v(nome, categoria, preco, recorrente, descricao)
 where not exists (select 1 from public.produtos);
 
