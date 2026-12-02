@@ -1630,7 +1630,7 @@
         /* parcelas e frete no estilo Mercado Livre: verde, "Frete grátis" + selo ⚡FULL */
         .sp-total .sp-parcelas, .sps-cfg .sp-parcelas { color: #00c45a; font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
         .sp-parcelas { display: block; text-align: right; }
-        .sp-parcelas::after { content: "pagando pelo site"; display: block; margin-top: 2px; color: #a1a1aa; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+        .sp-parcelas::after { content: "pagando pelo site"; display: block; margin-top: 2px; color: #ff8a1f; font-size: 11px; font-weight: 500; letter-spacing: 0; }
         .sp-frete.sp-frete-ml { gap: 6px; flex-wrap: wrap; color: #a1a1aa; font-size: 12px; text-shadow: none; }
         .sp-frete-ml .sp-frete-gratis { color: #00c45a; font-weight: 700; }
         .sp-full { display: inline-flex; align-items: center; gap: 1px; color: #00c45a; font-size: 12.5px; font-weight: 800; font-style: italic; letter-spacing: .01em; }
@@ -4047,7 +4047,7 @@
                 // [ícone, título, o que é, o que fazer, ícone da ação, controle que a mão toca, cor do ícone]
                 var ITENS = [
                     ['ph-globe', 'Site Profissional', 'A página da sua empresa, com domínio próprio, fotos e botões de contato.', 'Já vem incluído. Toque na chave para tirar ou colocar.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#4da3ff,#0a64e0)'],
-                    ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app.', 'Toque no + para adicionar cartões.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(145deg,#ffd84d,#f29a0b)'],
+                    ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app.', 'Toque no + para adicionar a quantidade de cartões.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(145deg,#ffd84d,#f29a0b)'],
                     ['ph-instagram-logo', 'Chaveiro Instagram', 'Aproximou, abre o Instagram da sua empresa para o cliente seguir.', 'Toque no + para adicionar chaveiros.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(45deg,#f9a83a,#e1306c 55%,#8a3ab9)'],
                     ['ph-star', 'Tag Google', 'Fica no balcão: o cliente encosta o celular e já avalia sua empresa no Google.', 'Toque no + para adicionar tags.', 'ph-plus-circle', '[data-passo="1"]', 'conic-gradient(from 200deg,#4285f4,#34a853,#fbbc05,#ea4335,#4285f4)'],
                     ['ph-users-three', 'CRM', 'Organiza seus clientes, conversas e vendas num só lugar, por R$ 89,90/mês.', 'Ligue a chave se quiser incluir.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#c77dff,#7b2cbf)'],
@@ -5839,7 +5839,8 @@
         @keyframes saiPontoGpt{0%,100%{transform:scale(.75);opacity:.7}50%{transform:scale(1);opacity:1}}
     </style>
 
-    <button type="button" class="sai-btn" id="sai-btn" aria-label="Montar meu pedido com o assistente de IA da Saturno NFC">
+    <!-- botão "Monte seu pedido com a IA" oculto por enquanto: para voltar, apague o hidden e o style -->
+    <button type="button" class="sai-btn" id="sai-btn" hidden style="display:none" aria-label="Montar meu pedido com o assistente de IA da Saturno NFC">
         <span class="sai-esfera" aria-hidden="true"></span>
         <span class="sai-rot">Monte seu pedido com a IA<small>Pronto em menos de 1 minuto</small></span>
     </button>
