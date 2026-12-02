@@ -13,6 +13,13 @@ const GA_CANAL = {'Direct': 'Direto', 'Organic Search': 'Google (orgânico)', 'O
 const GA_APAR = {mobile: 'Celular', desktop: 'Computador', tablet: 'Tablet', 'smart tv': 'TV'};
 const GA_EVT = {page_view: 'Páginas vistas', session_start: 'Visitas iniciadas', first_visit: 'Primeira visita', user_engagement: 'Engajamento', scroll: 'Rolou a página',
   click: 'Clique em link externo', view_item: 'Viu produto', add_to_cart: 'Pôs na sacola', begin_checkout: 'Iniciou checkout', purchase: 'Compra', generate_lead: 'Virou lead', contact: 'Contato', form_start: 'Começou formulário', view_search_results: 'Pesquisou'};
+const GA_ORIG = {'(direct)': 'Direto', 'google': 'Google', 'instagram.com': 'Instagram', 'l.instagram.com': 'Instagram', 'm.facebook.com': 'Facebook', 'facebook.com': 'Facebook', 'l.facebook.com': 'Facebook', 'wa.me': 'WhatsApp', 'web.whatsapp.com': 'WhatsApp', '(not set)': 'Não identificada'};
+const gaPagina = p => !p || p === '(not set)' ? '—' : p === '/' ? 'Página inicial' : p;
+const gaQuando = iso => { const t = Date.parse(iso); if (!t) return '—'; const min = Math.round((Date.now() - t) / 6e4);
+  if (min < 60) return min <= 1 ? 'agora' : `há ${min} min`; if (min < 24 * 60) return `há ${Math.round(min / 60)} h`;
+  return new Date(t).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}); };
+const gaUrlCurta = u => { if (!u) return ''; if (/^https?:\/\/(wa\.me|api\.whatsapp)/.test(u)) return 'WhatsApp'; if (u.startsWith('#')) return 'âncora ' + u;
+  try { const x = new URL(u, 'https://saturnonfc.com.br'); return x.hostname.replace(/^www\./, '') === 'saturnonfc.com.br' ? x.pathname + x.hash : x.hostname.replace(/^www\./, ''); } catch { return u.slice(0, 40); } };
 const gaN = v => Math.round(+v || 0).toLocaleString('pt-BR');
 const gaPct = v => (+v * 100).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + '%';
 const gaTempo = s => { s = Math.round(+s || 0); return s >= 60 ? `${Math.floor(s / 60)}min ${String(s % 60).padStart(2, '0')}s` : `${s}s`; };
@@ -28,6 +35,7 @@ function gaDemo(dias) {
     return {dia: d.toISOString().slice(0, 10), usuarios: u, sessoes: Math.round(u * 1.3), views: Math.round(u * 4.2)}; });
   const soma = k => serie.reduce((s, x) => s + x[k], 0);
   const atual = {activeUsers: soma('usuarios'), newUsers: Math.round(soma('usuarios') * .72), sessions: soma('sessoes'), screenPageViews: soma('views'), engagementRate: .61, averageSessionDuration: 142, bounceRate: .39};
+  atual.userEngagementDuration = atual.activeUsers * 96;
   return {dias, demo: true, gerado_em: new Date().toISOString(), totais: {atual, anterior: Object.fromEntries(Object.entries(atual).map(([k, v]) => [k, v * (k.includes('Rate') || k.includes('Duration') ? .95 : .84)]))}, serie,
     canais: [['Organic Social', 1240], ['Direct', 980], ['Organic Search', 610], ['Paid Social', 420], ['Referral', 95]].map(([nome, s]) => ({nome, sessoes: s, usuarios: Math.round(s * .8)})),
     origens: [['instagram.com / referral', 820], ['(direct) / (none)', 980], ['google / organic', 610], ['l.instagram.com / referral', 300], ['facebook.com / referral', 120]].map(([nome, s]) => ({nome, sessoes: s, usuarios: Math.round(s * .8)})),
@@ -37,7 +45,13 @@ function gaDemo(dias) {
     eventos: [['page_view', 6100], ['session_start', 4300], ['user_engagement', 3900], ['scroll', 2100], ['first_visit', 2400], ['click', 900], ['generate_lead', 64]].map(([nome, n]) => ({nome, total: n, usuarios: Math.round(n * .7)})),
     entradas: [['/nfc', 3900, .62], ['/', 320, .7]].map(([nome, s, e]) => ({nome, sessoes: s, engajamento: e})),
     horarios: Array.from({length: 7 * 24}, (_, i) => ({dia: Math.floor(i / 24), hora: i % 24, sessoes: Math.max(0, Math.round((Math.sin((i % 24 - 6) / 24 * Math.PI) * 30) + r(-4, 10)))})),
-    agora: {usuarios: r(2, 14), cidades: [{nome: 'Ouro Preto', usuarios: 3}, {nome: 'Belo Horizonte', usuarios: 2}]}};
+    agora: {usuarios: r(2, 14), cidades: [{nome: 'Ouro Preto', usuarios: 3}, {nome: 'Belo Horizonte', usuarios: 2}]},
+    botoes: [['Quero meu cartão', '#planos', 310], ['Falar no WhatsApp', 'https://wa.me/5531...', 240], ['Personalize do seu jeito', '#monte', 180], ['Ver planos', '/planos.html', 96], ['Instagram', 'https://instagram.com/saturnonfc', 52]]
+      .map(([nome, url, c]) => ({nome, url, cliques: c, usuarios: Math.round(c * .7)})),
+    visitantes: [{tipo: 'new', usuarios: Math.round(atual.newUsers), tempo: 74, sessoes: 0}, {tipo: 'returning', usuarios: Math.round(atual.activeUsers - atual.newUsers), tempo: 168, sessoes: 0}],
+    recentes: [[1, 'Ouro Preto', 'mobile', 'Saturno NFC'], [4, 'Belo Horizonte', 'mobile', 'Planos'], [12, 'Mariana', 'desktop', 'Saturno NFC']].map(([minutos, cidade, aparelho, tela]) => ({minutos, cidade, aparelho, tela, usuarios: 1, views: r(1, 5)})),
+    ultimas: Array.from({length: 10}, (_, i) => ({quando: new Date(hoje - (i * 47 + 180) * 6e4).toISOString().slice(0, 16), cidade: ['Ouro Preto', 'Belo Horizonte', 'Mariana', 'São Paulo'][i % 4],
+      aparelho: i % 3 ? 'mobile' : 'desktop', origem: ['instagram.com', '(direct)', 'google', 'wa.me'][i % 4], entrada: ['/nfc', '/', '/planos.html'][i % 3], sessoes: 1, tempo: r(8, 260), paginas: r(1, 6)}))};
 }
 
 async function gaBuscar(dias, forcar) {
@@ -103,13 +117,15 @@ async function viewAnalytics() {
     $('#gaRetry').onclick = () => { GA.forcar = true; viewAnalytics(); }; return;
   }
   const a = d.totais.atual || {}, b = d.totais.anterior || {};
+  const tempoUsr = t => t && t.activeUsers ? (t.userEngagementDuration || 0) / t.activeUsers : 0;   // tempo engajado médio por visitante (s)
   // leads que chegaram pelo site no mesmo período (CRM)
   const desde = Date.now() - GA.dias * 864e5;
   const leadsSite = peds.filter(l => l.origem === 'site' && Date.parse(l.criado_em) >= desde);
   const ganhosSite = leadsSite.filter(l => l.etapa === 'ganho'), fatSite = ganhosSite.reduce((s, l) => s + +l.valor, 0);
   const conv = a.sessions ? leadsSite.length / a.sessions : 0;
   const ev = n => (d.eventos.find(x => x.nome === n) || {}).total || 0;
-  const funil = [['Visitas', a.sessions || 0], ['Cliques', ev('click')], ['Viraram lead', leadsSite.length], ['Vendas ganhas', ganhosSite.length]];
+  const cliques = (d.botoes || []).reduce((s, x) => s + x.cliques, 0) || ev('clique_botao') + ev('click');
+  const funil = [['Visitas', a.sessions || 0], ['Cliques em botões', cliques], ['Viraram lead', leadsSite.length], ['Vendas ganhas', ganhosSite.length]];
   const temFunil = funil.slice(1).some(x => x[1]);
   // mapa de calor: dia da semana × hora
   const heat = Array.from({length: 7}, () => Array(24).fill(0)); (d.horarios || []).forEach(x => { if (heat[x.dia]) heat[x.dia][x.hora] += x.sessoes; });
@@ -125,6 +141,7 @@ async function viewAnalytics() {
       <div class="kpi hl"><span>Visitantes</span><b class="num">${gaN(a.activeUsers)}${gaVar(a.activeUsers, b.activeUsers)}</b><small>${gaN(a.newUsers)} novos</small></div>
       <div class="kpi"><span>Visitas (sessões)</span><b class="num">${gaN(a.sessions)}${gaVar(a.sessions, b.sessions)}</b><small>${gaN(a.screenPageViews)} páginas vistas</small></div>
       <div class="kpi"><span>Engajamento</span><b class="num">${gaPct(a.engagementRate || 0)}${gaVar(a.engagementRate, b.engagementRate)}</b><small>tempo médio ${gaTempo(a.averageSessionDuration)}</small></div>
+      <div class="kpi"><span>Tempo médio por visitante</span><b class="num">${gaTempo(tempoUsr(a))}${gaVar(tempoUsr(a), tempoUsr(b))}</b><small>${(d.visitantes || []).map(v => `${v.tipo === 'new' ? 'novos' : v.tipo === 'returning' ? 'que voltaram' : esc(v.tipo)} ${gaTempo(v.tempo)}`).join(' · ') || `${gaN(a.activeUsers ? a.sessions / a.activeUsers : 0)} visitas por pessoa`}</small></div>
       <div class="kpi"><span>Visita → lead</span><b class="num">${gaPct(conv)}</b><small>${leadsSite.length} ${leadsSite.length === 1 ? 'lead' : 'leads'} pelo site · ${ganhosSite.length} ${ganhosSite.length === 1 ? 'ganho' : 'ganhos'}</small></div>
     </div>
     <div class="card" style="margin-bottom:14px"><h3><span>Visitantes por dia</span><span class="ga-leg"><span><i style="background:var(--ac)"></i>Visitantes</span><span><i style="background:var(--blue)"></i>Visitas</span></span></h3>
@@ -138,6 +155,21 @@ async function viewAnalytics() {
     <div class="ga-cols">
       <div class="card"><h3>Páginas mais vistas</h3>${gaLista(d.paginas, x => x.views, x => x.nome === '/' ? 'Página inicial' : x.nome)}</div>
       <div class="card"><h3>O que fizeram no site</h3>${gaLista(d.eventos, x => x.total, x => GA_EVT[x.nome] || x.nome)}</div>
+    </div>
+    <div class="ga-cols">
+      <div class="card"><h3>Botões mais clicados</h3>${(d.botoes || []).length
+        ? `<div class="ga-list">${(() => { const mx = Math.max(1, ...d.botoes.map(x => x.cliques)); return d.botoes.map(x => `<div class="ga-row"><span class="nm" title="${esc(x.nome)}${x.url ? ' → ' + esc(x.url) : ''}">${esc(x.nome)}${x.url ? ` <small class="mut">→ ${esc(gaUrlCurta(x.url))}</small>` : ''}</span>
+            <span class="vl">${gaN(x.cliques)}</span><span class="br"><i style="width:${Math.max(2, x.cliques / mx * 100)}%"></i></span></div>`).join(''); })()}</div>
+            <p class="small mut" style="margin-top:8px">Cliques no período · ${gaN(d.botoes.reduce((s, x) => s + x.usuarios, 0))} pessoas clicaram.</p>`
+        : '<div class="empty">Ainda sem cliques registrados. O site começou a medir os botões agora: os dados aparecem em algumas horas.</div>'}</div>
+      <div class="card"><h3>Últimas visitas</h3>
+        ${(d.recentes || []).length ? `<p class="small mut" style="margin-bottom:6px">Agora (últimos 30 min)</p><div class="ga-visitas">${d.recentes.map(v => `<div class="ga-visita ao-vivo">
+            <span class="q">${v.minutos ? `há ${v.minutos} min` : 'agora'}</span><span class="o">${esc(v.cidade === '(not set)' ? 'Cidade não identificada' : v.cidade)} · ${esc(GA_APAR[v.aparelho] || v.aparelho)}</span>
+            <span class="p">${esc(v.tela)}</span><span class="t">${gaN(v.views)} ${v.views === 1 ? 'página' : 'páginas'}</span></div>`).join('')}</div>` : ''}
+        ${(d.ultimas || []).length ? `<p class="small mut" style="margin:${(d.recentes || []).length ? '12px' : '0'} 0 6px">Visitas recentes (o Google leva algumas horas para processar)</p><div class="ga-visitas">${d.ultimas.map(v => `<div class="ga-visita">
+            <span class="q">${gaQuando(v.quando)}</span><span class="o">${esc(v.cidade === '(not set)' ? 'Cidade não identificada' : v.cidade)} · ${esc(GA_APAR[v.aparelho] || v.aparelho)} · veio de ${esc(GA_ORIG[v.origem] || v.origem)}</span>
+            <span class="p">entrou em ${esc(gaPagina(v.entrada))}</span><span class="t">${gaTempo(v.tempo)} · ${gaN(v.paginas)} ${v.paginas === 1 ? 'página' : 'páginas'}</span></div>`).join('')}</div>`
+          : (d.recentes || []).length ? '' : '<div class="empty">Sem visitas no período.</div>'}</div>
     </div>
     <div class="ga-cols">
       <div class="card"><h3>Funil do site</h3>${temFunil ? `<div class="ga-funil">${funil.map(([l, v], i) => `<div><b class="num">${gaN(v)}</b><small>${l}${i ? ` · ${funil[0][1] ? gaPct(v / funil[0][1]) : '—'}` : ''}</small></div>`).join('')}</div>`

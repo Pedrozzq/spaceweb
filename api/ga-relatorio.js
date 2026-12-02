@@ -100,9 +100,10 @@ async function montar(dias) {
         dateRanges: [atual], dimensions: [{ name: dim }], metrics: metricas.map(n => ({ name: n })),
         orderBys: [{ metric: { metricName: metricas[0] }, desc: true }], limit: limite || 8
     });
-    const MET = ['activeUsers', 'newUsers', 'sessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration', 'bounceRate'];
+    const MET = ['activeUsers', 'newUsers', 'sessions', 'screenPageViews', 'engagementRate', 'averageSessionDuration', 'bounceRate', 'userEngagementDuration'];
+    const soEventos = nomes => ({ filter: { fieldName: 'eventName', inListFilter: { values: nomes } } });
 
-    const [lote1, lote2, tempoReal] = await Promise.all([
+    const [lote1, lote2, lote3, tempoReal, recentes] = await Promise.all([
         ga(token, 'batchRunReports', { requests: [
             { dateRanges: [atual, anterior], metrics: MET.map(n => ({ name: n })) },
             { dateRanges: [atual], dimensions: [{ name: 'date' }], metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }],
@@ -118,11 +119,30 @@ async function montar(dias) {
             top('landingPage', ['sessions', 'engagementRate'], 8),
             { dateRanges: [atual], dimensions: [{ name: 'dayOfWeek' }, { name: 'hour' }], metrics: [{ name: 'sessions' }], limit: 200 }
         ] }),
+        ga(token, 'batchRunReports', { requests: [
+            // botões mais clicados: evento clique_botao (js/cliques-ga.js) + cliques em links externos do GA
+            { dateRanges: [atual], dimensions: [{ name: 'linkText' }, { name: 'linkUrl' }], metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }],
+              dimensionFilter: soEventos(['clique_botao', 'click']), orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 15 },
+            // últimas visitas (o GA processa com algumas horas de atraso)
+            { dateRanges: [{ startDate: Math.min(dias, 7) + 'daysAgo', endDate: 'today' }],
+              dimensions: [{ name: 'dateHourMinute' }, { name: 'city' }, { name: 'deviceCategory' }, { name: 'sessionSource' }, { name: 'landingPage' }],
+              metrics: [{ name: 'sessions' }, { name: 'userEngagementDuration' }, { name: 'screenPageViews' }],
+              orderBys: [{ dimension: { dimensionName: 'dateHourMinute' }, desc: true }], limit: 20 },
+            // tempo médio por visitante, dia a dia
+            { dateRanges: [atual], dimensions: [{ name: 'newVsReturning' }], metrics: [{ name: 'activeUsers' }, { name: 'userEngagementDuration' }, { name: 'sessions' }] }
+        ] }).catch(e => { console.error('Analytics (cliques/visitas):', e.message); return null; }),
         ga(token, 'runRealtimeReport', {
             dimensions: [{ name: 'city' }], metrics: [{ name: 'activeUsers' }],
             orderBys: [{ metric: { metricName: 'activeUsers' }, desc: true }], limit: 6
+        }).catch(() => null),
+        // quem está no site agora (últimos 30 min), minuto a minuto
+        ga(token, 'runRealtimeReport', {
+            dimensions: [{ name: 'minutesAgo' }, { name: 'city' }, { name: 'deviceCategory' }, { name: 'unifiedScreenName' }],
+            metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }],
+            orderBys: [{ dimension: { dimensionName: 'minutesAgo' } }], limit: 15
         }).catch(() => null)
     ]);
+    const [botoes, ultimas, tipos] = lote3 ? lote3.reports : [];
 
     const [tot, serie, canais, origens, aparelhos] = lote1.reports;
     const [cidades, paginas, eventos, entradas, horarios] = lote2.reports;
@@ -146,6 +166,14 @@ async function montar(dias) {
         eventos: linhas(eventos).map(r => ({ nome: r.d[0], total: r.m[0], usuarios: r.m[1] })),
         entradas: linhas(entradas).map(r => ({ nome: r.d[0], sessoes: r.m[0], engajamento: r.m[1] })),
         horarios: linhas(horarios).map(r => ({ dia: +r.d[0], hora: +r.d[1], sessoes: r.m[0] })),
+        botoes: linhas(botoes).filter(r => r.d[0] && r.d[0] !== '(not set)')
+            .map(r => ({ nome: r.d[0], url: r.d[1] === '(not set)' ? '' : r.d[1], cliques: r.m[0], usuarios: r.m[1] })),
+        ultimas: linhas(ultimas).map(r => ({
+            quando: r.d[0].replace(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1-$2-$3T$4:$5'),
+            cidade: r.d[1], aparelho: r.d[2], origem: r.d[3], entrada: r.d[4],
+            sessoes: r.m[0], tempo: r.m[0] ? r.m[1] / r.m[0] : 0, paginas: r.m[2] })),
+        visitantes: linhas(tipos).map(r => ({ tipo: r.d[0], usuarios: r.m[0], tempo: r.m[0] ? r.m[1] / r.m[0] : 0, sessoes: r.m[2] })),
+        recentes: recentes ? linhas(recentes).map(r => ({ minutos: +r.d[0], cidade: r.d[1], aparelho: r.d[2], tela: r.d[3], usuarios: r.m[0], views: r.m[1] })) : null,
         agora: tempoReal ? { usuarios: rt.reduce((s, r) => s + r.m[0], 0), cidades: rt.map(r => ({ nome: r.d[0], usuarios: r.m[0] })) } : null
     };
 }
