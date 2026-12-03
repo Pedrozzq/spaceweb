@@ -825,3 +825,9 @@ td span.ie{display:inline-block;min-width:24px}
 .folha-conta>div{display:flex;gap:6px;flex-wrap:wrap}
 .tabbar .tb-menu.on{color:var(--ac)}
 @media (max-width:360px){.folha-grid{grid-template-columns:repeat(2,1fr)}}
+
+.site-cores{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.site-cores .cor{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);cursor:pointer;padding:0;position:relative}
+.site-cores .cor.on{outline:2px solid var(--ac);outline-offset:2px}
+.site-cores .cor-livre{background:conic-gradient(#f44,#fb0,#4c4,#29f,#a4f,#f4a,#f44);overflow:hidden}
+.site-cores .cor-livre input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}

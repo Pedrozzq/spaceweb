@@ -7192,7 +7192,14 @@ function linhaEu(texto) {
             pinta('[data-cfg="pag"]', function (e) { e.textContent = cfgPagTxt(); });
             pinta('.sp-frete-gratis, .sp-full', function (e) { e.style.display = fg ? '' : 'none'; });
             var av = document.getElementById('aviso-site');
-            if (av) { av.textContent = (c.aviso || '').trim(); av.hidden = !av.textContent; }
+            if (av) {
+                av.textContent = (c.aviso || '').trim(); av.hidden = !av.textContent;
+                // cor escolhida na CRM; o texto fica preto ou branco conforme a cor do fundo
+                var m = /^#?([0-9a-f]{6})$/i.exec(c.aviso_cor || '');
+                if (m) { var n = parseInt(m[1], 16), lum = 0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
+                    av.style.background = '#' + m[1]; av.style.color = lum > 150 ? '#14110a' : '#ffffff'; }
+                else { av.style.background = ''; av.style.color = ''; }
+            }
         }
         aplicar();
         document.addEventListener('saturno-cfg', aplicar);

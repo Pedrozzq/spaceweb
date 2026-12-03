@@ -6,7 +6,11 @@
 // =====================================================================
 'use strict';
 const SITE_PADRAO = {precos: {site: 630, cartao: 35, chaveiro: 30, tag: 40, crm: 90}, parcelas: 4, prazo: '3 a 7 dias úteis', frete_gratis: true,
-  itens: {site: true, cartao: true, chaveiro: true, tag: true, crm: true}, aviso: ''};
+  itens: {site: true, cartao: true, chaveiro: true, tag: true, crm: true}, aviso: '', aviso_cor: '#FFB800'};
+// cores prontas da faixa de aviso (a cor do texto, preto ou branco, é escolhida sozinha para dar leitura)
+const SITE_CORES = [['#FFB800', 'Dourado'], ['#16a34a', 'Verde'], ['#dc2626', 'Vermelho'], ['#2563eb', 'Azul'], ['#7c3aed', 'Roxo'], ['#ec4899', 'Rosa'], ['#f97316', 'Laranja'], ['#111111', 'Preto']];
+const corTexto = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#14110a'; const n = parseInt(m[1], 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#14110a' : '#ffffff'; };
 const SITE_ITENS = [
   ['site', 'Site Profissional', 'sob medida, com domínio próprio', ''],
   ['cartao', 'Cartão NFC', 'por aproximação', 'cada'],
@@ -57,7 +61,9 @@ async function viewSite() {
         <label class="site-linha"><span><b>Frete grátis</b><small class="mut">Mostra "Frete grátis" e o selo FULL no site</small></span><span class="sw"><input type="checkbox" id="siteFrete" ${d.frete_gratis !== false ? 'checked' : ''}><i></i></span></label>
         <h3 style="margin-top:18px">Aviso no topo do site</h3>
         <label class="f"><span>Texto da faixa (vazio = sem faixa)</span><input class="in" id="siteAviso" maxlength="140" value="${esc(d.aviso || '')}" placeholder="Ex.: Black Friday: frete grátis e entrega expressa até domingo"></label>
-        <div class="aviso-prev ${d.aviso ? '' : 'hidden'}" id="siteAvisoPrev">${esc(d.aviso || '')}</div>
+        <div class="f"><span>Cor da faixa</span><div class="site-cores" id="siteCores">${SITE_CORES.map(([c, n]) => `<button type="button" class="cor ${String(d.aviso_cor).toLowerCase() === c.toLowerCase() ? 'on' : ''}" data-cor="${c}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('')}
+          <label class="cor cor-livre" title="Outra cor"><input type="color" id="siteCor" value="${esc(/^#[0-9a-f]{6}$/i.test(d.aviso_cor) ? d.aviso_cor : '#FFB800')}" aria-label="Escolher outra cor"></label></div></div>
+        <div class="aviso-prev ${d.aviso ? '' : 'hidden'}" id="siteAvisoPrev">${esc(d.aviso || 'Escreva o aviso acima para ver aqui')}</div>
       </div>
       <div class="card site-prev"><h3>Como fica no site</h3><div id="sitePrev"></div>
         <p class="small mut" style="margin-top:10px">${cfg.em ? 'Última alteração ' + esc(ago(cfg.em)) + '.' : DEMO ? 'Modo demonstração: nada é salvo.' : ''}</p></div>
@@ -71,12 +77,15 @@ async function viewSite() {
     const prazo = $('#sitePrazo').value.trim().replace(/\s+/g, ' ');
     if (!prazo) erro = 'Preencha o prazo de entrega';
     if (!Object.values(itens).some(Boolean)) erro = 'Deixe ao menos um item ligado';
-    return {erro, dados: {...d, precos, itens, parcelas: +$('#siteParc').value, prazo, frete_gratis: $('#siteFrete').checked, aviso: $('#siteAviso').value.trim().replace(/\s+/g, ' ')}};
+    return {erro, dados: {...d, precos, itens, parcelas: +$('#siteParc').value, prazo, frete_gratis: $('#siteFrete').checked, aviso: $('#siteAviso').value.trim().replace(/\s+/g, ' '), aviso_cor: $('#siteCor').value}};
   };
   const prev = () => {
     const {dados: x} = ler(), n = x.parcelas, exemplo = (x.itens.site ? x.precos.site : 0) + (x.itens.cartao ? x.precos.cartao : 0);
     document.querySelectorAll('.site-item').forEach(el => el.classList.toggle('off', !x.itens[el.dataset.k]));
-    $('#siteAvisoPrev').textContent = x.aviso; $('#siteAvisoPrev').classList.toggle('hidden', !x.aviso);
+    const av = $('#siteAvisoPrev'); av.textContent = x.aviso || 'Escreva o aviso acima para ver aqui'; av.classList.remove('hidden');
+    av.style.background = x.aviso_cor; av.style.color = corTexto(x.aviso_cor); av.style.opacity = x.aviso ? 1 : .55;
+    document.querySelectorAll('#siteCores [data-cor]').forEach(b => b.classList.toggle('on', b.dataset.cor.toLowerCase() === x.aviso_cor.toLowerCase()));
+    $('#siteCores .cor-livre').classList.toggle('on', !SITE_CORES.some(([c]) => c.toLowerCase() === x.aviso_cor.toLowerCase()));
     $('#sitePrev').innerHTML = `<div class="site-mini">
       ${SITE_ITENS.filter(([k]) => x.itens[k]).map(([k, nome, , suf]) => `<div><span>${nome}</span><b>${brl(x.precos[k])}${suf === 'cada' ? ' cada' : suf}</b></div>`).join('')}
       <div class="tot"><span>Ex.: ${x.itens.site ? 'site' : ''}${x.itens.site && x.itens.cartao ? ' + ' : ''}${x.itens.cartao ? '1 cartão' : ''}</span><b>${brl(exemplo)}</b></div>
@@ -84,6 +93,7 @@ async function viewSite() {
       <small>${x.frete_gratis ? '<em>Frete grátis</em> · ' : ''}Entrega em ${esc(x.prazo || '—')}</small></div>`;
   };
   document.querySelectorAll('#view input, #view select').forEach(el => { el.oninput = prev; el.onchange = prev; });
+  document.querySelectorAll('#siteCores [data-cor]').forEach(b => b.onclick = () => { $('#siteCor').value = b.dataset.cor.toLowerCase(); prev(); });
   prev();
   $('#siteSalvar').onclick = async e => {
     const {erro, dados} = ler();
