@@ -24,8 +24,13 @@ window.SATURNO_CONFIG = {
 window.SATURNO_EMPRESA = {
   nome: 'Saturno NFC',
   cidade: 'Ouro Preto - MG',
+  // remetente da etiqueta de envio (Correios exigem endereço completo e CEP de quem envia)
+  remetente_endereco: 'Praça Monsenhor João Castilho Barbosa, 31',
+  remetente_bairro: 'Pilar',
+  remetente_cep: '35402-033',
+  documento: '67.786.048/0001-48',   // CNPJ
   site: 'https://www.saturnonfc.com.br',
-  whatsapp: '',
+  whatsapp: '5531993445037',
   avaliacao_google: 'https://g.page/r/CZbC0ewXU41FEBM/review',
   link_gestao: 'https://buy.stripe.com/fZu8wOeQg9Zv1Zze2Ogw006'
 };

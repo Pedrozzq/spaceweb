@@ -713,10 +713,14 @@
         /* a descrição também tem a entrada (fadeUp): mantém as duas animações */
         .stagger-item.prata-brilho { animation: fadeUp 0.6s ease forwards, textShine 3s linear infinite; }
 
+        /* cor do "ao cliente em segundos" = cor predominante do cartão do momento (JS: corDoCartao); nunca preto */
+        @property --cor-cartao { syntax: '<color>'; inherits: true; initial-value: #FFB800; }
         .text-shimmer {
-            background: linear-gradient(to right, #FFB800 0%, #FFB800 40%, #e8ecf1 50%, #FFB800 60%, #FFB800 100%);
+            --cor-cartao: #FFB800;
+            background: linear-gradient(to right, var(--cor-cartao) 0%, var(--cor-cartao) 40%, #e8ecf1 50%, var(--cor-cartao) 60%, var(--cor-cartao) 100%);
             background-size: 200% auto;
-            color: #FFB800;
+            color: var(--cor-cartao);
+            transition: --cor-cartao .6s ease;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -4515,7 +4519,6 @@
             'cartoes/8.png',
             // depois, os demais cartões (JP Joias e OuroPack saíram)
             'cartoes/prime-perfumes-v2.png',
-            'cartoes/zoo-tabacaria.png',
             'cartoes/forma.png',
             'cartoes/dddddd.png',
             'cartoes/panoramaaa.png',
@@ -4526,6 +4529,53 @@
 
         const cardInner = document.getElementById('card-inner-flip');
         const cardImg = document.getElementById('hero-3d-card-img');
+
+        // --- cor predominante do cartão → "ao cliente em segundos" (nunca preto) ---
+        const textoCor = document.querySelector('.text-shimmer');
+        const coresCartao = {};
+        function corDoCartao(src) {
+            if (coresCartao[src]) return Promise.resolve(coresCartao[src]);
+            return new Promise(ok => {
+                const img = new Image();
+                img.onload = () => {
+                    let cor = '#FFB800';
+                    try {
+                        const c = document.createElement('canvas'), T = 48;
+                        c.width = T; c.height = Math.max(1, Math.round(T * img.height / img.width));
+                        const ctx = c.getContext('2d', { willReadFrequently: true });
+                        ctx.drawImage(img, 0, 0, c.width, c.height);
+                        const d = ctx.getImageData(0, 0, c.width, c.height).data;
+                        // agrupa os pixels por matiz (36 faixas), pesando pela saturação; ignora preto, branco e cinza
+                        const caixas = Array.from({ length: 36 }, () => ({ p: 0, h: 0, s: 0, l: 0 }));
+                        for (let i = 0; i < d.length; i += 4) {
+                            if (d[i + 3] < 128) continue;
+                            const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+                            const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dl = mx - mn;
+                            if (dl < 0.12 || l < 0.12 || l > 0.94) continue;
+                            const sat = dl / (1 - Math.abs(2 * l - 1));
+                            let h = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4;
+                            h = (h * 60 + 360) % 360;
+                            const k = caixas[Math.floor(h / 10) % 36], w = sat * sat;
+                            k.p += w; k.h += h * w; k.s += sat * w; k.l += l * w;
+                        }
+                        const top = caixas.reduce((a, b) => b.p > a.p ? b : a);
+                        if (top.p > 2) {
+                            const h = top.h / top.p, sat = Math.max(0.6, top.s / top.p);
+                            const l = Math.min(0.7, Math.max(0.58, top.l / top.p));   // sempre clara o bastante no fundo escuro
+                            cor = `hsl(${h.toFixed(0)} ${(sat * 100).toFixed(0)}% ${(l * 100).toFixed(0)}%)`;
+                        }
+                    } catch (e) { /* imagem sem acesso: fica o dourado */ }
+                    ok(coresCartao[src] = cor);
+                };
+                img.onerror = () => ok('#FFB800');
+                img.src = src;
+            });
+        }
+        function pintarTexto(src) {
+            if (!textoCor) return;
+            corDoCartao(src).then(cor => textoCor.style.setProperty('--cor-cartao', cor));
+        }
+        if (cardImg) pintarTexto(cardImg.getAttribute('src'));
 
         if (cardInner && cardImg) {
             let heroCardIndex = 0;
@@ -4544,6 +4594,7 @@
                     // Fase 2: Ponto cego / troca a imagem do cartão
                     heroCardIndex = (heroCardIndex + 1) % heroCards.length;
                     cardImg.src = heroCards[heroCardIndex];
+                    pintarTexto(heroCards[heroCardIndex]);
 
                     cardInner.style.transition = 'none';
                     cardInner.style.transform = 'rotateY(-90deg) scale(1.05)';
