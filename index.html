@@ -1362,6 +1362,80 @@
         .tap-scene.show-caption .tap-caption { opacity: 1; transform: none; }
         .tap-caption .tap-count { color: #ff4d5e; letter-spacing: 0.3em; font-size: 10px; font-weight: 700; }
 
+        /* objetos que não são cartão: chaveiro Instagram e tag Google (formato em pé) */
+        .tap-card-wrap.tc-chav { width: min(27vw, 112px); }
+        .tap-card-wrap.tc-tag { width: min(34vw, 150px); }
+        @media (min-width: 768px) { .tap-card-wrap.tc-chav { width: 128px; } .tap-card-wrap.tc-tag { width: 170px; } }
+        .tap-card-wrap.tc-chav img, .tap-card-wrap.tc-tag img { border-radius: 0; }
+        .tap-card-wrap.tc-chav .tap-glare { display: none; }
+        .tap-card-wrap.tc-tag .tap-glare { border-radius: 4%; }
+        /* telas montadas em HTML (perfil do Instagram, avaliação do Google): tudo em "em", escala com o celular */
+        .ip-site.ip-html { background: #fff; }
+        .ip-site.ip-html .ip-tour { z-index: 3; }
+        .tela { position: absolute; inset: 0; display: block; overflow: hidden; color: #000; text-decoration: none; background: #fff;
+            font-size: calc(var(--ip-w) * 0.042); line-height: 1.25; font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+        .tela-st { display: flex; justify-content: space-between; align-items: center; height: 3em; padding: 0.7em 2em 0; font-weight: 600; font-size: 1.1em; }
+        .tela-st i { margin-left: 0.15em; }
+        /* Instagram */
+        .igp-top { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 1em 0.5em; font-weight: 700; font-size: 1.15em; }
+        .igp-top .u { flex: 1; display: flex; align-items: center; gap: 0.25em; }
+        .igp-top .u i.v { color: #0095f6; font-size: 0.95em; }
+        .igp-row { display: flex; align-items: center; gap: 1em; padding: 0.4em 1em 0; }
+        .igp-av { width: 5.2em; height: 5.2em; flex-shrink: 0; border-radius: 50%; padding: 0.2em; background: conic-gradient(from 200deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+        .igp-av img { width: 100%; height: 100%; border-radius: 50%; border: 0.18em solid #fff; background: #000; object-fit: cover; display: block; }
+        .igp-st { flex: 1; display: flex; flex-direction: column; gap: 0.2em; }
+        .igp-st .nm { font-weight: 700; font-size: 1.02em; }
+        .igp-st .nums { display: flex; gap: 1.4em; }
+        .igp-st .nums span { display: flex; flex-direction: column; font-size: 0.9em; }
+        .igp-st .nums b { font-size: 1.15em; }
+        .igp-bio { padding: 0.6em 1em 0; font-size: 0.92em; }
+        .igp-bio .cat { color: #737373; }
+        .igp-bio .lk { color: #00376b; font-weight: 600; display: flex; align-items: center; gap: 0.25em; margin-top: 0.15em; }
+        .igp-bt { display: flex; gap: 0.4em; padding: 0.8em 1em 0; }
+        .igp-bt span { flex: 1; text-align: center; padding: 0.45em 0; border-radius: 0.55em; font-weight: 600; font-size: 0.95em; background: #efefef; }
+        .igp-bt .seg { background: #0095f6; color: #fff; }
+        .igp-bt .mini { flex: 0 0 2.2em; }
+        .igp-dest { display: flex; gap: 0.9em; padding: 0.9em 1em 0; }
+        .igp-dest span { display: flex; flex-direction: column; align-items: center; gap: 0.25em; font-size: 0.78em; }
+        .igp-dest i { width: 3.6em; height: 3.6em; border-radius: 50%; border: 0.12em solid #dbdbdb; display: grid; place-items: center; font-size: 1.25em; color: #222; background: #fafafa; }
+        .igp-tabs { display: flex; margin-top: 0.8em; border-bottom: 1px solid #dbdbdb; }
+        .igp-tabs i { flex: 1; text-align: center; padding: 0.45em 0; font-size: 1.3em; color: #8e8e8e; }
+        .igp-tabs i.on { color: #000; box-shadow: inset 0 -0.1em 0 #000; }
+        .igp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.1em; }
+        .igp-grid span { aspect-ratio: 4 / 5; overflow: hidden; display: grid; place-items: center; background: #111; }
+        .igp-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .tela-nav { position: absolute; left: 0; right: 0; bottom: 0; height: 3.4em; padding-bottom: 0.8em; background: #fff; border-top: 1px solid #efefef;
+            display: flex; justify-content: space-around; align-items: center; font-size: 1.3em; }
+        .tela-nav img { width: 1.1em; height: 1.1em; border-radius: 50%; border: 0.08em solid #000; background: #000; }
+        .tela-nav::after { content: ""; position: absolute; bottom: 0.25em; left: 50%; width: 35%; height: 0.15em; transform: translateX(-50%); border-radius: 1em; background: #000; }
+        /* Google: avaliar empresa */
+        .gr-top { display: flex; align-items: center; padding: 0.6em 1.2em 0.9em; border-bottom: 1px solid #e8eaed; font-size: 1.1em; }
+        .gr-top i { font-size: 1.2em; color: #5f6368; }
+        .gr-top b { flex: 1; text-align: center; font-size: 1.6em; font-weight: 500; letter-spacing: -0.02em; margin-right: 1em; font-family: "Product Sans", Arial, sans-serif; }
+        .gr-emp { display: flex; align-items: center; gap: 0.8em; padding: 1.4em 1.2em 0; }
+        .gr-emp > i { width: 2.8em; height: 2.8em; border-radius: 50%; background: #e8eaed; color: #5f6368; display: grid; place-items: center; font-size: 1.3em; }
+        .gr-emp b { display: block; font-size: 1.15em; font-weight: 600; color: #202124; }
+        .gr-emp small { color: #5f6368; font-size: 0.9em; }
+        .gr-estrelas { display: flex; justify-content: space-between; padding: 1.5em 1.6em 0.3em; font-size: 2.3em; color: #9aa0a6; }
+        .gr-estrelas i { transition: color .25s, transform .25s; }
+        .gr-estrelas i.ph-fill { display: none; }
+        .tela-g[data-f] .gr-estrelas i.ph { display: none; }
+        .tela-g[data-f] .gr-estrelas i.ph-fill { display: inline; color: #fbbc04; animation: grPop .4s ease backwards; }
+        .tela-g[data-f] .gr-estrelas i:nth-child(7) { animation-delay: .08s; } .tela-g[data-f] .gr-estrelas i:nth-child(8) { animation-delay: .16s; }
+        .tela-g[data-f] .gr-estrelas i:nth-child(9) { animation-delay: .24s; } .tela-g[data-f] .gr-estrelas i:nth-child(10) { animation-delay: .32s; }
+        @keyframes grPop { 0% { transform: scale(.4); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+        .gr-nota { text-align: center; color: #5f6368; font-size: 0.9em; min-height: 1.3em; }
+        .gr-nota::after { content: "Toque para avaliar"; }
+        .tela-g[data-f] .gr-nota::after { content: "Excelente"; color: #202124; font-weight: 600; }
+        .gr-txt { margin: 1em 1.2em 0; height: 6.5em; border: 1px solid #dadce0; border-radius: 0.6em; padding: 0.7em 0.8em; color: #70757a; font-size: 0.95em; }
+        .gr-txt::after { content: "Conte sua experiência (opcional)"; }
+        .tela-g[data-f="1"] .gr-txt::after, .tela-g[data-f="2"] .gr-txt::after, .tela-g[data-f="3"] .gr-txt::after { content: "Atendimento excelente, recomendo muito! 👏"; color: #202124; }
+        .gr-foto { display: inline-flex; align-items: center; gap: 0.4em; margin: 0.9em 1.2em 0; padding: 0.45em 0.9em; border: 1px solid #dadce0; border-radius: 2em; color: #1a73e8; font-weight: 600; font-size: 0.9em; }
+        .gr-acoes { position: absolute; left: 0; right: 0; bottom: 2.4em; display: flex; justify-content: flex-end; gap: 0.6em; padding: 0 1.2em; }
+        .gr-acoes span { padding: 0.55em 1.4em; border-radius: 2em; font-weight: 600; font-size: 0.95em; color: #1a73e8; }
+        .gr-acoes .pub { background: #1a73e8; color: #fff; }
+        .gr-g1 { color: #4285f4; } .gr-g2 { color: #ea4335; } .gr-g3 { color: #fbbc05; } .gr-g4 { color: #34a853; }
+
 
         /* ===================== SEÇÃO DE PLANOS ===================== */
         .plans-section { font-family: "Plus Jakarta Sans", sans-serif; }
@@ -2969,7 +3043,7 @@
                             </div>
                             <div class="sp-row sp-anim" style="--i:5">
                                 <span class="sp-thumb sp-thumb-ic"><i class="ph ph-users-three" aria-hidden="true"></i></span>
-                                <span class="sp-txt"><em class="sp-val">R$ 90,00/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Controle e gestão de clientes e vendas</span></span>
+                                <span class="sp-txt"><em class="sp-val">R$ 90,00/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Login para alterar o site, gerir pedidos e clientes</span></span>
                                 <span class="sp-tog"><input id="sp-crm" data-item="crm" type="checkbox" role="switch" aria-label="Incluir CRM: 1º mês de R$ 90,00 junto com o pedido"><i></i></span>
                             </div>
                             <a class="sp-oque sp-anim" style="--i:5" id="sp-oque" href="crm.html">O que é CRM?<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
@@ -3125,6 +3199,13 @@
             </div>
         </section>
 
+        <!-- Chaveiro Instagram na prática: o chaveiro sobe até o celular e abre o perfil @saturnonfc.
+             Fundo opaco para deslizar por cima de "Vantagens Exclusivas" (que fica presa), como a seção seguinte. -->
+        <section class="w-full cena-espalhada cena-ig" aria-label="Chaveiro Instagram na prática">
+            <p class="cena-olho" style="color:#e1306c">Chaveiro Instagram na prática</p>
+            <div class="tap-scene" data-projeto="6"></div>
+        </section>
+
         <!-- Como Funciona na Prática -->
         <section id="pratica" class="w-full mb-16 relative">
             <div class="relative z-10">
@@ -3254,7 +3335,7 @@
                     </div>
                     <div class="sp-row">
                         <span class="sp-thumb sp-thumb-ic"><i class="ph ph-users-three" aria-hidden="true"></i></span>
-                        <span class="sp-txt"><em class="sp-val">R$ 90,00/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Controle e gestão de clientes e vendas</span></span>
+                        <span class="sp-txt"><em class="sp-val">R$ 90,00/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Login para alterar o site, gerir pedidos e clientes</span></span>
                         <span class="sp-tog"><input id="sps-crm" data-item="crm" type="checkbox" role="switch" aria-label="Incluir CRM: 1º mês de R$ 90,00 junto com o pedido"><i></i></span>
                     </div>
                     <a class="sp-oque" href="crm.html">O que é CRM?<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
@@ -3336,10 +3417,12 @@
                     <span class="tg-eyebrow inline-block font-bold uppercase tracking-[0.4em] text-[10px]">Google Review</span>
                     <h3 class="title-highlight text-white uppercase text-3xl leading-tight mt-3">Aproxime e abra a <span class="tg-azul">avaliação</span></h3>
                     <p class="text-sm text-gray-400 leading-relaxed mt-3">O cliente aproxima o celular e a página de avaliação da sua empresa no Google abre em segundos.</p>
-                    <figure class="tg-img w-full mt-2">
-                        <img src="img/tapreview-sem-fundo.webp" alt="Google Review ao lado de um celular com a página de avaliação aberta" width="936" height="1200" loading="lazy" decoding="async">
-                    </figure>
                 </div>
+                <!-- Tag Google na prática: a tag sobe até o celular e abre a avaliação no Google (no lugar da imagem) -->
+                <section class="w-full cena-espalhada" aria-label="Tag Google na prática" style="margin-top:-3.5rem">
+                    <p class="cena-olho" style="color:#6ea8ff">Tag Google na prática</p>
+                    <div class="tap-scene" data-projeto="7"></div>
+                </section>
 
                 <!-- Cena do celular espalhada pela página: projeto Maia Produtor (montada pelo script a partir de #tap-scene) -->
                 <section class="w-full cena-espalhada" aria-label="Maia Produtor na prática">
@@ -4118,7 +4201,7 @@
                     ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app.', 'Toque no + para adicionar a quantidade de cartões.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(145deg,#ffd84d,#f29a0b)'],
                     ['ph-instagram-logo', 'Chaveiro Instagram', 'Aproximou, abre o Instagram da sua empresa para o cliente seguir.', 'Toque no + para adicionar chaveiros.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(45deg,#f9a83a,#e1306c 55%,#8a3ab9)'],
                     ['ph-star', 'Tag Google', 'Fica no balcão: o cliente encosta o celular e já avalia sua empresa no Google.', 'Toque no + para adicionar tags.', 'ph-plus-circle', '[data-passo="1"]', 'conic-gradient(from 200deg,#4285f4,#34a853,#fbbc05,#ea4335,#4285f4)'],
-                    ['ph-users-three', 'CRM', 'Organiza seus clientes, conversas e vendas num só lugar, por ' + brl(CRM_1MES) + '/mês.', 'Ligue a chave se quiser incluir.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#c77dff,#7b2cbf)'],
+                    ['ph-users-three', 'CRM', 'Login numa plataforma para alterar o seu site e gerir pedidos e clientes, por ' + brl(CRM_1MES) + '/mês.', 'Ligue a chave se quiser incluir.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#c77dff,#7b2cbf)'],
                     ['ph-check-circle', 'Total do pedido', 'O valor atualiza na hora conforme você escolhe. ' + cfgPagTxt() + (SATURNO_CFG.frete_gratis !== false ? ', frete grátis.' : '.'), 'Toque em “Fazer meu pedido” para finalizar.', 'ph-hand-tap', '#sp-pedir', 'linear-gradient(145deg,#4be37a,#16a34a)']
                 ];
                 var n = Math.min(linhas.length, ITENS.length);
@@ -4277,6 +4360,49 @@
                     { r: [0, 37.4, 64.5, 51.6], ic: 'ph-chat-circle-dots', t: 'Mascote que conversa', d: 'O Papai Noel recebe o cliente com mensagens que mudam e deixam a visita divertida.' },
                     { r: [5.4, 39.6, 94.6, 59.1], ic: 'ph-map-pin', t: 'Escolha a sua unidade', d: 'Ouro Preto e Lavras Novas, cada uma com cardápio, pedido no WhatsApp e rota até a loja.' },
                     { r: [37.5, 84.6, 62.5, 87.6], ic: 'ph-instagram-logo', t: 'Instagram a um toque', d: 'O cliente já segue a Botânico e acompanha as novidades.' }
+                ]},
+                // 6: chaveiro Instagram abre o perfil da Saturno (tela em HTML; funções apontam para [data-spot])
+                { name: 'Chaveiro Instagram', card: 'chaveiro-nfc-sem-fundo.webp', cw: 251, ch: 456, cls: 'tc-chav', obj: 'o chaveiro',
+                    alt: 'Chaveiro NFC Instagram', lockTxt: 'Aproxime o Chaveiro', cap1: 'Chaveiro Instagram', cap2: 'Perfil aberto em segundos', verFunc: 'Role para ver o perfil',
+                    tema: { tc: '#e1306c', tc2: '#833ab4', tbg1: 'rgba(40,8,30,.95)', tbg2: 'rgba(12,4,12,.96)', ttx: '#ffffff', tdesc: '#ecc9dc' },
+                    tela: '<a class="tela" href="https://www.instagram.com/saturnonfc/" target="_blank" rel="noopener" tabindex="-1">' +
+                        '<div class="tela-st"><span>9:41</span><span><i class="ph-fill ph-cell-signal-full"></i><i class="ph ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>' +
+                        '<div class="igp-top"><i class="ph ph-caret-left"></i><span class="u">saturnonfc <i class="ph-fill ph-seal-check v"></i></span><i class="ph ph-bell"></i><i class="ph ph-dots-three"></i></div>' +
+                        '<div class="igp-row"><span class="igp-av"><img src="logo-saturnonfc.webp" alt="" loading="lazy" decoding="async"></span>' +
+                            '<span class="igp-st"><span class="nm">𝗦𝗔𝗧𝗨𝗥𝗡𝗢 𝗡𝗙𝗖</span><span class="nums" data-spot="1"><span><b>156</b>seguidores</span><span><b>81</b>seguindo</span></span></span></div>' +
+                        '<div class="igp-bio" data-spot="2">🪐 Sites profissionais, cartões por aproximação, chaveiro NFC Instagram, Tag de avaliação do Google e CRM. #Personalize' +
+                            '<span class="lk"><i class="ph ph-link"></i>www.saturnonfc.com.br</span></div>' +
+                        '<div class="igp-bt"><span class="seg" data-spot="0">Seguir</span><span data-spot="3">Mensagem</span><span class="mini"><i class="ph ph-user-plus"></i></span></div>' +
+                        '<div class="igp-dest"><span><i class="ph ph-globe"></i>Sites</span><span><i class="ph ph-contactless-payment"></i>Cartões</span><span><i class="ph ph-instagram-logo"></i>Chaveiro</span><span><i class="ph ph-star"></i>Google</span></div>' +
+                        '<div class="igp-tabs"><i class="ph ph-squares-four on"></i><i class="ph ph-film-slate"></i><i class="ph ph-user-square"></i></div>' +
+                        '<div class="igp-grid" data-spot="4">' + ['cartoes/terapya.png', 'cartoes/maia.png', 'cartoes/venus.png', 'img/botanico.png', 'cartoes/8.png', 'cartoes/3.png'].map(function (s) { return '<span><img src="' + s + '" alt="" loading="lazy" decoding="async"></span>'; }).join('') + '</div>' +
+                        '<div class="tela-nav"><i class="ph-fill ph-house"></i><i class="ph ph-magnifying-glass"></i><i class="ph ph-plus-square"></i><i class="ph ph-film-slate"></i><img src="logo-saturnonfc.webp" alt=""></div></a>',
+                    funcs: [
+                    { sel: '[data-spot="0"]', ic: 'ph-user-plus', t: 'Seguir com 1 toque', d: 'Aproximou o chaveiro, o perfil abre e o cliente já vira seguidor na hora.' },
+                    { sel: '[data-spot="1"]', ic: 'ph-users-three', t: 'Mais seguidores', d: 'Cada toque do chaveiro é um novo seguidor para a sua empresa, sem precisar procurar o @.' },
+                    { sel: '[data-spot="2"]', ic: 'ph-link', t: 'Bio e link do site', d: 'O cliente conhece o que você faz e chega ao seu site direto pela bio.' },
+                    { sel: '[data-spot="3"]', ic: 'ph-paper-plane-tilt', t: 'Mensagem no Direct', d: 'Um toque e o cliente já conversa com a sua empresa pelo Instagram.' },
+                    { sel: '[data-spot="4"]', ic: 'ph-squares-four', t: 'Seu feed como vitrine', d: 'Os posts mostram seus trabalhos e convencem antes mesmo do primeiro contato.' }
+                ]},
+                // 7: tag Google abre a avaliação da empresa (tela em HTML)
+                { name: 'Tag Avaliação Google', card: 'img/tapreview-card.webp', cw: 535, ch: 765, cls: 'tc-tag', obj: 'a tag',
+                    alt: 'Tag NFC de avaliação do Google', lockTxt: 'Aproxime a Tag Google', cap1: 'Tag Google', cap2: 'Avaliação aberta em segundos', verFunc: 'Role para ver a avaliação',
+                    tema: { tc: '#4285f4', tc2: '#1a56c4', tbg1: 'rgba(10,22,48,.95)', tbg2: 'rgba(4,8,20,.96)', ttx: '#ffffff', tdesc: '#c8d6f0' },
+                    tela: '<div class="tela tela-g">' +
+                        '<div class="tela-st"><span>9:41</span><span><i class="ph-fill ph-cell-signal-full"></i><i class="ph ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>' +
+                        '<div class="gr-top"><i class="ph ph-x"></i><b><span class="gr-g1">G</span><span class="gr-g2">o</span><span class="gr-g3">o</span><span class="gr-g1">g</span><span class="gr-g4">l</span><span class="gr-g2">e</span></b></div>' +
+                        '<div class="gr-emp"><i class="ph-fill ph-storefront"></i><span><b>Sua Empresa</b><small>Avalie este lugar</small></span></div>' +
+                        '<div class="gr-estrelas" data-spot="0"><i class="ph ph-star"></i><i class="ph ph-star"></i><i class="ph ph-star"></i><i class="ph ph-star"></i><i class="ph ph-star"></i>' +
+                            '<i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>' +
+                        '<p class="gr-nota"></p>' +
+                        '<div class="gr-txt" data-spot="1"></div>' +
+                        '<span class="gr-foto" data-spot="2"><i class="ph ph-camera"></i>Adicionar fotos</span>' +
+                        '<div class="gr-acoes"><span>Cancelar</span><span class="pub" data-spot="3">Postar</span></div></div>',
+                    funcs: [
+                    { sel: '[data-spot="0"]', ic: 'ph-star', t: 'Avaliação já aberta', d: 'Sem procurar a empresa no Google: o cliente aproxima e só escolhe as estrelas.' },
+                    { sel: '[data-spot="1"]', ic: 'ph-chat-text', t: 'Comentário na hora', d: 'Com a experiência fresca, o cliente escreve um elogio que convence quem pesquisa depois.' },
+                    { sel: '[data-spot="2"]', ic: 'ph-camera', t: 'Fotos do cliente', d: 'Fotos reais na avaliação deixam o seu perfil no Google ainda mais confiável.' },
+                    { sel: '[data-spot="3"]', ic: 'ph-paper-plane-right', t: 'Publicado em segundos', d: 'Mais avaliações, nota mais alta e mais destaque nas buscas e no Maps.' }
                 ]}
             ];
             var SEG_VH = 55;   // quanto rolar (em vh) para cada cartão
@@ -4331,8 +4457,8 @@
             var cards = [], glares = [], sites = [], tours = [], spots = [];
             PRATICA_PROJECTS.forEach(function (pr) {
                 var site = document.createElement('div');
-                site.className = 'ip-site';
-                site.innerHTML = '<img src="' + pr.site + '" alt="" loading="lazy" decoding="async">' +
+                site.className = 'ip-site' + (pr.tela ? ' ip-html' : '');
+                site.innerHTML = (pr.tela || '<img src="' + pr.site + '" alt="" loading="lazy" decoding="async">') +
                     '<div class="ip-tour"><span class="ip-spot"><i class="ph-fill ph-hand-pointing ip-dedo"></i></span></div>';
                 screen.insertBefore(site, flash);
                 sites.push(site);
@@ -4340,8 +4466,8 @@
                 spots.push(site.querySelector('.ip-spot'));
 
                 var card = document.createElement('div');
-                card.className = 'tap-card-wrap';
-                card.innerHTML = '<img src="' + pr.card + '" alt="Cartão NFC ' + pr.name + '" width="1011" height="638" loading="lazy" decoding="async"><div class="tap-glare" aria-hidden="true"></div>';
+                card.className = 'tap-card-wrap' + (pr.cls ? ' ' + pr.cls : '');
+                card.innerHTML = '<img src="' + pr.card + '" alt="' + (pr.alt || 'Cartão NFC ' + pr.name) + '" width="' + (pr.cw || 1011) + '" height="' + (pr.ch || 638) + '" loading="lazy" decoding="async"><div class="tap-glare" aria-hidden="true"></div>';
                 stage.insertBefore(card, caption);
                 cards.push(card);
                 glares.push(card.querySelector('.tap-glare'));
@@ -4349,6 +4475,11 @@
 
             // data de hoje na tela de bloqueio (ex.: "quinta-feira, 1 de outubro")
             try { scene.querySelector('.ip-lock .d').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
+            // textos próprios de chaveiro/tag (tela de bloqueio e legenda)
+            var pr0 = PRATICA_PROJECTS[0];
+            if (pr0.lockTxt) scene.querySelector('.ip-lock .nfc').innerHTML = '<i class="ph ph-wifi-high"></i>' + pr0.lockTxt;
+            if (pr0.cap2) scene.querySelector('.tap-caption p:last-child').textContent = pr0.cap2;
+            var OBJ = pr0.obj || 'o cartão';
 
             var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
             var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
@@ -4358,7 +4489,7 @@
 
             function setCaption(i) {
                 capName.textContent = PRATICA_PROJECTS[i].name;
-                capCount.textContent = N > 1 ? (i + 1) + '/' + N : 'Projeto real';
+                capCount.textContent = N > 1 ? (i + 1) + '/' + N : (PRATICA_PROJECTS[i].cap1 || 'Projeto real');
             }
 
             scene.style.height = (100 + WT * SEG_VH) + 'vh';
@@ -4368,8 +4499,9 @@
             // a camada do tour fica exatamente em cima do print (que aparece inteiro, alinhado ao topo)
             function layoutTours() {
                 var sw = screen.clientWidth, sh = screen.clientHeight;
+                spotIdx = [];
                 PRATICA_PROJECTS.forEach(function (pr, k) {
-                    var w = sw, h = sw / pr.ar;
+                    var w = sw, h = pr.tela ? sh : sw / pr.ar;
                     if (h > sh) { h = sh; w = sh * pr.ar; }
                     tours[k].style.width = w + 'px'; tours[k].style.height = h + 'px';
                     tours[k].style.left = ((sw - w) / 2) + 'px';
@@ -4380,6 +4512,16 @@
                 if (spotIdx[k] === i) return;
                 spotIdx[k] = i;
                 var f = PRATICA_PROJECTS[k].funcs[i], q = f.r, pad = 0.8;
+                if (f.sel) {
+                    // tela em HTML: o destaque segue o elemento (posição sem os transforms da cena)
+                    var el = sites[k].querySelector(f.sel), x = 0, y = 0, n = el;
+                    while (n && n !== sites[k]) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+                    var m = 3;
+                    spots[k].style.left = (x - m) + 'px'; spots[k].style.top = (y - m) + 'px';
+                    spots[k].style.width = (el.offsetWidth + m * 2) + 'px'; spots[k].style.height = (el.offsetHeight + m * 2) + 'px';
+                    sites[k].querySelector('.tela').setAttribute('data-f', i);
+                    return;
+                }
                 spots[k].style.left = (q[0] - pad) + '%';
                 spots[k].style.top = (q[1] - pad * 0.5) + '%';
                 spots[k].style.width = (q[2] - q[0] + pad * 2) + '%';
@@ -4473,7 +4615,7 @@
                         card.style.visibility = 'visible';
                         card.style.transform = 'translate(-50%, -50%) translate(' + x.toFixed(1) + 'px,' + (y - tap).toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
                         card.style.opacity = op.toFixed(3);
-                        card.style.filter = 'drop-shadow(0 30px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 26px rgba(239,68,68,0.35))';
+                        card.style.filter = 'drop-shadow(0 30px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 26px ' + (PRATICA_PROJECTS[k].tela ? PRATICA_PROJECTS[k].tema.tc + '66' : 'rgba(239,68,68,0.35)') + ')';
                         card.style.zIndex = t < 0.44 ? 4 : 2;               // depois do toque fica atrás do celular
                         glares[k].style.setProperty('--glare', lerp(110, -10, seg(t, 0.05, 0.5)).toFixed(1) + '%');
                     }
@@ -4521,8 +4663,8 @@
                 // instrução no topo: o que fazer agora (nas cores do cliente da vez)
                 setTema(tourK >= 0 ? tourK : atual);
                 var Fa = PRATICA_PROJECTS[atual].funcs.length;
-                if (atualU < ABRE) setHint(atual === 0 ? 'Role para aproximar o cartão' : 'Aproximando o próximo cartão', true);
-                else if (atualU <= ABRE + Fa * FEAT) setHint('Role para ver cada função do site', true);
+                if (atualU < ABRE) setHint(atual === 0 ? 'Role para aproximar ' + OBJ : 'Aproximando o próximo cartão', true);
+                else if (atualU <= ABRE + Fa * FEAT) setHint(PRATICA_PROJECTS[atual].verFunc || 'Role para ver cada função do site', true);
                 else if (atual < N - 1) setHint('Role para aproximar o próximo cartão', true);
                 else setHint('Pronto! Assim seu cliente acessa tudo', false);
 
@@ -6684,7 +6826,8 @@ function linhaEu(texto) {
                     if (/\b(sim|quero|pode|claro|bora|inclui)\b/i.test(t)) return true;
                     return undefined;
                 },
-                explica: 'O *CRM Saturno* junta leads, conversas do WhatsApp, pedidos e mensalidades em um só painel. Você abre e já sabe quem precisa de resposta, o que está para vencer e quanto está entrando.\n\n' +
+                explica: 'O *CRM Saturno* é uma plataforma online com *login próprio*: entrando com ele, você *altera o seu site* (textos, preços, fotos e avisos), faz a *gestão de pedidos* e a *gestão de clientes*, tudo em um só painel. Junta também leads, conversas do WhatsApp e mensalidades: você abre e já sabe quem precisa de resposta, o que está para vencer e quanto está entrando.\n\n' +
+                    '• *Login para alterar o site*: mude textos, preços, fotos e avisos na hora, sem depender de ninguém.\n' +
                     '• *Funil de vendas visual*: cada negociação por etapa, em tabela ou em colunas de arrastar e soltar, com o valor em jogo em cada etapa.\n' +
                     '• *WhatsApp dentro do CRM*: converse sem sair do painel. Contato novo vira lead sozinho, sem digitar nada.\n' +
                     '• *Ficha completa do cliente*: dados, notas, tarefas, pedidos e o que ele já comprou, tudo no mesmo lugar.\n' +
@@ -7147,7 +7290,7 @@ function linhaEu(texto) {
     caber();
 })();
 </script>
-<style>.cena-espalhada{position:relative;margin:2rem 0 3rem}.tap-scene,.tap-scene *{overflow-anchor:none}.cena-olho{text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:.4em;font-size:9px;color:#ff4d5e;margin:0 0 -.5rem;position:relative;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.9)}.plans-section .cena-espalhada .tap-scene{margin:0 -1rem}</style>
+<style>.cena-espalhada{position:relative;margin:2rem 0 3rem}.tap-scene,.tap-scene *{overflow-anchor:none}.cena-olho{text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:.4em;font-size:9px;color:#ff4d5e;margin:0 0 -.5rem;position:relative;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.9)}.plans-section .cena-espalhada .tap-scene{margin:0 -1rem}.cena-ig{z-index:2;margin:0;padding:2.5rem 0 1rem;background:#050508;border-radius:1.75rem 1.75rem 0 0;box-shadow:0 -40px 50px -25px rgba(0,0,0,.7)}</style>
 <style>.sp-txt span.sp-beneficio{white-space:normal;overflow:visible;text-overflow:clip}
 .sp-txt b .sp-sob{display:inline;margin-left:5px;font-size:.72em;font-weight:400;letter-spacing:.02em;color:#9a9a9a;text-transform:none;font-style:normal;vertical-align:baseline}</style>
 <script>
