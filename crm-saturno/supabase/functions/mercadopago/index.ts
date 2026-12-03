@@ -27,7 +27,9 @@ const SITE = "https://www.saturnonfc.com.br";
 const ORIGENS = [SITE, "https://saturnonfc.com.br", "https://proposta.saturnonfc.com.br"];
 // crm: 1º mês do CRM (R$ 90,00/mês), cobrado junto com o pedido; as mensalidades seguintes
 // vão por link de assinatura do Stripe, enviado pela equipe depois de 1 mês.
-const PRECOS = { site: 630, cartao: 35, tag: 40, chaveiro: 30, crm: 90 };
+// Valores padrão: valem só se a tabela site_config (editada na CRM → "Site e preços") não responder.
+let PRECOS = { site: 630, cartao: 35, tag: 40, chaveiro: 30, crm: 90 };
+let ITENS_ATIVOS: Record<string, boolean> = { site: true, cartao: true, tag: true, chaveiro: true, crm: true };
 const MAX_QTD = 200;
 const MAX_POR_HORA = 60;
 
@@ -35,6 +37,20 @@ const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
+// preços valendo = os da CRM (site_config). Cache de 30 s para não consultar a cada clique.
+let precosEm = 0;
+async function carregarPrecos() {
+  if (Date.now() - precosEm < 30_000) return;
+  try {
+    const { data } = await db.from("site_config").select("dados").eq("id", 1).maybeSingle();
+    const p = data?.dados?.precos || {};
+    const num = (v: unknown, padrao: number) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= 99999 ? Math.round(n * 100) / 100 : padrao; };
+    PRECOS = { site: num(p.site, PRECOS.site), cartao: num(p.cartao, PRECOS.cartao), tag: num(p.tag, PRECOS.tag), chaveiro: num(p.chaveiro, PRECOS.chaveiro), crm: num(p.crm, PRECOS.crm) };
+    const it = data?.dados?.itens || {};
+    ITENS_ATIVOS = { site: it.site !== false, cartao: it.cartao !== false, tag: it.tag !== false, chaveiro: it.chaveiro !== false, crm: it.crm !== false };
+    precosEm = Date.now();
+  } catch (e) { console.error("site_config:", (e as Error).message); }
+}
 const chk = <T>({ data, error }: { data: T; error: Any }) => { if (error) throw new Error(error.message); return data; };
 const origemOk = (o: string | null) => !!o && (ORIGENS.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o));
 const cors = (o: string | null) => ({
@@ -92,6 +108,7 @@ export function montarPedido(b: Any) {
 }
 
 async function criarCheckout(b: Any) {
+  await carregarPrecos();
   const token = env("MP_ACCESS_TOKEN");
   if (!token) throw new Error("MP_ACCESS_TOKEN não configurado");
   const nome = texto(b?.nome, 60), empresa = texto(b?.empresa, 80);
@@ -102,6 +119,8 @@ async function criarCheckout(b: Any) {
   if (!/^[1-9]{2}\d{8,9}$/.test(telefone)) throw falha("informe o WhatsApp com DDD", 400);
   const ent = lerEndereco(b?.endereco);
   const p = montarPedido(b);
+  // item desligado na CRM ("Site e preços") não pode ser comprado
+  if ((p.cartoes && !ITENS_ATIVOS.cartao) || (p.tags && !ITENS_ATIVOS.tag) || (p.chaveiros && !ITENS_ATIVOS.chaveiro) || (p.crm && !ITENS_ATIVOS.crm)) throw falha("item indisponível no momento", 400);
 
   const umaHora = new Date(Date.now() - 3600_000).toISOString();
   const { count, error } = await db.from("mp_pedidos").select("id", { count: "exact", head: true }).gte("criado_em", umaHora);

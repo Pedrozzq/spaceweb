@@ -131,7 +131,7 @@ function enter(s) {
 // ------------------------------------------------------------------ rotas
 const VIEWS = {
   dashboard: viewDashboard, leads: viewLeads, tarefas: viewTarefas, pedidos: viewPedidos, clientes: viewClientes,
-  assinaturas: viewAssinaturas, produtos: viewProdutos, margem: viewMargem, plataformas: viewPlataformas, fluxo: viewFluxo, prolabore: viewProlabore, whatsapp: viewWhatsapp, mensagens: viewMensagens, analytics: viewAnalytics
+  assinaturas: viewAssinaturas, produtos: viewProdutos, margem: viewMargem, plataformas: viewPlataformas, fluxo: viewFluxo, prolabore: viewProlabore, whatsapp: viewWhatsapp, mensagens: viewMensagens, analytics: viewAnalytics, site: viewSite
 };
 let current = '';
 async function route(silent) {

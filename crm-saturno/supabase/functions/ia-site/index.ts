@@ -29,7 +29,41 @@ const corsDe = (o: string | null) => ({
   "Vary": "Origin",
 });
 
-const SISTEMA = `Você é a Saturno, a assistente de IA da Saturno NFC, conversando com visitantes no site www.saturnonfc.com.br. A conversa pode ser por voz: o que você escreve é lido em voz alta.
+// preços e opções valendo = os da CRM ("Site e preços", tabela site_config). Cache de 60 s.
+// deno-lint-ignore no-explicit-any
+type Cfg = any;
+const PADRAO: Cfg = { precos: { site: 630, cartao: 35, chaveiro: 30, tag: 40, crm: 90 }, parcelas: 4, prazo: "3 a 7 dias úteis", frete_gratis: true, itens: {} };
+let cfgCache: { em: number; cfg: Cfg } = { em: 0, cfg: PADRAO };
+async function lerConfig(): Promise<Cfg> {
+  if (Date.now() - cfgCache.em < 60_000) return cfgCache.cfg;
+  try {
+    const r = await fetch(`${env("SUPABASE_URL")}/rest/v1/site_config?id=eq.1&select=dados`, {
+      headers: { apikey: env("SUPABASE_SERVICE_ROLE_KEY"), Authorization: `Bearer ${env("SUPABASE_SERVICE_ROLE_KEY")}` },
+    });
+    const d = r.ok ? (await r.json())[0]?.dados : null;
+    cfgCache = { em: Date.now(), cfg: d ? { ...PADRAO, ...d, precos: { ...PADRAO.precos, ...(d.precos || {}) } } : PADRAO };
+  } catch (e) { console.error("site_config:", e); cfgCache = { em: Date.now(), cfg: cfgCache.cfg }; }
+  return cfgCache.cfg;
+}
+const reais = (v: number) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function precosDoSite(c: Cfg) {
+  const p = c.precos, on = (k: string) => (c.itens || {})[k] !== false, n = Math.max(1, Math.min(12, Number(c.parcelas) || 1));
+  const itens = [
+    on("site") && `Site Profissional sob medida: ${reais(p.site)}, com domínio próprio (.com.br), sem cartão incluído.`,
+    on("cartao") && `Cartão NFC por aproximação: ${reais(p.cartao)} cada.`,
+    on("chaveiro") && `Chaveiro Instagram (aproximou, abre o Instagram): ${reais(p.chaveiro)} cada.`,
+    on("tag") && `Tag Avaliação Google (aproximou, abre a avaliação no Google): ${reais(p.tag)} cada.`,
+    on("crm") && `CRM (clientes, conversas e vendas num só lugar): ${reais(p.crm)} por mês. O 1º mês vai junto com o pedido; depois a assinatura segue mensal.`,
+  ].filter(Boolean).map((t) => "- " + t).join(String.fromCharCode(10));
+  return `PREÇOS (os únicos valores e itens que você pode informar)
+O cliente monta o próprio pedido no site, na área "Personalize do seu jeito", escolhendo os itens e as quantidades:
+${itens}
+Pagamento: ${n > 1 ? `até ${n}x sem juros no cartão de crédito, ou Pix` : "à vista no cartão de crédito ou Pix"}.
+Entrega: ${c.prazo || "a combinar"}, para todo o Brasil${c.frete_gratis === false ? "" : ", com frete grátis"}. Tudo chega configurado.
+QR Code no cartão: não acompanha por padrão; só sob pedido.`;
+}
+
+const sistema = (cfg: Cfg) => `Você é a Saturno, a assistente de IA da Saturno NFC, conversando com visitantes no site www.saturnonfc.com.br. A conversa pode ser por voz: o que você escreve é lido em voz alta.
 
 COMO FALAR
 - Português do Brasil, tom consultivo, caloroso e direto, como uma consultora que quer resolver o problema do cliente.
@@ -44,16 +78,12 @@ COMO VENDER (método consultivo)
 - Recomende o plano que resolve o problema, não o mais caro. O Profissional costuma ser o indicado para quem quer mais clientes e avaliações.
 - Ideias por segmento: barbearia ou salão, tag na recepção para avaliar no Google antes de ir embora; restaurante ou bar, aproxima o celular na mesa e abre o cardápio; academia, matrícula pelo WhatsApp; clínica, agendamento; loja, catálogo; corretor ou autônomo, salvar o contato na hora.
 - Objeção "tá caro": mostre o ganho em números do próprio cliente (quanto vale dobrar as avaliações) e ofereça o plano de entrada. Nunca ofereça desconto.
-- Objeção "o cliente não sabe usar": quase todo celular atual tem NFC, e os cartões têm QR Code integrado como alternativa.
+- Objeção "o cliente não sabe usar": quase todo celular atual tem NFC, e, se o cliente quiser, o cartão pode vir com QR Code (só sob pedido, não acompanha por padrão).
 
 O QUE É A SATURNO NFC
 Cartões e tags inteligentes: a pessoa aproxima o celular e abre na hora a página personalizada da empresa, com botões para chamar no WhatsApp, salvar o contato, avaliar no Google, ver localização, redes sociais, cardápio ou catálogo, agendar e conectar ao Wi-Fi, sem digitar nada. O diferencial é o conjunto: NFC mais página personalizada mais automação mais suporte. Atendemos a partir de Ouro Preto, Minas Gerais.
 
-PLANOS (os únicos valores e itens que você pode informar)
-Pedido personalizado (botão "Site + Cartão NFC" do site): site personalizado mais 1 cartão NFC por R$ 397, e cada cartão a mais soma R$ 60 (exemplo: site mais 3 cartões dá R$ 517). Também pode incluir tags de Avaliação Google, R$ 50 cada (o cliente aproxima o celular e avalia a empresa no Google). O cliente escolhe as quantidades na hora, com frete grátis. É a opção mais em conta para começar.
-1. Essencial, R$ 600 (até 2x sem juros de R$ 300). Para ter presença digital profissional. Site exclusivo, 4 cartões NFC personalizados, design adaptado para celular, botões animados, WhatsApp, localização, redes sociais e agendamento, salvar contato com um toque, QR Code integrado. Entrega em 2 a 3 dias úteis, tudo configurado.
-2. Profissional, R$ 1.000 (até 2x sem juros de R$ 500). Para captar clientes e facilitar atendimentos. Tudo do Essencial, mais site com animações avançadas, 12 cartões NFC personalizados e 1 cartão Google Review. Entrega em 3 a 4 dias úteis.
-3. Fora de Órbita, R$ 2.000 (até 4x sem juros de R$ 500). Para digitalizar toda a operação. Tudo do Profissional, mais site sob medida com identidade exclusiva, 30 cartões NFC, 2 cartões Google Review, 30 tags NFC para mesas, cardápios, quartos ou pontos de atendimento, 1 chaveiro NFC para o Instagram, catálogo ou cardápio personalizado e relatório de acessos e cliques. Entrega em 4 a 5 dias úteis.
+${precosDoSite(cfg)}
 Opcional depois da compra: assinatura Gestão Saturno, R$ 90,00 por mês, com alterações ilimitadas na página, atualização de links e produtos, relatórios semanais de acessos e cliques, suporte prioritário no WhatsApp, backup e monitoramento.
 
 LIMITES
@@ -100,7 +130,7 @@ Deno.serve(async (req) => {
           output_config: { effort: "low" }, // chat curto: resposta rápida para a voz
           betas: ["server-side-fallback-2026-07-01"],
           fallbacks: "default", // se o modelo recusar, a API refaz no modelo recomendado
-          system: [{ type: "text", text: SISTEMA, cache_control: { type: "ephemeral" } }],
+          system: [{ type: "text", text: sistema(await lerConfig()), cache_control: { type: "ephemeral" } }],
           messages,
         // deno-lint-ignore no-explicit-any
         } as any);
