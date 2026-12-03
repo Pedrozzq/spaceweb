@@ -1376,38 +1376,6 @@
             font-size: calc(var(--ip-w) * 0.042); line-height: 1.25; font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
         .tela-st { display: flex; justify-content: space-between; align-items: center; height: 3em; padding: 0.7em 2em 0; font-weight: 600; font-size: 1.1em; }
         .tela-st i { margin-left: 0.15em; }
-        /* Instagram */
-        .igp-top { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 1em 0.5em; font-weight: 700; font-size: 1.15em; }
-        .igp-top .u { flex: 1; display: flex; align-items: center; gap: 0.25em; }
-        .igp-top .u i.v { color: #0095f6; font-size: 0.95em; }
-        .igp-row { display: flex; align-items: center; gap: 1em; padding: 0.4em 1em 0; }
-        .igp-av { width: 5.2em; height: 5.2em; flex-shrink: 0; border-radius: 50%; padding: 0.2em; background: conic-gradient(from 200deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
-        .igp-av img { width: 100%; height: 100%; border-radius: 50%; border: 0.18em solid #fff; background: #000; object-fit: cover; display: block; }
-        .igp-st { flex: 1; display: flex; flex-direction: column; gap: 0.2em; }
-        .igp-st .nm { font-weight: 700; font-size: 1.02em; }
-        .igp-st .nums { display: flex; gap: 1.4em; }
-        .igp-st .nums span { display: flex; flex-direction: column; font-size: 0.9em; }
-        .igp-st .nums b { font-size: 1.15em; }
-        .igp-bio { padding: 0.6em 1em 0; font-size: 0.92em; }
-        .igp-bio .cat { color: #737373; }
-        .igp-bio .lk { color: #00376b; font-weight: 600; display: flex; align-items: center; gap: 0.25em; margin-top: 0.15em; }
-        .igp-bt { display: flex; gap: 0.4em; padding: 0.8em 1em 0; }
-        .igp-bt span { flex: 1; text-align: center; padding: 0.45em 0; border-radius: 0.55em; font-weight: 600; font-size: 0.95em; background: #efefef; }
-        .igp-bt .seg { background: #0095f6; color: #fff; }
-        .igp-bt .mini { flex: 0 0 2.2em; }
-        .igp-dest { display: flex; gap: 0.9em; padding: 0.9em 1em 0; }
-        .igp-dest span { display: flex; flex-direction: column; align-items: center; gap: 0.25em; font-size: 0.78em; }
-        .igp-dest i { width: 3.6em; height: 3.6em; border-radius: 50%; border: 0.12em solid #dbdbdb; display: grid; place-items: center; font-size: 1.25em; color: #222; background: #fafafa; }
-        .igp-tabs { display: flex; margin-top: 0.8em; border-bottom: 1px solid #dbdbdb; }
-        .igp-tabs i { flex: 1; text-align: center; padding: 0.45em 0; font-size: 1.3em; color: #8e8e8e; }
-        .igp-tabs i.on { color: #000; box-shadow: inset 0 -0.1em 0 #000; }
-        .igp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.1em; }
-        .igp-grid span { aspect-ratio: 4 / 5; overflow: hidden; display: grid; place-items: center; background: #111; }
-        .igp-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .tela-nav { position: absolute; left: 0; right: 0; bottom: 0; height: 3.4em; padding-bottom: 0.8em; background: #fff; border-top: 1px solid #efefef;
-            display: flex; justify-content: space-around; align-items: center; font-size: 1.3em; }
-        .tela-nav img { width: 1.1em; height: 1.1em; border-radius: 50%; border: 0.08em solid #000; background: #000; }
-        .tela-nav::after { content: ""; position: absolute; bottom: 0.25em; left: 50%; width: 35%; height: 0.15em; transform: translateX(-50%); border-radius: 1em; background: #000; }
         /* Google: avaliar empresa */
         .gr-top { display: flex; align-items: center; padding: 0.6em 1.2em 0.9em; border-bottom: 1px solid #e8eaed; font-size: 1.1em; }
         .gr-top i { font-size: 1.2em; color: #5f6368; }
@@ -3209,6 +3177,67 @@
         <!-- Como Funciona na Prática -->
         <section id="pratica" class="w-full mb-16 relative">
             <div class="relative z-10">
+                <!-- MONTE SEU PLANO (logo acima da cena do Botânico) -->
+                <div id="monte-plano" class="plans-section w-full flex flex-col items-center mb-16">
+                    <header class="text-center w-full mb-16 flex flex-col items-center">
+                        <img src="img/logo.webp" alt="Saturno NFC" class="h-12 md:h-14 w-auto object-contain mb-6">
+                 <p class="text-saturno-gold text-xs md:text-sm font-bold tracking-[0.3em] uppercase mb-3 inline-block">
+        Maior Crescimento e Conversão
+    </p>
+    <h2 class="text-4xl md:text-6xl title-highlight uppercase">
+        <span class="text-white">Monte Seu</span> <span class="text-saturno-gold inline-block">Plano</span>
+    </h2>
+                    </header>
+    
+                    <!-- MONTADOR NA PÁGINA: usa os mesmos valores do montador em popup -->
+                    <div class="sp-cfg sps-cfg" id="sps-cfg">
+                        <div class="sp-row">
+                            <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" loading="lazy" decoding="async"></span>
+                            <span class="sp-txt"><em class="sp-val">R$ 630,00</em><b>Site Profissional <small class="sp-sob">sob medida</small></b><span class="sp-beneficio">Sua empresa online, vendendo 24 horas por dia e transformando visitas em clientes.</span></span>
+                            <span class="sp-tog"><input id="sps-site" data-item="site" type="checkbox" role="switch" checked aria-label="Incluir site por R$ 630"><i></i></span>
+                        </div>
+                        <div class="sp-row">
+                            <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" loading="lazy" decoding="async"></div>
+                            <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span></div>
+                            <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
+                                <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
+                                <input id="sps-n" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de cartões NFC">
+                                <button type="button" data-passo="1" data-alvo="sp-n" aria-label="Adicionar um cartão"><i class="ph ph-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-row">
+                            <div class="sp-thumb sp-thumb-chav"><img src="chaveiro-nfc-sem-fundo.webp" alt="" width="251" height="456" loading="lazy" decoding="async"></div>
+                            <div class="sp-txt"><em class="sp-val">R$ 30,00 cada</em><b>Chaveiro Instagram <em class="sp-opc">Opcional</em></b><span>Aproximou, abre o Instagram da sua empresa ou o seu pessoal.</span></div>
+                            <div class="sp-qtd" role="group" aria-label="Quantidade de chaveiros Instagram">
+                                <button type="button" data-passo="-1" data-alvo="sp-k" aria-label="Remover um chaveiro"><i class="ph ph-minus"></i></button>
+                                <input id="sps-k" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de chaveiros Instagram">
+                                <button type="button" data-passo="1" data-alvo="sp-k" aria-label="Adicionar um chaveiro"><i class="ph ph-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-row">
+                            <div class="sp-thumb sp-thumb-tag"><img src="img/tapreview-card.webp" alt="" loading="lazy" decoding="async"></div>
+                            <div class="sp-txt"><em class="sp-val">R$ 40,00 cada</em><b>Tag Google <em class="sp-opc">Opcional</em></b><span>Avaliações 5 estrelas a uma aproximação.</span></div>
+                            <div class="sp-qtd" role="group" aria-label="Quantidade de tags Avaliação Google">
+                                <button type="button" data-passo="-1" data-alvo="sp-g" aria-label="Remover uma tag"><i class="ph ph-minus"></i></button>
+                                <input id="sps-g" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de tags Avaliação Google">
+                                <button type="button" data-passo="1" data-alvo="sp-g" aria-label="Adicionar uma tag"><i class="ph ph-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-row">
+                            <span class="sp-thumb sp-thumb-ic"><i class="ph ph-users-three" aria-hidden="true"></i></span>
+                            <span class="sp-txt"><em class="sp-val">R$ 90,00/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Login para alterar o site, gerir pedidos e clientes</span></span>
+                            <span class="sp-tog"><input id="sps-crm" data-item="crm" type="checkbox" role="switch" aria-label="Incluir CRM: 1º mês de R$ 90,00 junto com o pedido"><i></i></span>
+                        </div>
+                        <a class="sp-oque" href="crm.html">O que é CRM?<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                        <div class="sp-total">
+                            <div><span class="sp-rot">Total</span><span class="sp-det" id="sps-det">Site Profissional</span></div>
+                            <div class="sp-valores"><strong id="sps-preco" aria-live="polite">R$ 630,00</strong><small class="sp-parcelas">4x de R$ 157,50 sem juros</small></div>
+                        </div>
+                        <button type="button" class="sp-pedir" id="sps-pedir">Fazer meu pedido</button>
+                        <span class="sp-frete sp-frete-ml"><span class="sp-frete-gratis">Frete grátis</span><span class="sp-full"><i class="ph-fill ph-lightning" aria-hidden="true"></i>FULL</span><span data-cfg="prazo-frete">· Entrega em 3 a 7 dias úteis</span></span>
+                    </div>
+                </div>
+
                 <div class="text-center mb-14 reveal-node">
                     <span class="font-bold uppercase tracking-[0.4em] text-[9px]" style="color:#ff4d5e;">Uso Pessoal &amp; Equipes Comerciais</span>
                     <h2 class="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter mt-3">Como Funciona na <span class="text-gradient-red">Prática</span></h2>
@@ -3279,79 +3308,34 @@
         </div>
         <!-- /stack-wrap (Vantagens Exclusivas + Como Funciona na Prática) -->
 
-        <!-- Cena do celular espalhada pela página: projeto Comfort Transport's (montada pelo script a partir de #tap-scene) -->
-        <section class="w-full cena-espalhada" aria-label="Comfort Transport's na prática">
-            <p class="cena-olho">Projeto real na prática</p>
-            <div class="tap-scene" data-projeto="0"></div>
-        </section>
-
-        <!-- ===================== SEÇÃO MONTE SEU PLANO ===================== -->
+        <!-- ===================== SEÇÃO PLANOS (o montador "Monte seu plano" fica acima da cena do Botânico, em #pratica) ===================== -->
         <section id="planos" class="plans-section px-4 mt-8 mb-20" style="width: 100vw; max-width: 100vw;">
             <div class="max-w-[1200px] mx-auto flex flex-col items-center">
-
-                <header class="text-center w-full mb-16 flex flex-col items-center">
-                    <img src="img/logo.webp" alt="Saturno NFC" class="h-12 md:h-14 w-auto object-contain mb-6">
-             <p class="text-saturno-gold text-xs md:text-sm font-bold tracking-[0.3em] uppercase mb-3 inline-block">
-    Maior Crescimento e Conversão
-</p>
-<h2 class="text-4xl md:text-6xl title-highlight uppercase">
-    <span class="text-white">Monte Seu</span> <span class="text-saturno-gold inline-block">Plano</span>
-</h2>
-                </header>
-
-                <!-- MONTADOR NA PÁGINA: usa os mesmos valores do montador em popup -->
-                <div class="sp-cfg sps-cfg" id="sps-cfg">
-                    <div class="sp-row">
-                        <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" loading="lazy" decoding="async"></span>
-                        <span class="sp-txt"><em class="sp-val">R$ 630,00</em><b>Site Profissional <small class="sp-sob">sob medida</small></b><span class="sp-beneficio">Sua empresa online, vendendo 24 horas por dia e transformando visitas em clientes.</span></span>
-                        <span class="sp-tog"><input id="sps-site" data-item="site" type="checkbox" role="switch" checked aria-label="Incluir site por R$ 630"><i></i></span>
-                    </div>
-                    <div class="sp-row">
-                        <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" loading="lazy" decoding="async"></div>
-                        <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span></div>
-                        <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
-                            <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
-                            <input id="sps-n" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de cartões NFC">
-                            <button type="button" data-passo="1" data-alvo="sp-n" aria-label="Adicionar um cartão"><i class="ph ph-plus"></i></button>
-                        </div>
-                    </div>
-                    <div class="sp-row">
-                        <div class="sp-thumb sp-thumb-chav"><img src="chaveiro-nfc-sem-fundo.webp" alt="" width="251" height="456" loading="lazy" decoding="async"></div>
-                        <div class="sp-txt"><em class="sp-val">R$ 30,00 cada</em><b>Chaveiro Instagram <em class="sp-opc">Opcional</em></b><span>Aproximou, abre o Instagram da sua empresa ou o seu pessoal.</span></div>
-                        <div class="sp-qtd" role="group" aria-label="Quantidade de chaveiros Instagram">
-                            <button type="button" data-passo="-1" data-alvo="sp-k" aria-label="Remover um chaveiro"><i class="ph ph-minus"></i></button>
-                            <input id="sps-k" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de chaveiros Instagram">
-                            <button type="button" data-passo="1" data-alvo="sp-k" aria-label="Adicionar um chaveiro"><i class="ph ph-plus"></i></button>
-                        </div>
-                    </div>
-                    <div class="sp-row">
-                        <div class="sp-thumb sp-thumb-tag"><img src="img/tapreview-card.webp" alt="" loading="lazy" decoding="async"></div>
-                        <div class="sp-txt"><em class="sp-val">R$ 40,00 cada</em><b>Tag Google <em class="sp-opc">Opcional</em></b><span>Avaliações 5 estrelas a uma aproximação.</span></div>
-                        <div class="sp-qtd" role="group" aria-label="Quantidade de tags Avaliação Google">
-                            <button type="button" data-passo="-1" data-alvo="sp-g" aria-label="Remover uma tag"><i class="ph ph-minus"></i></button>
-                            <input id="sps-g" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de tags Avaliação Google">
-                            <button type="button" data-passo="1" data-alvo="sp-g" aria-label="Adicionar uma tag"><i class="ph ph-plus"></i></button>
-                        </div>
-                    </div>
-                    <div class="sp-row">
-                        <span class="sp-thumb sp-thumb-ic"><i class="ph ph-users-three" aria-hidden="true"></i></span>
-                        <span class="sp-txt"><em class="sp-val">R$ 90,00/mês</em><b>CRM <em class="sp-opc">Opcional</em></b><span>Login para alterar o site, gerir pedidos e clientes</span></span>
-                        <span class="sp-tog"><input id="sps-crm" data-item="crm" type="checkbox" role="switch" aria-label="Incluir CRM: 1º mês de R$ 90,00 junto com o pedido"><i></i></span>
-                    </div>
-                    <a class="sp-oque" href="crm.html">O que é CRM?<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-                    <div class="sp-total">
-                        <div><span class="sp-rot">Total</span><span class="sp-det" id="sps-det">Site Profissional</span></div>
-                        <div class="sp-valores"><strong id="sps-preco" aria-live="polite">R$ 630,00</strong><small class="sp-parcelas">4x de R$ 157,50 sem juros</small></div>
-                    </div>
-                    <button type="button" class="sp-pedir" id="sps-pedir">Fazer meu pedido</button>
-                    <span class="sp-frete sp-frete-ml"><span class="sp-frete-gratis">Frete grátis</span><span class="sp-full"><i class="ph-fill ph-lightning" aria-hidden="true"></i>FULL</span><span data-cfg="prazo-frete">· Entrega em 3 a 7 dias úteis</span></span>
-                </div>
 
                 <!-- Cena do celular espalhada pela página: projeto PorElas Sem Glúten (montada pelo script a partir de #tap-scene) -->
                 <section class="w-full cena-espalhada" aria-label="PorElas Sem Glúten na prática">
                     <p class="cena-olho">Projeto real na prática</p>
                     <div class="tap-scene" data-projeto="2"></div>
                 </section>
+
+                <!-- ===================== HERO SCROLL-MORPH (vitrine animada do portfólio,
+                     entre "Entenda como funciona" e "5 Estrelas Sem Pesquisa") ===================== -->
+                <div class="morph-hero-wrapper" id="morph-hero-wrapper" style="width: 100vw; max-width: 100vw;">
+                    <section class="morph-hero" id="morph-hero" aria-label="Nossos projetos em destaque">
+                        <div class="morph-stage" id="morph-stage"></div>
+
+                        <div class="morph-text morph-intro-text" id="morph-intro-text">
+                            <h3>Cada marca. Uma experiência única.</h3>
+                            <p>Role para explorar</p>
+                        </div>
+
+                        <div class="morph-text morph-content-text" id="morph-content-text" style="opacity: 0;">
+                            <p class="morph-eyebrow text-saturno-gold inline-block">Trabalhos Já Concluídos</p>
+                            <h3 class="title-highlight uppercase"><span class="text-white">Nosso</span> <span class="text-saturno-gold inline-block">Portfólio</span></h3>
+                            <p>Cada cartão é uma marca real que já conectou pessoas com a tecnologia Saturno NFC. Continue rolando para ver todos.</p>
+                        </div>
+                    </section>
+                </div>
 
                 <!-- ASSINATURA / GESTÃO SATURNO -->
                 <div class="w-full max-w-4xl mx-auto mb-12">
@@ -3391,25 +3375,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- ===================== HERO SCROLL-MORPH (vitrine animada do portfólio,
-                     entre "Entenda como funciona" e "5 Estrelas Sem Pesquisa") ===================== -->
-                <div class="morph-hero-wrapper" id="morph-hero-wrapper" style="width: 100vw; max-width: 100vw;">
-                    <section class="morph-hero" id="morph-hero" aria-label="Nossos projetos em destaque">
-                        <div class="morph-stage" id="morph-stage"></div>
-
-                        <div class="morph-text morph-intro-text" id="morph-intro-text">
-                            <h3>Cada marca. Uma experiência única.</h3>
-                            <p>Role para explorar</p>
-                        </div>
-
-                        <div class="morph-text morph-content-text" id="morph-content-text" style="opacity: 0;">
-                            <p class="morph-eyebrow text-saturno-gold inline-block">Trabalhos Já Concluídos</p>
-                            <h3 class="title-highlight uppercase"><span class="text-white">Nosso</span> <span class="text-saturno-gold inline-block">Portfólio</span></h3>
-                            <p>Cada cartão é uma marca real que já conectou pessoas com a tecnologia Saturno NFC. Continue rolando para ver todos.</p>
-                        </div>
-                    </section>
                 </div>
 
                 <!-- Tag Google: mesma apresentação da 1ª seção do tapreview.html -->
@@ -3497,7 +3462,7 @@
             <p class="text-gray-400 text-sm mb-6">Tecnologia que aproxima marcas e pessoas.</p>
 
             <!-- Botão CTA Final -->
-            <a href="#planos" class="inline-block bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] mb-6 transform hover:scale-105 duration-200">
+            <a href="#monte-plano" class="inline-block bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] mb-6 transform hover:scale-105 duration-200">
                 Quero meu Cartão Inteligente
             </a>
 
@@ -4361,28 +4326,17 @@
                     { r: [5.4, 39.6, 94.6, 59.1], ic: 'ph-map-pin', t: 'Escolha a sua unidade', d: 'Ouro Preto e Lavras Novas, cada uma com cardápio, pedido no WhatsApp e rota até a loja.' },
                     { r: [37.5, 84.6, 62.5, 87.6], ic: 'ph-instagram-logo', t: 'Instagram a um toque', d: 'O cliente já segue a Botânico e acompanha as novidades.' }
                 ]},
-                // 6: chaveiro Instagram abre o perfil da Saturno (tela em HTML; funções apontam para [data-spot])
+                // 6: chaveiro Instagram abre o perfil da Saturno (print real do perfil @saturnonfc)
                 { name: 'Chaveiro Instagram', card: 'chaveiro-nfc-sem-fundo.webp', cw: 251, ch: 456, cls: 'tc-chav', obj: 'o chaveiro',
                     alt: 'Chaveiro NFC Instagram', lockTxt: 'Aproxime o Chaveiro', cap1: 'Chaveiro Instagram', cap2: 'Perfil aberto em segundos', verFunc: 'Role para ver o perfil',
                     tema: { tc: '#e1306c', tc2: '#833ab4', tbg1: 'rgba(40,8,30,.95)', tbg2: 'rgba(12,4,12,.96)', ttx: '#ffffff', tdesc: '#ecc9dc' },
-                    tela: '<a class="tela" href="https://www.instagram.com/saturnonfc/" target="_blank" rel="noopener" tabindex="-1">' +
-                        '<div class="tela-st"><span>9:41</span><span><i class="ph-fill ph-cell-signal-full"></i><i class="ph ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>' +
-                        '<div class="igp-top"><i class="ph ph-caret-left"></i><span class="u">saturnonfc <i class="ph-fill ph-seal-check v"></i></span><i class="ph ph-bell"></i><i class="ph ph-dots-three"></i></div>' +
-                        '<div class="igp-row"><span class="igp-av"><img src="logo-saturnonfc.webp" alt="" loading="lazy" decoding="async"></span>' +
-                            '<span class="igp-st"><span class="nm">𝗦𝗔𝗧𝗨𝗥𝗡𝗢 𝗡𝗙𝗖</span><span class="nums" data-spot="1"><span><b>156</b>seguidores</span><span><b>81</b>seguindo</span></span></span></div>' +
-                        '<div class="igp-bio" data-spot="2">🪐 Sites profissionais, cartões por aproximação, chaveiro NFC Instagram, Tag de avaliação do Google e CRM. #Personalize' +
-                            '<span class="lk"><i class="ph ph-link"></i>www.saturnonfc.com.br</span></div>' +
-                        '<div class="igp-bt"><span class="seg" data-spot="0">Seguir</span><span data-spot="3">Mensagem</span><span class="mini"><i class="ph ph-user-plus"></i></span></div>' +
-                        '<div class="igp-dest"><span><i class="ph ph-globe"></i>Sites</span><span><i class="ph ph-contactless-payment"></i>Cartões</span><span><i class="ph ph-instagram-logo"></i>Chaveiro</span><span><i class="ph ph-star"></i>Google</span></div>' +
-                        '<div class="igp-tabs"><i class="ph ph-squares-four on"></i><i class="ph ph-film-slate"></i><i class="ph ph-user-square"></i></div>' +
-                        '<div class="igp-grid" data-spot="4">' + ['cartoes/terapya.png', 'cartoes/maia.png', 'cartoes/venus.png', 'img/botanico.png', 'cartoes/8.png', 'cartoes/3.png'].map(function (s) { return '<span><img src="' + s + '" alt="" loading="lazy" decoding="async"></span>'; }).join('') + '</div>' +
-                        '<div class="tela-nav"><i class="ph-fill ph-house"></i><i class="ph ph-magnifying-glass"></i><i class="ph ph-plus-square"></i><i class="ph ph-film-slate"></i><img src="logo-saturnonfc.webp" alt=""></div></a>',
+                    site: 'img/mockup-instagram.webp', ar: 740 / 1600,
                     funcs: [
-                    { sel: '[data-spot="0"]', ic: 'ph-user-plus', t: 'Seguir com 1 toque', d: 'Aproximou o chaveiro, o perfil abre e o cliente já vira seguidor na hora.' },
-                    { sel: '[data-spot="1"]', ic: 'ph-users-three', t: 'Mais seguidores', d: 'Cada toque do chaveiro é um novo seguidor para a sua empresa, sem precisar procurar o @.' },
-                    { sel: '[data-spot="2"]', ic: 'ph-link', t: 'Bio e link do site', d: 'O cliente conhece o que você faz e chega ao seu site direto pela bio.' },
-                    { sel: '[data-spot="3"]', ic: 'ph-paper-plane-tilt', t: 'Mensagem no Direct', d: 'Um toque e o cliente já conversa com a sua empresa pelo Instagram.' },
-                    { sel: '[data-spot="4"]', ic: 'ph-squares-four', t: 'Seu feed como vitrine', d: 'Os posts mostram seus trabalhos e convencem antes mesmo do primeiro contato.' }
+                    { r: [3.8, 31.3, 45, 34.6], ic: 'ph-user-plus', t: 'Seguir com 1 toque', d: 'Aproximou o chaveiro, o perfil abre e o cliente já vira seguidor na hora.' },
+                    { r: [28, 14.7, 90, 18.8], ic: 'ph-users-three', t: 'Mais seguidores', d: 'Cada toque do chaveiro é um novo seguidor para a sua empresa, sem precisar procurar o @.' },
+                    { r: [3.4, 21.4, 91, 29.6], ic: 'ph-link', t: 'Bio e link do site', d: 'O cliente conhece o que você faz e chega ao seu site direto pela bio.' },
+                    { r: [46.4, 31.3, 87.6, 34.6], ic: 'ph-paper-plane-tilt', t: 'Mensagem no Direct', d: 'Um toque e o cliente já conversa com a sua empresa pelo Instagram.' },
+                    { r: [0.8, 41.2, 99.2, 81.4], ic: 'ph-squares-four', t: 'Seu feed como vitrine', d: 'Os posts mostram seus trabalhos e convencem antes mesmo do primeiro contato.' }
                 ]},
                 // 7: tag Google abre a avaliação da empresa (tela em HTML)
                 { name: 'Tag Avaliação Google', card: 'img/tapreview-card.webp', cw: 535, ch: 765, cls: 'tc-tag', obj: 'a tag',
@@ -4615,7 +4569,7 @@
                         card.style.visibility = 'visible';
                         card.style.transform = 'translate(-50%, -50%) translate(' + x.toFixed(1) + 'px,' + (y - tap).toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
                         card.style.opacity = op.toFixed(3);
-                        card.style.filter = 'drop-shadow(0 30px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 26px ' + (PRATICA_PROJECTS[k].tela ? PRATICA_PROJECTS[k].tema.tc + '66' : 'rgba(239,68,68,0.35)') + ')';
+                        card.style.filter = 'drop-shadow(0 30px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 26px ' + (PRATICA_PROJECTS[k].cls ? PRATICA_PROJECTS[k].tema.tc + '66' : 'rgba(239,68,68,0.35)') + ')';
                         card.style.zIndex = t < 0.44 ? 4 : 2;               // depois do toque fica atrás do celular
                         glares[k].style.setProperty('--glare', lerp(110, -10, seg(t, 0.05, 0.5)).toFixed(1) + '%');
                     }
