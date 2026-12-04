@@ -49,8 +49,8 @@ const reais = (v: number) => "R$ " + Number(v).toLocaleString("pt-BR", { minimum
 function precosDoSite(c: Cfg) {
   const p = c.precos, on = (k: string) => (c.itens || {})[k] !== false, n = Math.max(1, Math.min(12, Number(c.parcelas) || 1));
   const itens = [
-    on("site") && `Site Profissional sob medida: ${reais(p.site)}, com domínio próprio (.com.br), sem cartão incluído.`,
-    on("cartao") && `Cartão NFC por aproximação: ${reais(p.cartao)} cada.`,
+    on("site") && `Site Profissional sob medida: ${reais(p.site)}, com domínio próprio (.com.br)${on("cartao") ? " e, na promoção, 2 cartões NFC grátis (site + 2 cartões sai por " + reais(p.site) + ")" : ", sem cartão incluído"}.`,
+    on("cartao") && `Cartão NFC por aproximação: ${reais(p.cartao)} cada${on("site") ? " (cada cartão além dos 2 grátis que vêm com o site)" : ""}.`,
     on("chaveiro") && `Chaveiro Instagram (aproximou, abre o Instagram): ${reais(p.chaveiro)} cada.`,
     on("tag") && `Tag Avaliação Google (aproximou, abre a avaliação no Google): ${reais(p.tag)} cada.`,
     on("crm") && `CRM (clientes, conversas e vendas num só lugar): ${reais(p.crm)} por mês. O 1º mês vai junto com o pedido; depois a assinatura segue mensal.`,

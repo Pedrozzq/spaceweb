@@ -91,14 +91,20 @@ function quantidade(v: unknown) {
   return n;
 }
 
+// Promoção: com o site no pedido, os 2 primeiros cartões NFC são grátis (site + 2 cartões = preço do site).
+// Mesma regra do montador em index.html (CARTOES_GRATIS).
+const CARTOES_GRATIS = 2;
+
 // Único lugar que define o total cobrado.
 export function montarPedido(b: Any) {
   // site vem marcado por padrão; só sai do pedido quando o cliente desliga (site: false)
   const cartoes = quantidade(b?.cartoes), tags = quantidade(b?.tags), chaveiros = quantidade(b?.chaveiros ?? 0), crm = b?.crm === true, site = b?.site !== false;
   const itens: { id: string; title: string; quantity: number; unit_price: number; currency_id: string }[] = [];
   const partes: string[] = [];
-  if (site) { itens.push({ id: "site", title: "Site personalizado", quantity: 1, unit_price: PRECOS.site, currency_id: "BRL" }); partes.push("Site"); }
-  if (cartoes) { itens.push({ id: "cartao-nfc", title: "Cartão NFC", quantity: cartoes, unit_price: PRECOS.cartao, currency_id: "BRL" }); partes.push(`${cartoes} ${cartoes === 1 ? "cartão NFC" : "cartões NFC"}`); }
+  const gratis = site && ITENS_ATIVOS.cartao ? Math.min(cartoes, CARTOES_GRATIS) : 0, pagos = cartoes - gratis;
+  if (site) { itens.push({ id: "site", title: gratis ? `Site personalizado + ${gratis} ${gratis === 1 ? "cartão NFC grátis" : "cartões NFC grátis"}` : "Site personalizado", quantity: 1, unit_price: PRECOS.site, currency_id: "BRL" }); partes.push("Site"); }
+  if (pagos) itens.push({ id: "cartao-nfc", title: gratis ? "Cartão NFC adicional" : "Cartão NFC", quantity: pagos, unit_price: PRECOS.cartao, currency_id: "BRL" });
+  if (cartoes) partes.push(`${cartoes} ${cartoes === 1 ? "cartão NFC" : "cartões NFC"}${gratis ? (gratis === cartoes ? " grátis" : ` (${gratis} grátis)`) : ""}`);
   if (tags) { itens.push({ id: "tag-google", title: "Tag Avaliação Google", quantity: tags, unit_price: PRECOS.tag, currency_id: "BRL" }); partes.push(`${tags} ${tags === 1 ? "tag" : "tags"} Avaliação Google`); }
   if (chaveiros) { itens.push({ id: "chaveiro-nfc", title: "Chaveiro Instagram", quantity: chaveiros, unit_price: PRECOS.chaveiro, currency_id: "BRL" }); partes.push(`${chaveiros} ${chaveiros === 1 ? "chaveiro Instagram" : "chaveiros Instagram"}`); }
   if (crm) { itens.push({ id: "crm", title: "CRM Saturno (1º mês)", quantity: 1, unit_price: PRECOS.crm, currency_id: "BRL" }); partes.push("CRM (1º mês)"); }

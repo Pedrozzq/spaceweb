@@ -1827,6 +1827,13 @@
         .sp-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; }
         .sp-txt b { color: #f5f5f7; font-size: 15px; font-weight: 600; letter-spacing: -.012em; line-height: 1.2; }
         .sp-txt span { color: #86868b; font-size: 12px; line-height: 1.35; letter-spacing: -.005em; }
+        /* aviso verde: promoção de 2 cartões grátis com o site */
+        .sp-txt .sp-promo { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; padding: 3px 9px 3px 7px; border-radius: 999px;
+            background: rgba(52,199,89,.14); border: 1px solid rgba(52,199,89,.5); color: #4be37a; font-size: 11px; font-weight: 600; letter-spacing: 0; line-height: 1.2;
+            white-space: normal; box-shadow: 0 0 14px rgba(52,199,89,.22); animation: sp-promo-brilho 2.8s ease-in-out infinite; }
+        .sp-txt .sp-promo i { font-size: 13px; }
+        .sp-txt .sp-promo[hidden] { display: none; }
+        @keyframes sp-promo-brilho { 0%,100% { box-shadow: 0 0 10px rgba(52,199,89,.15); } 50% { box-shadow: 0 0 18px rgba(52,199,89,.4); } }
         .sp-oque { align-self: flex-end; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: -3px 4px -3px 0; color: #a1a1a6; font-size: 12.5px; font-weight: 500; letter-spacing: -.005em; transition: color .2s ease; }
         .sp-oque:hover { color: #fff; }
         .sp-frete.sp-frete-neon, .sp-frete.sp-frete-neon i { color: #39ff14; text-shadow: 0 0 10px rgba(57,255,20,.55); }
@@ -2984,10 +2991,10 @@
                             </div>
                             <div class="sp-row sp-anim" style="--i:2">
                                 <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" decoding="async"></div>
-                                <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span></div>
+                                <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span><span class="sp-promo"><i class="ph ph-gift" aria-hidden="true"></i>Você ganhou 2 cartões grátis com o site</span></div>
                                 <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
                                         <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
-                                        <input id="sp-n" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de cartões NFC">
+                                        <input id="sp-n" type="number" inputmode="numeric" min="0" max="200" value="2" aria-label="Quantidade de cartões NFC">
                                         <button type="button" data-passo="1" data-alvo="sp-n" aria-label="Adicionar um cartão"><i class="ph ph-plus"></i></button>
                                 </div>
                             </div>
@@ -3198,10 +3205,10 @@
                         </div>
                         <div class="sp-row">
                             <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" loading="lazy" decoding="async"></div>
-                            <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span></div>
+                            <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span><span class="sp-promo"><i class="ph ph-gift" aria-hidden="true"></i>Você ganhou 2 cartões grátis com o site</span></div>
                             <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
                                 <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
-                                <input id="sps-n" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de cartões NFC">
+                                <input id="sps-n" type="number" inputmode="numeric" min="0" max="200" value="2" aria-label="Quantidade de cartões NFC">
                                 <button type="button" data-passo="1" data-alvo="sp-n" aria-label="Adicionar um cartão"><i class="ph ph-plus"></i></button>
                             </div>
                         </div>
@@ -3412,7 +3419,7 @@
                         </details>
                         <details class="faq-item" name="faq">
                             <summary>Quanto custa?<i class="ph ph-caret-down" aria-hidden="true"></i></summary>
-                            <p>Você monta o seu pedido. O site excepcional custa <span data-cfg="preco-site">R$ 630</span>, com domínio próprio (.com.br) e sem cartão incluído. Cada cartão NFC custa <span data-cfg="preco-cartao">R$ 35</span>, cada chaveiro Instagram custa <span data-cfg="preco-chaveiro">R$ 30</span> e cada Tag Avaliação Google custa <span data-cfg="preco-tag">R$ 40</span>. O CRM é opcional, por <span data-cfg="preco-crm">R$ 90,00</span>/mês: o 1º mês vai junto com o pedido e, depois, a assinatura segue mensal.</p>
+                            <p>Você monta o seu pedido. O site excepcional custa <span data-cfg="preco-site">R$ 630</span>, com domínio próprio (.com.br) e, na promoção, 2 cartões NFC grátis. Cada cartão NFC adicional custa <span data-cfg="preco-cartao">R$ 35</span>, cada chaveiro Instagram custa <span data-cfg="preco-chaveiro">R$ 30</span> e cada Tag Avaliação Google custa <span data-cfg="preco-tag">R$ 40</span>. O CRM é opcional, por <span data-cfg="preco-crm">R$ 90,00</span>/mês: o 1º mês vai junto com o pedido e, depois, a assinatura segue mensal.</p>
                         </details>
                         <details class="faq-item" name="faq">
                             <summary>Posso parcelar?<i class="ph ph-caret-down" aria-hidden="true"></i></summary>
@@ -4047,29 +4054,51 @@
                 setTimeout(function () { var alvo = document.getElementById('conheca-tecnologia'); if (alvo) alvo.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 360);
             });
 
-            // montador de pedido: site = R$ 630 (sem cartão); cada cartão soma R$ 35; cada tag Google R$ 40; cada chaveiro R$ 30.
+            // montador de pedido: site = R$ 630 com 2 cartões grátis (promoção); cada cartão além desses soma R$ 35; cada tag Google R$ 40; cada chaveiro R$ 30.
             // CRM: R$ 90,00/mês. O 1º mês é cobrado junto com o pedido; depois de 1 mês a equipe
             // envia o link da assinatura (Stripe). Mesmo valor da função mercadopago (PRECOS.crm).
             // valores padrão; aplicaCfg() troca pelos da CRM (menu "Site e preços")
             var BASE = 630, POR_CARTAO = 35, POR_TAG = 40, POR_CHAVEIRO = 30, CRM_1MES = 90;
+            // promoção: com o site ligado, os 2 primeiros cartões NFC são grátis (o total do site + 2 cartões fica R$ 630).
+            // Mesma regra da função mercadopago (CARTOES_GRATIS).
+            var CARTOES_GRATIS = 2;
+            function cartoesPagos(c, site) { return site === false ? c : Math.max(0, c - CARTOES_GRATIS); }
             function parcTxt(total) { var n = cfgParc(); return n > 1 ? n + 'x de ' + brl(total / n) + ' sem juros' : 'à vista no cartão ou Pix'; }
             var crmIn = document.getElementById('sp-crm'), siteIn = document.getElementById('sp-site');
             var cIn = document.getElementById('sp-n'), gIn = document.getElementById('sp-g'), kIn = document.getElementById('sp-k');
             var brl = function (v) { return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
             function val(inp) { var n = parseInt(inp.value, 10), min = +inp.min, max = +inp.max; return isNaN(n) ? min : Math.min(max, Math.max(min, n)); }
             // o site vem marcado; só sai do pedido com site === false
-            function calcula(c, g, crm, site, k) { return Math.round(((site === false ? 0 : BASE) + c * POR_CARTAO + g * POR_TAG + (k || 0) * POR_CHAVEIRO + (crm ? CRM_1MES : 0)) * 100) / 100; }
+            function calcula(c, g, crm, site, k) { return Math.round(((site === false ? 0 : BASE) + cartoesPagos(c, site) * POR_CARTAO + g * POR_TAG + (k || 0) * POR_CHAVEIRO + (crm ? CRM_1MES : 0)) * 100) / 100; }
             function resumoDe(c, g, crm, site, k) {
                 var p = [];
                 if (site !== false) p.push(c || g || k || crm ? 'Site' : 'Site Profissional');
-                if (c) p.push(c + (c === 1 ? ' cartão NFC' : ' cartões NFC'));
+                if (c) {
+                    var gr = site === false ? 0 : Math.min(c, CARTOES_GRATIS);
+                    p.push(c + (c === 1 ? ' cartão NFC' : ' cartões NFC') + (gr ? (gr === c ? ' grátis' : ' (' + gr + ' grátis)') : ''));
+                }
                 if (g) p.push(g + (g === 1 ? ' tag Avaliação Google' : ' tags Avaliação Google'));
                 if (k) p.push(k + (k === 1 ? ' chaveiro Instagram' : ' chaveiros Instagram'));
                 if (crm) p.push('CRM (1º mês)');
                 return p.length ? p.join(' + ') : 'Escolha ao menos um item';
             }
             function resumoTxt() { return resumoDe(val(cIn), val(gIn), crmIn.checked, siteIn.checked, val(kIn)); }
-            window.saturnoMontador = {calcula: calcula, resumo: resumoDe, brl: brl, val: val};   // o pedido montado pela IA usa as mesmas regras
+            // rótulo do preço e aviso verde da promoção, conforme o site está ligado ou não (vale para os 3 montadores)
+            function pintaPromo(raiz, site) {
+                if (!raiz) return;
+                var inp = raiz.querySelector('[data-alvo="sp-n"]'), row = inp && inp.closest('.sp-row');
+                if (!row) return;
+                var on = site !== false && CARTOES_GRATIS > 0, v = row.querySelector('.sp-val'), aviso = row.querySelector('.sp-promo');
+                if (v) v.textContent = on ? CARTOES_GRATIS + ' grátis · ' + brl(POR_CARTAO) + ' cada adicional' : brl(POR_CARTAO) + ' cada';
+                if (aviso) aviso.hidden = !on;
+            }
+            // ligou o site: já entram os 2 cartões grátis; desligou: saem os 2 grátis
+            function ajustaCartoes(inp, siteOn) {
+                var n = parseInt(inp.value, 10) || 0;
+                inp.value = siteOn ? Math.max(n, CARTOES_GRATIS) : Math.max(0, n - CARTOES_GRATIS);
+                inp.value = val(inp);
+            }
+            window.saturnoMontador = {calcula: calcula, resumo: resumoDe, brl: brl, val: val, pintaPromo: pintaPromo, ajustaCartoes: ajustaCartoes};   // o pedido montado pela IA usa as mesmas regras
             var sec = document.getElementById('sps-cfg');
             function espelhaSecao(total) {
                 if (!sec) return;
@@ -4082,6 +4111,7 @@
                 document.getElementById('sps-preco').textContent = brl(total);
                 document.getElementById('sps-preco').parentNode.querySelector('.sp-parcelas').textContent = parcTxt(total);
                 document.getElementById('sps-det').textContent = resumoTxt();
+                pintaPromo(sec, siteIn.checked);
                 sec.querySelectorAll('.sp-qtd button').forEach(function (b) {
                     var inp = document.getElementById(b.getAttribute('data-alvo')), v = val(inp);
                     b.disabled = +b.getAttribute('data-passo') < 0 ? v <= +inp.min : v >= +inp.max;
@@ -4093,6 +4123,7 @@
                 preco.textContent = brl(total);
                 preco.parentNode.querySelector('.sp-parcelas').textContent = parcTxt(total);
                 document.getElementById('sp-det').textContent = resumoTxt();
+                pintaPromo(document.getElementById('sp-cfg'), siteIn.checked);
                 panel.querySelectorAll('.sp-qtd button').forEach(function (b) {
                     var inp = document.getElementById(b.getAttribute('data-alvo')), v = val(inp);
                     b.disabled = +b.getAttribute('data-passo') < 0 ? v <= +inp.min : v >= +inp.max;
@@ -4112,11 +4143,12 @@
                 inp.addEventListener('blur', function () { inp.value = val(inp); atualizaPreco(); });
             });
             crmIn.addEventListener('change', function () { atualizaPreco(true); });
-            siteIn.addEventListener('change', function () { atualizaPreco(true); });
+            siteIn.addEventListener('change', function () { ajustaCartoes(cIn, siteIn.checked); atualizaPreco(true); });
             // preços, itens visíveis e parcelas da CRM
             function aplicaCfg() {
                 var c = window.SATURNO_CFG || {}, p = c.precos || {}, it = c.itens || {};
                 BASE = +p.site; POR_CARTAO = +p.cartao; POR_TAG = +p.tag; POR_CHAVEIRO = +p.chaveiro; CRM_1MES = +p.crm;
+                CARTOES_GRATIS = it.cartao === false || it.site === false ? 0 : 2;
                 [['site', 'sp-site', 'sps-site', brl(BASE)], ['cartao', 'sp-n', 'sps-n', brl(POR_CARTAO) + ' cada'], ['chaveiro', 'sp-k', 'sps-k', brl(POR_CHAVEIRO) + ' cada'],
                  ['tag', 'sp-g', 'sps-g', brl(POR_TAG) + ' cada'], ['crm', 'sp-crm', 'sps-crm', brl(CRM_1MES) + '/mês']].forEach(function (x) {
                     var on = it[x[0]] !== false;
@@ -4147,7 +4179,7 @@
                     campo.addEventListener('blur', function () { atualizaPreco(); });
                 });
                 document.getElementById('sps-crm').addEventListener('change', function () { crmIn.checked = this.checked; atualizaPreco(true); });
-                document.getElementById('sps-site').addEventListener('change', function () { siteIn.checked = this.checked; atualizaPreco(true); });
+                document.getElementById('sps-site').addEventListener('change', function () { siteIn.checked = this.checked; ajustaCartoes(cIn, siteIn.checked); atualizaPreco(true); });
                 document.getElementById('sps-pedir').addEventListener('click', function () { document.getElementById('sp-pedir').click(); });
                 sec.querySelector('.sp-oque').addEventListener('click', function () {
                     try { sessionStorage.setItem('saturno_pedido', JSON.stringify({c: val(cIn), g: val(gIn), k: val(kIn), crm: crmIn.checked, s: siteIn.checked})); } catch (err) {}
@@ -4163,7 +4195,7 @@
                 // [ícone, título, o que é, o que fazer, ícone da ação, controle que a mão toca, cor do ícone]
                 var ITENS = [
                     ['ph-globe', 'Site Profissional', 'A página da sua empresa, com domínio próprio, fotos e botões de contato.', 'Já vem incluído. Toque na chave para tirar ou colocar.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#4da3ff,#0a64e0)'],
-                    ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app.', 'Toque no + para adicionar a quantidade de cartões.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(145deg,#ffd84d,#f29a0b)'],
+                    ['ph-contactless-payment', 'Cartão por aproximação', 'O cliente encosta o celular no cartão e o seu site abre na hora, sem app. Com o site, 2 cartões já vêm grátis.', 'Toque no + para adicionar mais cartões.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(145deg,#ffd84d,#f29a0b)'],
                     ['ph-instagram-logo', 'Chaveiro Instagram', 'Aproximou, abre o Instagram da sua empresa para o cliente seguir.', 'Toque no + para adicionar chaveiros.', 'ph-plus-circle', '[data-passo="1"]', 'linear-gradient(45deg,#f9a83a,#e1306c 55%,#8a3ab9)'],
                     ['ph-star', 'Tag Google', 'Fica no balcão: o cliente encosta o celular e já avalia sua empresa no Google.', 'Toque no + para adicionar tags.', 'ph-plus-circle', '[data-passo="1"]', 'conic-gradient(from 200deg,#4285f4,#34a853,#fbbc05,#ea4335,#4285f4)'],
                     ['ph-users-three', 'CRM', 'Login numa plataforma para alterar o seu site e gerir pedidos e clientes, por ' + brl(CRM_1MES) + '/mês.', 'Ligue a chave se quiser incluir.', 'ph-toggle-right', '.sp-tog', 'linear-gradient(145deg,#c77dff,#7b2cbf)'],
@@ -6334,6 +6366,7 @@ function linhaEu(texto) {
             function pinta() {
                 var nc = M.val(cI), ng = M.val(gI), nk = M.val(kI), total = M.calcula(nc, ng, crm.checked, site.checked, nk);
                 det.textContent = M.resumo(nc, ng, crm.checked, site.checked, nk);
+                if (M.pintaPromo) M.pintaPromo(c, site.checked);
                 preco.textContent = M.brl(total);
                 preco.parentNode.querySelector('.sp-parcelas').textContent = '4x de ' + M.brl(total / 4) + ' sem juros';
                 pedir.disabled = !total;
@@ -6353,7 +6386,7 @@ function linhaEu(texto) {
                 inp.addEventListener('blur', function () { inp.value = M.val(inp); pinta(); });
             });
             crm.addEventListener('change', pinta);
-            site.addEventListener('change', pinta);
+            site.addEventListener('change', function () { if (M.ajustaCartoes) M.ajustaCartoes(cI, site.checked); pinta(); });
             var oque = c.querySelector('.sp-oque');
             if (oque) { oque.target = '_blank'; oque.rel = 'noopener'; }
             pedir.addEventListener('click', function () {
