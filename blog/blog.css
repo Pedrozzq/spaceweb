@@ -104,3 +104,20 @@ h1 { font-size: clamp(30px, 5.5vw, 44px); line-height: 1.12; letter-spacing: -.0
   .topo nav a:not(.btn-wa):not(:first-child) { display: none; }
   .conteudo { font-size: 16px; }
 }
+
+/* Abas de temas do blog */
+.abas { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; margin: 0 0 22px; scrollbar-width: none; }
+.abas::-webkit-scrollbar { display: none; }
+.abas a {
+  flex: none; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none;
+  color: var(--suave); background: var(--cartao); border: 1px solid var(--borda); white-space: nowrap;
+}
+.abas a:hover { color: var(--texto); border-color: #3f3f46; }
+.abas a[aria-current="page"] { color: #120d00; background: linear-gradient(90deg, var(--ouro), var(--ouro2)); border-color: transparent; }
+.artigo .abas { margin-bottom: 18px; }
+.tema { margin: 34px 0 10px; }
+.tema-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.tema-topo h2 { margin: 0; font-size: 24px; letter-spacing: -.015em; }
+.tema-topo a { font-size: 14px; font-weight: 700; color: var(--ouro); text-decoration: none; white-space: nowrap; }
+.relacionados .mais { margin: 16px 0 0; font-weight: 700; }
+.relacionados .mais a { text-decoration: none; }

@@ -586,3 +586,21 @@ faq=[
 rel=["quanto-custa-cartao-de-visita-nfc", "cartao-de-visita-nfc-vale-a-pena", "linktree-ou-site-proprio"],
 ),
 ]
+
+# ---------------------------------------------------------------------------
+# Tema de cada artigo = aba do blog (cartao, site, instagram, google, crm).
+# ---------------------------------------------------------------------------
+TEMA_ANTIGOS = {
+    "o-que-e-cartao-de-visita-digital-nfc": "cartao", "cartao-nfc-funciona-no-iphone-e-android": "cartao",
+    "quanto-custa-cartao-de-visita-nfc": "cartao", "cartao-de-visita-nfc-vale-a-pena": "cartao",
+    "nfc-ou-qr-code-no-cartao-de-visita": "cartao", "como-conseguir-mais-avaliacoes-no-google": "google",
+    "como-gerar-link-de-avaliacao-do-google": "google", "o-que-colocar-no-cartao-de-visita-digital": "site",
+    "cartao-nfc-por-profissao": "cartao", "tags-nfc-para-restaurantes-e-lojas": "google",
+    "linktree-ou-site-proprio": "site", "como-ativar-nfc-no-celular": "cartao",
+    "chaveiro-nfc-para-instagram": "instagram", "onde-comprar-cartao-nfc-personalizado": "cartao",
+}
+for _a in ARTIGOS:
+    _a.setdefault("tema", TEMA_ANTIGOS[_a["slug"]])
+
+from artigos_novos import ARTIGOS_NOVOS
+ARTIGOS += ARTIGOS_NOVOS
