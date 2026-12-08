@@ -1,0 +1,25 @@
+# Saturno NFC — www.saturnonfc.com.br
+# O site está aberto para buscadores e agentes de IA.
+
+# Robôs da Meta (Meta AI / agente Muse, Facebook, Instagram e WhatsApp)
+User-agent: meta-webindexer
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: facebookexternalhit
+User-agent: FacebookBot
+Allow: /
+Disallow: /crm-saturno/
+Disallow: /api/
+Disallow: /obrigado.html
+
+# Demais buscadores e agentes de IA
+User-agent: *
+Allow: /
+Disallow: /crm-saturno/
+Disallow: /api/
+Disallow: /obrigado.html
+Disallow: /bvackup/
+Disallow: /supabase/
+Disallow: /skills/
+
+Sitemap: https://www.saturnonfc.com.br/sitemap.xml
