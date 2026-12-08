@@ -1,0 +1,106 @@
+/* Blog Saturno NFC — mesmo visual do site: fundo preto, dourado, Plus Jakarta Sans */
+:root {
+  --fundo: #050508;
+  --cartao: #0e0e14;
+  --borda: #1f1f29;
+  --texto: #f5f5f7;
+  --suave: #a1a1aa;
+  --ouro: #FFB800;
+  --ouro2: #FFD700;
+  --wa: #25D366;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ouro); }
+img { max-width: 100%; }
+
+/* Topo */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: rgba(5, 5, 8, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borda);
+}
+.marca { display: flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; font-weight: 800; letter-spacing: -.01em; }
+.marca img { width: 36px; height: 36px; object-fit: contain; }
+.marca b { color: var(--ouro); }
+.topo nav { display: flex; align-items: center; gap: clamp(10px, 3vw, 22px); font-size: 14px; font-weight: 600; }
+.topo nav a { color: var(--suave); text-decoration: none; }
+.topo nav a:hover { color: var(--texto); }
+.topo .btn-wa { color: #04120a; background: var(--wa); padding: 7px 14px; border-radius: 999px; }
+.topo .btn-wa:hover { color: #04120a; opacity: .9; }
+
+/* Conteúdo */
+main { max-width: 760px; margin: 0 auto; padding: 36px clamp(18px, 5vw, 24px) 64px; }
+main.lista { max-width: 1080px; }
+.trilha { font-size: 13px; color: var(--suave); margin-bottom: 18px; }
+.trilha a { color: var(--suave); text-decoration: none; }
+.trilha a:hover { color: var(--ouro); }
+.cat { display: inline-block; margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); }
+h1 { font-size: clamp(30px, 5.5vw, 44px); line-height: 1.12; letter-spacing: -.025em; margin: 0 0 14px; font-weight: 800; }
+.meta, .intro { color: var(--suave); font-size: 15px; margin: 0 0 28px; }
+.intro { font-size: 17px; max-width: 640px; }
+
+.conteudo { font-size: 17px; }
+.conteudo h2 { font-size: 25px; line-height: 1.25; letter-spacing: -.015em; margin: 40px 0 12px; }
+.conteudo p { margin: 0 0 18px; color: #e4e4e7; }
+.conteudo ul, .conteudo ol { padding-left: 22px; margin: 0 0 20px; color: #e4e4e7; }
+.conteudo li { margin-bottom: 8px; }
+.conteudo li::marker { color: var(--ouro); }
+.conteudo strong { color: #fff; }
+.conteudo code { background: #18181f; padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+.conteudo table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 15px; display: block; overflow-x: auto; }
+.conteudo th, .conteudo td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.conteudo th { color: var(--ouro); font-weight: 700; }
+
+/* FAQ */
+.faq { margin-top: 44px; }
+.faq h2, .relacionados h2 { font-size: 24px; margin: 0 0 14px; letter-spacing: -.015em; }
+.faq details { background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { margin: 10px 0 0; color: var(--suave); }
+
+/* Chamada */
+.cta {
+  margin: 48px 0; padding: 28px; border-radius: 22px;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 184, 0, .16), transparent 55%), var(--cartao);
+  border: 1px solid rgba(255, 184, 0, .35);
+}
+.cta-sel { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); }
+.cta h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.25; }
+.cta p { color: var(--suave); margin: 0 0 18px; }
+.cta-botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; color: #120d00; background: linear-gradient(90deg, var(--ouro), var(--ouro2)); }
+.btn:hover { opacity: .92; }
+.btn-sec { background: transparent; color: var(--texto); border: 1px solid #3f3f46; }
+
+/* Cards */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 18px; text-decoration: none;
+  background: var(--cartao); border: 1px solid var(--borda); color: var(--texto);
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: rgba(255, 184, 0, .5); transform: translateY(-2px); }
+.card h2, .card h3 { margin: 0; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--suave); font-size: 15px; line-height: 1.55; }
+.card .cat { margin: 0; }
+.card .ler { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--ouro); }
+
+/* Rodapé */
+.rodape { border-top: 1px solid var(--borda); padding: 28px 20px 40px; text-align: center; color: var(--suave); font-size: 14px; }
+.rodape p { margin: 4px 0; }
+.rodape a { color: var(--suave); }
+.rodape a:hover { color: var(--ouro); }
+.rodape .cnpj { font-size: 12px; opacity: .7; }
+
+@media (max-width: 520px) {
+  .topo nav a:not(.btn-wa):not(:first-child) { display: none; }
+  .conteudo { font-size: 16px; }
+}

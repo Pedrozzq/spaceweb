@@ -53,13 +53,26 @@
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
+  "@context": "https://schema.org",
+  "@graph": [
+    {
       "@type": "Organization",
+      "@id": "https://www.saturnonfc.com.br/#organization",
       "name": "Saturno NFC",
       "url": "https://www.saturnonfc.com.br/",
-      "logo": "https://www.saturnonfc.com.br/logo-saturnonfc.webp",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.saturnonfc.com.br/logo-saturnonfc.webp"
+      },
+      "image": "https://www.saturnonfc.com.br/img/og-saturno.jpg",
+      "description": "Cartões de visita digitais NFC, tags NFC de avaliação do Google, chaveiro NFC para Instagram e sites profissionais com domínio próprio para empresas e profissionais. Entrega para todo o Brasil com frete grátis.",
       "email": "saturnonfc@gmail.com",
+      "telephone": "+55-31-92006-7518",
       "taxID": "67.786.048/0001-48",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Brasil"
+      },
       "sameAs": [
         "https://www.instagram.com/saturnonfc"
       ],
@@ -67,10 +80,202 @@
         "@type": "ContactPoint",
         "telephone": "+55-31-92006-7518",
         "contactType": "sales",
-        "availableLanguage": "Portuguese"
+        "availableLanguage": "Portuguese",
+        "url": "https://wa.me/5531920067518"
       },
-      "description": "Cartões de visita inteligentes e tags NFC com página personalizada, automação e CRM para empresas."
+      "knowsAbout": [
+        "cartão de visita digital",
+        "cartão de visita NFC",
+        "cartão de visita por aproximação",
+        "tag NFC",
+        "avaliações no Google",
+        "QR Code",
+        "site profissional"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Produtos Saturno NFC",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "price": "630.00",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.saturnonfc.com.br/",
+            "seller": {
+              "@id": "https://www.saturnonfc.com.br/#organization"
+            },
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Site profissional sob medida com domínio próprio",
+              "description": "Site para celular com a identidade da sua marca, domínio .com.br e botões de WhatsApp, localização, redes, agendamento e salvar contato. Na promoção, acompanha 2 cartões NFC.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Saturno NFC"
+              },
+              "image": "https://www.saturnonfc.com.br/img/og-saturno.jpg"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "35.00",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.saturnonfc.com.br/",
+            "seller": {
+              "@id": "https://www.saturnonfc.com.br/#organization"
+            },
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Cartão de visita digital NFC",
+              "description": "Cartão de visita por aproximação: o cliente encosta o celular e o seu site abre na hora. Funciona em iPhone e Android, sem aplicativo, com QR Code opcional.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Saturno NFC"
+              },
+              "image": "https://www.saturnonfc.com.br/img/og-saturno.jpg"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "30.00",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.saturnonfc.com.br/",
+            "seller": {
+              "@id": "https://www.saturnonfc.com.br/#organization"
+            },
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Chaveiro NFC para Instagram",
+              "description": "Chaveiro por aproximação que abre o Instagram da empresa ou o perfil pessoal.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Saturno NFC"
+              },
+              "image": "https://www.saturnonfc.com.br/img/og-saturno.jpg"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "40.00",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.saturnonfc.com.br/",
+            "seller": {
+              "@id": "https://www.saturnonfc.com.br/#organization"
+            },
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Tag NFC de avaliação do Google",
+              "description": "Tag por aproximação que abre a página de avaliação da empresa no Google.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Saturno NFC"
+              },
+              "image": "https://www.saturnonfc.com.br/img/og-saturno.jpg"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "90.00",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.saturnonfc.com.br/",
+            "seller": {
+              "@id": "https://www.saturnonfc.com.br/#organization"
+            },
+            "itemOffered": {
+              "@type": "Product",
+              "name": "CRM Saturno",
+              "description": "Painel com leads, conversas do WhatsApp, pedidos, clientes e mensalidades.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Saturno NFC"
+              },
+              "image": "https://www.saturnonfc.com.br/img/og-saturno.jpg"
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "90.00",
+              "priceCurrency": "BRL",
+              "unitText": "mês",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "MON"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.saturnonfc.com.br/#website",
+      "name": "Saturno NFC",
+      "url": "https://www.saturnonfc.com.br/",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://www.saturnonfc.com.br/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.saturnonfc.com.br/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como funciona o cartão NFC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É o mesmo chip do pagamento por aproximação. A pessoa aproxima o celular e o seu site abre no navegador, sem instalar aplicativo. Não usa bateria e funciona na maioria dos celulares recentes, iPhone e Android. Se quiser, o cartão pode vir com QR Code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que tem no site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Design profissional adaptado para celular, botões de WhatsApp, localização, redes sociais e agendamento, além de um botão para salvar o contato com um toque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você monta o seu pedido. O site profissional custa R$ 630, com domínio próprio (.com.br) e, na promoção, 2 cartões NFC grátis. Cada cartão NFC adicional custa R$ 35, cada chaveiro Instagram custa R$ 30 e cada Tag Avaliação Google custa R$ 40. O CRM é opcional, por R$ 90,00/mês."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso parcelar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. No cartão de crédito, em até 4x sem juros, ou no Pix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é o prazo de entrega?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3 a 7 dias úteis, a depender do projeto. Enviamos para todo o Brasil, com frete grátis, e tudo chega configurado e funcionando."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se eu quiser alterar o site depois?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quem altera é a nossa equipe. Durante a produção, os ajustes já estão incluídos até você aprovar o site. Depois da entrega, as atualizações são feitas pela Gestão Saturno, um serviço opcional, e o cartão nunca precisa ser trocado."
+          }
+        }
+      ]
     }
+  ]
+}
     </script>
 
   
@@ -3523,6 +3728,7 @@
 
             <!-- Informações da empresa -->
             <div class="mt-8 flex flex-col items-center gap-1.5 text-xs text-gray-500">
+                <p><a href="blog/" class="hover:text-[#FFB800] transition-colors">Blog: guias sobre cartão de visita digital NFC</a></p>
                 <p>CNPJ: 67.786.048/0001-48</p>
                 <p><a href="mailto:saturnonfc@gmail.com" class="hover:text-[#25D366] transition-colors">saturnonfc@gmail.com</a></p>
                 <p><a href="https://wa.me/5531920067518" target="_blank" rel="noopener noreferrer" class="hover:text-[#25D366] transition-colors">(31) 92006-7518</a></p>
