@@ -732,7 +732,7 @@ async function viewIntegracao() {
         <p class="small mut">Headers: <code>apikey: ANON_KEY</code> e <code>Content-Type: application/json</code>. Passo a passo no README.</p>
       </div>
     </div>
-    <div class="card" style="margin-bottom:14px"><h3>Exemplo · salvar lead</h3><div class="code">${esc(curl('agente_salvar_lead', {p_chave: K, p_dados: {telefone: '31999998888', nome: 'Ana Souza', empresa: 'Café Central', cidade: 'Ouro Preto', interesse: 'Plano Essencial', valor: 600}}))}</div></div>
+    <div class="card" style="margin-bottom:14px"><h3>Exemplo · salvar lead</h3><div class="code">${esc(curl('agente_salvar_lead', {p_chave: K, p_dados: {telefone: '31999998888', nome: 'Ana Souza', empresa: 'Café Central', cidade: 'Ouro Preto', interesse: 'Site Profissional', valor: 600}}))}</div></div>
     <div class="card"><h3>Exemplo · chamar atendente</h3><div class="code">${esc(curl('agente_chamar_humano', {p_chave: K, p_telefone: '31999998888', p_motivo: 'Quer fechar o plano Profissional'}))}</div></div>`;
   $('#kcopy').onclick = () => copiar($('#kval').textContent, 'Chave copiada');
   $('#knew').onclick = async () => { if (!confirm('Gerar nova chave? A antiga para de funcionar na hora.')) return;

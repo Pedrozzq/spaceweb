@@ -44,7 +44,7 @@ create table if not exists public.leads (
   email          text,
   empresa        text,
   cidade         text,
-  interesse      text,                             -- plano/produto de interesse (ex.: Essencial, Espelho)
+  interesse      text,                             -- produto de interesse (ex.: Site Profissional, Espelho)
   valor          numeric(10,2) not null default 0 check (valor >= 0),   -- valor estimado do negócio
   etapa          text not null default 'novo'
                  check (etapa in ('novo','ia','humano','reuniao','proposta','ganho','perdido','sem_interesse')),
@@ -537,14 +537,13 @@ end $$;
 -- ---------------------------------------------------------------------
 insert into public.produtos (nome, categoria, preco, recorrente, descricao)
 select * from (values
-  ('Plano Essencial',                     'Planos',            600.00, false, 'Cartão NFC + página personalizada'),
-  ('Plano Profissional',                  'Planos',           1000.00, false, 'Cartões NFC + página completa'),
-  ('Plano Fora de Órbita',                'Planos',           2000.00, false, 'Para grandes empresas'),
-  ('Cartão NFC avulso',                   'Cartões NFC',         0.00, false, 'Defina o preço no CRM'),
-  ('Cartão Google Avaliação',             'Google Avaliação',   60.00, false, '1 cartão de avaliação no Google'),
-  ('Kit 2 Cartões Google Avaliação',      'Google Avaliação',  100.00, false, '2 cartões de avaliação no Google'),
-  ('Espelho Instagramável',               'Espelhos',            0.00, false, 'Defina o preço no CRM'),
-  ('Manutenção da página NFC (mensal)',   'Serviços',           90.00, true,  'Alterações ilimitadas, relatórios e suporte')
+  ('Site Profissional',                   'Monte do seu jeito', 630.00, false, 'Site sob medida com domínio próprio; na promoção, 2 cartões NFC grátis'),
+  ('Cartão NFC por aproximação',          'Monte do seu jeito',  35.00, false, 'Aproximou, o site abre na hora no celular'),
+  ('Chaveiro Instagram',                  'Monte do seu jeito',  30.00, false, 'Aproximou, abre o Instagram'),
+  ('Tag Google',                          'Monte do seu jeito',  40.00, false, 'Avaliações no Google a uma aproximação'),
+  ('Cartão Google Avaliação',             'Google Avaliação',    60.00, false, 'Google Review avulso, frete incluso'),
+  ('Espelho Instagramável',               'Espelhos',             0.00, false, 'Defina o preço no CRM'),
+  ('Gestão Saturno + CRM (mensal)',       'Serviços',            90.00, true,  'Alterações ilimitadas, relatórios, suporte e CRM')
 ) v(nome, categoria, preco, recorrente, descricao)
 where not exists (select 1 from public.produtos);
 

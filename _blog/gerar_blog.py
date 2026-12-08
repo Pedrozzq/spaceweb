@@ -177,7 +177,7 @@ salvar("index.html", indice())
 salvar("feed.xml", feed())
 
 # sitemap: páginas do site + blog
-paginas = [("", "1.0"), ("nfc.html", "0.9"), ("planos.html", "0.9"), ("tapreview.html", "0.8"),
+paginas = [("", "1.0"), ("nfc.html", "0.9"), ("tapreview.html", "0.8"),
            ("espelho-instagram.html", "0.8"), ("crm.html", "0.8"), ("campanha.html", "0.7"),
            ("projetos.html", "0.7"), ("blog/", "0.8")] + [("blog/" + a["slug"] + ".html", "0.7") for a in ARTIGOS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

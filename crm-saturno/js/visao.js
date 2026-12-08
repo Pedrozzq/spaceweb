@@ -99,7 +99,7 @@ async function viewDashboard() {
   });
   G.barras($('#dLucro'), lucro, {fmt: (v, eixo) => eixo ? brlCurto(v) : brl(v), nome: 'Lucro estimado', cor: 'var(--c2)'});
   total($('#dLucroTot'), lucro);
-  // planos aparecem pelo nome (Plano Essencial, Profissional...); o resto pela categoria.
+  // produtos da categoria 'Planos' aparecem pelo nome; o resto pela categoria.
   // vendas ganhas sem pedido (ex.: vindas do CRM antigo) entram pelo plano/produto de interesse
   const chave = (nome, categoria) => { const p = prods.find(x => x.nome.toLowerCase() === String(nome || '').toLowerCase()), c = categoria || p?.categoria || 'Outros';
     return c === 'Planos' ? p?.nome || nome || 'Planos' : c; };

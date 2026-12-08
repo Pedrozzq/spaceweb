@@ -1053,8 +1053,7 @@
 
             <span class="tr-label">Quantidade</span>
             <div class="tr-choices">
-                <label class="tr-choice"><input type="radio" name="qtd" value="1" checked><span>1 Google Review<small>R$ 60</small></span></label>
-                <label class="tr-choice"><input type="radio" name="qtd" value="2"><span>2 Google Review<small>R$ 100</small></span></label>
+                <label class="tr-choice" style="grid-column: 1 / -1"><input type="radio" name="qtd" value="1" checked><span>1 Google Review<small>R$ 60</small></span></label>
             </div>
 
             <label class="tr-label" for="trNome">Nome completo</label>
@@ -1089,7 +1088,7 @@
     <script>
         (function () {
             var PHONE = '5531920067518';
-            var PRICES = { '1': 'R$ 60', '2': 'R$ 100' };
+            var PRICES = { '1': 'R$ 60' };
             var modal = document.getElementById('trModal');
             var form = document.getElementById('trForm');
             var total = document.getElementById('trTotal');
@@ -1162,8 +1161,8 @@
                     'Forma de pagamento: ' + f.get('pag')
                 ].join('\n');
 
-                if (window.fbq) fbq('track', 'Lead', { content_name: 'TapReview', value: qtd === '2' ? 100 : 60, currency: 'BRL' });
-                if (window.gtag) gtag('event', 'generate_lead', { item_name: 'TapReview', value: qtd === '2' ? 100 : 60, currency: 'BRL' });
+                if (window.fbq) fbq('track', 'Lead', { content_name: 'TapReview', value: 60, currency: 'BRL' });
+                if (window.gtag) gtag('event', 'generate_lead', { item_name: 'TapReview', value: 60, currency: 'BRL' });
 
                 window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
                 close();

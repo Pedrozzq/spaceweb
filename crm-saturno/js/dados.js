@@ -166,19 +166,18 @@ function demoApi() {
   const pick = a => a[rnd(a.length)];
 
   const produtos = [
-    ['Plano Essencial', 'Planos', 600, false, 'Cartão NFC + página personalizada'],
-    ['Plano Profissional', 'Planos', 1000, false, 'Cartões NFC + página completa'],
-    ['Plano Fora de Órbita', 'Planos', 2000, false, 'Para grandes empresas'],
-    ['Cartão NFC avulso', 'Cartões NFC', 120, false, 'Cartão PVC com chip NFC'],
-    ['Cartão Google Avaliação', 'Google Avaliação', 60, false, '1 cartão de avaliação no Google'],
-    ['Kit 2 Cartões Google Avaliação', 'Google Avaliação', 100, false, '2 cartões de avaliação no Google'],
+    ['Site Profissional', 'Monte do seu jeito', 630, false, 'Site sob medida com domínio próprio; na promoção, 2 cartões NFC grátis'],
+    ['Cartão NFC por aproximação', 'Monte do seu jeito', 35, false, 'Aproximou, o site abre na hora no celular'],
+    ['Chaveiro Instagram', 'Monte do seu jeito', 30, false, 'Aproximou, abre o Instagram'],
+    ['Tag Google', 'Monte do seu jeito', 40, false, 'Avaliações no Google a uma aproximação'],
+    ['Cartão Google Avaliação', 'Google Avaliação', 60, false, 'Google Review avulso, frete incluso'],
     ['Espelho Instagramável', 'Espelhos', 890, false, 'Espelho com logo e NFC'],
-    ['Manutenção da página NFC (mensal)', 'Serviços', 90, true, 'Alterações ilimitadas, relatórios e suporte']
+    ['Gestão Saturno + CRM (mensal)', 'Serviços', 90, true, 'Alterações ilimitadas, relatórios, suporte e CRM']
   ].map(([nome, categoria, preco, recorrente, descricao], i) => ({id: uid(), nome, categoria, preco, recorrente, descricao, ativo: true, excluido: false,
     estoque: categoria === 'Google Avaliação' ? 40 : categoria === 'Espelhos' ? 3 : null, criado_em: iso(now - 200 * D + i)}));
   const P = n => produtos.find(p => p.nome === n);
-  const custos = [['Plano Essencial', 95], ['Plano Profissional', 160], ['Plano Fora de Órbita', 380], ['Cartão NFC avulso', 22],
-    ['Cartão Google Avaliação', 9.5], ['Kit 2 Cartões Google Avaliação', 19], ['Espelho Instagramável', 310]]
+  const custos = [['Site Profissional', 95], ['Cartão NFC por aproximação', 11], ['Chaveiro Instagram', 9], ['Tag Google', 9.5],
+    ['Cartão Google Avaliação', 9.5], ['Espelho Instagramável', 310]]
     .map(([n, custo]) => ({produto_id: P(n).id, custo, frete: n.includes('Espelho') ? 45 : 0, taxa_pct: 6, fornecedor: null}));
 
   const dia = ms => dayKey(ms);
@@ -200,8 +199,8 @@ function demoApi() {
     'Paulo', 'Renata', 'Sérgio', 'Tatiane', 'Vítor', 'Yasmin', 'Rafael', 'Camila', 'Thiago', 'Juliana', 'Mateus', 'Letícia', 'André', 'Priscila', 'Gustavo'];
   const sobren = ['Souza', 'Lima', 'Alves', 'Pereira', 'Costa', 'Rocha', 'Martins', 'Ribeiro', 'Faria', 'Teixeira'];
   const cidades = ['Ouro Preto', 'Ouro Preto', 'Ouro Preto', 'Mariana', 'Belo Horizonte', 'Itabirito', 'Congonhas'];
-  const interesses = [['Plano Essencial', 600], ['Plano Essencial', 600], ['Plano Profissional', 1000], ['Plano Fora de Órbita', 2000],
-    ['Cartão Google Avaliação', 100], ['Espelho Instagramável', 890], ['Plano Profissional', 1000]];
+  const interesses = [['Site Profissional', 630], ['Site Profissional', 700], ['Site Profissional', 735], ['Site Profissional', 800],
+    ['Cartão Google Avaliação', 60], ['Espelho Instagramável', 890], ['Tag Google', 120]];
   const origens = ['whatsapp', 'whatsapp', 'instagram', 'site', 'indicacao', 'google', 'agente'];
 
   const clientes = [], leads = [], atividades = [], tarefas = [], pedidos = [], itens = [], assinaturas = [], pagamentosA = [];
@@ -229,7 +228,7 @@ function demoApi() {
         bairro: pick(['Centro', 'Pilar', 'Antônio Dias', 'Bauxita', 'Barra']), cidade: l.cidade, uf: 'MG', cep: '35400-000', link_pagina: `https://saturnonfc.com.br/${emp.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, '-')}`,
         link_avaliacao: null, observacoes: null, tags: i % 4 === 0 ? ['Indicou clientes'] : [], origem: l.origem, criado_em: l.etapa_em};
       clientes.push(c); l.cliente_id = c.id;
-      const prod = P(interesse) || P('Plano Essencial');
+      const prod = P(interesse) || P('Site Profissional');
       const st = Date.parse(l.etapa_em) < now - 20 * D ? 'entregue' : pick(['arte', 'aprovacao', 'producao', 'enviado']);
       const ped = {id: uid(), numero: 0, cliente_id: c.id, lead_id: l.id, status: st, forma_pagamento: pick(['pix', 'pix', 'cartao_credito', 'link']), parcelas: 1,
         pago: st === 'entregue' || rnd(2) === 0, tipo_entrega: pick(['correios', 'motoboy', 'retirada']), endereco_entrega: null, codigo_rastreio: st === 'enviado' ? 'QB' + (100000000 + rnd(899999999)) + 'BR' : null,
@@ -238,7 +237,7 @@ function demoApi() {
       itens.push({id: uid(), pedido_id: ped.id, produto_id: prod.id, produto: prod.nome, categoria: prod.categoria, quantidade: 1, preco_unitario: prod.preco, personalizacao: `Arte com logo ${emp}`});
       if (rnd(3) === 0) { const g = P('Cartão Google Avaliação'); itens.push({id: uid(), pedido_id: ped.id, produto_id: g.id, produto: g.nome, categoria: g.categoria, quantidade: 2, preco_unitario: g.preco, personalizacao: null}); }
       if (prod.categoria === 'Planos' && rnd(3) !== 0) {
-        const venc = somaMes(dayKey(Date.parse(l.etapa_em)), 1), m = P('Manutenção da página NFC (mensal)');
+        const venc = somaMes(dayKey(Date.parse(l.etapa_em)), 1), m = P('Gestão Saturno + CRM (mensal)');
         let prox = venc; while (diasAte(prox) < -3) prox = somaMes(prox);
         assinaturas.push({id: uid(), cliente_id: c.id, produto_id: m.id, descricao: m.nome, valor: m.preco, dia_vencimento: +venc.slice(8), proximo_vencimento: prox,
           status: rnd(9) === 0 ? 'pausada' : 'ativa', forma_pagamento: 'pix', observacoes: null, criado_em: l.etapa_em, cancelada_em: null});
@@ -256,7 +255,7 @@ function demoApi() {
 
   // conversas de WhatsApp fictícias
   const waConvs = [], waMsgs = [];
-  [[leads[29], [['in', 'Oi! Vi o cartão NFC no Instagram, quanto custa?', 14], ['out', 'Oi! Temos 3 planos: Essencial, Profissional e Fora de Órbita. Posso te mandar os detalhes?', 12], ['in', 'Pode sim, é pra minha cervejaria', 9]], 1],
+  [[leads[29], [['in', 'Oi! Vi o cartão NFC no Instagram, quanto custa?', 14], ['out', 'Oi! Você monta do seu jeito: site profissional por R$ 630 e adiciona cartões, chaveiro e tag Google. Posso te mandar os detalhes?', 12], ['in', 'Pode sim, é pra minha cervejaria', 9]], 1],
    [leads[27], [['in', 'Bom dia, o espelho com NFC tem pronta entrega?', 60 * 5]], 1],
    [leads[2], [['out', 'Seu pedido foi enviado! Código de rastreio: QB123456789BR', 60 * 30], ['in', 'Recebi, ficou lindo! 🤩', 60 * 26]], 0]
   ].forEach(([l, msgs, unread]) => {

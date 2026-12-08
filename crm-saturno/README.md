@@ -107,7 +107,7 @@ Pegue a chave na tela **Agente WhatsApp**. Chamadas `POST https://lrthxbchqafcjb
 | Função | Quando | Body |
 |---|---|---|
 | `agente_buscar_contato` | Início da conversa | `{"p_chave":"…","p_telefone":"31999998888"}` |
-| `agente_salvar_lead` | A cada dado novo | `{"p_chave":"…","p_dados":{"telefone":"…","nome":"…","empresa":"…","cidade":"…","interesse":"Plano Essencial","valor":600,"etapa":"proposta"}}` |
+| `agente_salvar_lead` | A cada dado novo | `{"p_chave":"…","p_dados":{"telefone":"…","nome":"…","empresa":"…","cidade":"…","interesse":"Site Profissional","valor":600,"etapa":"proposta"}}` |
 | `agente_registrar_nota` | Resumo da conversa | `{"p_chave":"…","p_telefone":"…","p_texto":"Quer 2 espelhos para a loja"}` |
 | `agente_chamar_humano` | Pronto para fechar / dúvida | `{"p_chave":"…","p_telefone":"…","p_motivo":"…"}` |
 | `agente_listar_produtos` | "Quanto custa?" | `{"p_chave":"…"}` |
@@ -148,8 +148,8 @@ A conversa fica só no Chatwoot: não aparece na aba WhatsApp da CRM e não vira
 
 ## Catálogo inicial
 
-Criado pelo `schema.sql` com os preços do site: Plano Essencial R$ 600, Profissional R$ 1.000, Fora de Órbita R$ 2.000, Cartão Google Avaliação R$ 60, Kit 2 cartões R$ 100 e Manutenção mensal R$ 90,00.
-**Cartão NFC avulso** e **Espelho Instagramável** entram com preço R$ 0: defina em **Produtos**.
+Criado pelo `schema.sql` com os preços do site ("Monte do seu jeito"): Site Profissional R$ 630, Cartão NFC R$ 35, Chaveiro Instagram R$ 30, Tag Google R$ 40, Cartão Google Avaliação avulso R$ 60 e Gestão Saturno + CRM R$ 90,00/mês.
+**Espelho Instagramável** entra com preço R$ 0: defina em **Produtos**.
 
 ## Notificações no celular (leads, pedidos, conversas, atualizações)
 
