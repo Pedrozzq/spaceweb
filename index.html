@@ -4594,24 +4594,24 @@
                     {id: 'site', tipo: 'sn', campo: 'site', midia: 'sites', reco: true,
                         tit: 'Vamos começar pelo seu site?',
                         sub: 'A página da sua empresa, com domínio próprio, fotos e botões de contato. Vendendo 24 horas por dia.',
-                        lista: ['Feito sob medida pela nossa equipe', 'WhatsApp e Instagram a um toque', 'Funciona em qualquer celular'],
+                        lista: ['<b>Vende 24h</b> por dia', '<b>Cliente chama</b> no WhatsApp', '<b>Passa confiança</b>, vende mais', '<b>Poucas vendas</b> pagam o site'],
                         preco: function () { return M.brl(P().site) + ' <span>ou ' + parc(P().site) + '</span>'; },
                         selo: function () { return P().gratis ? 'Escolhendo o site, você ganha <b>' + plural(P().gratis, 'cartão NFC', 'cartões NFC') + ' de presente</b>' : ''; },
                         sim: 'Quero meu site', nao: 'Já tenho site, pular'},
                     {id: 'cartao', tipo: 'qtd', campo: 'cartao', midia: 'cartoes', um: 'cartão', varios: 'cartões', chips: [1, 2, 5, 10],
                         tit: 'Quantos cartões por aproximação?',
                         sub: 'O cliente encosta o celular no cartão e o seu site abre na hora, sem instalar nada.',
-                        lista: ['Funciona em iPhone e Android', 'Não usa bateria', 'Um para cada pessoa da equipe'],
+                        lista: ['<b>Nenhum contato</b> perdido', '<b>Indicação vira</b> cliente', '<b>Sem bateria</b>, iPhone e Android'],
                         preco: function () { return est().site && P().gratis ? P().gratis + ' grátis com o site <span>· ' + M.brl(P().cartao) + ' cada adicional</span>' : M.brl(P().cartao) + ' <span>cada</span>'; }},
                     {id: 'chaveiro', tipo: 'qtd', campo: 'chaveiro', midia: 'chaveiro', um: 'chaveiro', varios: 'chaveiros', chips: [1, 2, 5],
                         tit: 'Quer um chaveiro que abre o seu Instagram?',
                         sub: 'Aproximou, o cliente já cai no seu perfil para seguir. Fica no bolso, sempre à mão.',
-                        lista: ['Instagram da empresa ou o seu pessoal', 'Mesma tecnologia do cartão', 'Funciona em iPhone e Android'],
+                        lista: ['<b>Mais seguidores</b> no Instagram', '<b>Seguidor vira</b> cliente', '<b>Funciona</b> em iPhone e Android'],
                         preco: function () { return M.brl(P().chaveiro) + ' <span>cada</span>'; }},
                     {id: 'tag', tipo: 'qtd', campo: 'tag', midia: 'tag', um: 'tag', varios: 'tags', chips: [1, 2, 3],
                         tit: 'E uma tag de avaliações no Google?',
                         sub: 'Fica no balcão: o cliente encosta o celular e já avalia a sua empresa.',
-                        lista: ['Mais avaliações 5 estrelas', 'Sem o cliente precisar procurar sua empresa', 'Não usa bateria'],
+                        lista: ['<b>Mais avaliações</b> 5 estrelas', '<b>Mais clientes</b> te achando', '<b>Avalia em segundos</b>, sem procurar'],
                         preco: function () { return M.brl(P().tag) + ' <span>cada</span>'; }},
                     {id: 'resumo', tipo: 'resumo'}
                 ];
@@ -4707,7 +4707,7 @@
                         h += '<div class="wz-media">' + midiaHtml(p) + '</div>';
                         if (p.reco) h += '<p class="wz-reco"><i class="ph-fill ph-star" aria-hidden="true"></i>Recomendado para começar</p>';
                         h += '<h3 class="wz-tit">' + p.tit + '</h3><p class="wz-sub">' + p.sub + '</p>';
-                        h += '<ul class="wz-lista">' + p.lista.map(function (t) { return '<li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>' + t + '</li>'; }).join('') + '</ul>';
+                        h += '<ul class="wz-lista">' + p.lista.map(function (t) { return '<li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span>' + t + '</span></li>'; }).join('') + '</ul>';
                         h += '<p class="wz-preco" data-v="preco"></p>';
                         var selo = p.selo && p.selo();
                         if (selo) h += '<p class="wz-selo"><i class="ph-fill ph-gift" aria-hidden="true"></i><span>' + selo + '</span></p>';
@@ -7893,7 +7893,11 @@ function linhaEu(texto) {
 .wz .wz-tit{margin:0 0 6px;font-size:28px;font-weight:600;line-height:1.12;letter-spacing:-.02em;color:#fff;text-align:center;text-transform:none;text-wrap:balance}
 .wz-sub{margin:0 auto 16px;max-width:430px;font-size:16px;line-height:1.45;color:var(--wz-tx2);text-align:center;letter-spacing:-.01em}
 .wz-lista{list-style:none;display:grid;gap:8px;max-width:330px;margin:0 auto 16px;padding:0}
-.wz-lista li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.35;color:#e5e5ea}
+.wz-lista li{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.35;color:#c7c7cc}
+.wz-lista li b{color:#fff;font-weight:600}
+/* cada benefício numa linha só */
+.wz-lista li > i{flex:none}
+.wz-lista li > span{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .wz-lista i{flex:none;margin-top:1px;font-size:17px;color:var(--wz-ac)}
 .wz-preco{margin:0 0 14px;text-align:center;font-size:17px;font-weight:600;color:#fff;letter-spacing:-.01em}
 .wz-preco span{font-size:14px;font-weight:400;color:var(--wz-tx2)}
@@ -8015,6 +8019,32 @@ function linhaEu(texto) {
   #escolher-plano-panel .wz-duo{height:160px}
   #escolher-plano-panel .wz-prod{height:150px}
   #escolher-plano-panel .wz-chav{height:140px}
+}
+/* seção 1: imagem ao lado dos textos (título, descrição e benefícios à direita) */
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo){display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px;align-items:center}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > *{grid-column:1 / -1}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-media{grid-column:1;grid-row:1 / span 4;align-self:center;margin:0 0 14px;min-height:0}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > :is(.wz-reco,.wz-tit,.wz-sub,.wz-lista){grid-column:2;text-align:left;margin-left:0;margin-right:0}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-reco{justify-content:flex-start}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-lista{max-width:none;margin-bottom:14px}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-sub{margin-bottom:10px}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-tit{font-size:24px}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-pilha{width:100%;margin:0}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-duo{height:auto}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-prod{height:auto;max-height:190px;max-width:100%}
+@media (max-width:480px){
+  #escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo){grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:10px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-tit{font-size:19px;line-height:1.15}
+  /* celular: sem a descrição, só os benefícios com o check verde */
+  #escolher-plano-panel .wz-passo:has(> .wz-media) > .wz-sub{display:none}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) > .wz-tit{margin-bottom:10px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista{gap:7px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista li{font-size:clamp(10px,3.1vw,14px);line-height:1.3;gap:5px;align-items:center}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista i{font-size:15px;margin-top:1px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-reco{font-size:11px;padding:3px 8px;margin-bottom:6px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-phone{width:min(100%,96px)}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-prod{max-height:150px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-legenda{font-size:11px;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.wz-passo,.wz-num b.pulo,.wz-mini b.pulo,.wz-prod{animation:none}.wz-phone-tela img,.wz-c,.wz-sw i{transition:none}}
 </style>
