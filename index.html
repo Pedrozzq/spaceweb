@@ -35,6 +35,23 @@
     <!-- End Meta Pixel Code -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>.hero-h1{font-size:clamp(1.18rem,5.1vw,1.9rem)}.hero-ouro{--h1:#b8860b;--h2:#FFD700;--h3:#fff3b0;--hg:rgba(255,184,0,.28);display:inline-block;
+background:linear-gradient(100deg,var(--h1),var(--h2) 22%,var(--h3) 50%,var(--h2) 78%,var(--h1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+filter:drop-shadow(0 0 14px var(--hg));animation:heroOuro 9s ease-in-out infinite alternate,heroCores 20s ease-in-out infinite}
+@keyframes heroOuro{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* título alterna suavemente: dourado (atual) → cinza → marrom → roxo → dourado */
+@property --h1{syntax:'<color>';inherits:false;initial-value:#b8860b}
+@property --h2{syntax:'<color>';inherits:false;initial-value:#FFD700}
+@property --h3{syntax:'<color>';inherits:false;initial-value:#fff3b0}
+@property --hg{syntax:'<color>';inherits:false;initial-value:rgba(255,184,0,.28)}
+@keyframes heroCores{
+0%,18%{--h1:#b8860b;--h2:#FFD700;--h3:#fff3b0;--hg:rgba(255,184,0,.28)}
+25%,43%{--h1:#6b7280;--h2:#d1d5db;--h3:#ffffff;--hg:rgba(209,213,219,.22)}
+50%,68%{--h1:#6b3f1d;--h2:#c08552;--h3:#f3d9b1;--hg:rgba(192,133,82,.26)}
+75%,93%{--h1:#5b21b6;--h2:#a855f7;--h3:#ead5ff;--hg:rgba(168,85,247,.3)}
+100%{--h1:#b8860b;--h2:#FFD700;--h3:#fff3b0;--hg:rgba(255,184,0,.28)}}
+@media (prefers-reduced-motion:reduce){.hero-ouro{animation-duration:9s,40s}}.hero-sub{max-width:34rem;margin:.7rem auto 1.1rem;padding:0 .5rem;font-size:clamp(.8rem,3.2vw,.95rem);line-height:1.45;color:rgba(255,255,255,.68);text-align:center}.hero-sub b{color:#fff;font-weight:700}</style>
+    <style>.fora-da-tela, .fora-da-tela *, .fora-da-tela *::before, .fora-da-tela *::after{animation-play-state:paused !important}</style>
     <style>html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
     <title>Saturno NFC | Cartões Inteligentes</title>
     <!-- SEO e prévia de link (Google, Meta AI/Muse, WhatsApp, Instagram) -->
@@ -269,7 +286,7 @@
           "name": "E se eu quiser alterar o site depois?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quem altera é a nossa equipe. Durante a produção, os ajustes já estão incluídos até você aprovar o site. Depois da entrega, as atualizações são feitas pela Gestão Saturno, um serviço opcional, e o cartão nunca precisa ser trocado."
+            "text": "Quem altera é a nossa equipe. Durante a produção, os ajustes já estão incluídos até você aprovar o site. Depois da entrega, as atualizações ficam com a CRM conectada ao seu site, uma assinatura opcional, e o cartão nunca precisa ser trocado."
           }
         }
       ]
@@ -288,80 +305,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Phosphor Icons (Para o novo Layout) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- Lucide Icons (Para o Cartão 3D Importado) -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Phosphor Icons: só os 3 pesos usados no site (regular, bold e fill), sem o script que baixava os 6 -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/bold/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            black: '#050508',
-                            dark: '#0a0a10',
-                            gray: '#1a1a24',
-                            gold: '#FFB800',
-                            goldlight: '#FFD700',
-                            blue: '#00D2FF',
-                            purple: '#8A2BE2'
-                        },
-                        plan: {
-                            orange: '#FF6B00',
-                            blue: '#3b82f6',
-                            purple: '#A855F7',
-                            green: '#22c55e',
-                            yellow: '#eab308'
-                        }
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'float-delayed': 'float 6s ease-in-out 3s infinite',
-                        'spin-slow': 'spin 20s linear infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-                        'sim-phone': 'simPhoneMove 6s infinite ease-in-out',
-                        'sim-screen': 'simScreenFade 6s infinite ease-in-out',
-                        'sim-ripple': 'simNfcRipple 6s infinite ease-out',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.8', filter: 'brightness(1)' },
-                            '50%': { opacity: '1', filter: 'brightness(1.3)' },
-                        },
-                        simPhoneMove: {
-                            '0%, 10%': { transform: 'translateY(50px)' },
-                            '15%, 20%': { transform: 'translateY(-5px) scale(0.95)' },
-                            '25%, 95%': { transform: 'translateY(50px)' },
-                            '100%': { transform: 'translateY(50px)' },
-                        },
-                        simScreenFade: {
-                            '0%, 22%': { opacity: '0' },
-                            '25%, 90%': { opacity: '1' },
-                            '95%, 100%': { opacity: '0' },
-                        },
-                        simNfcRipple: {
-                            '0%, 14%': { transform: 'scale(0.5)', opacity: '0' },
-                            '15%': { transform: 'scale(0.5)', opacity: '1' },
-                            '25%': { transform: 'scale(2.5)', opacity: '0' },
-                            '100%': { transform: 'scale(2.5)', opacity: '0' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS já gerado (antes era o CDN montando o CSS no navegador a cada visita).
+         Mudou classes do Tailwind no HTML? Gere de novo o css/tailwind.css. -->
+    <link rel="stylesheet" href="css/tailwind.css?v=1">
 
     <style>
         /* Base e Scrollbar */
@@ -1638,7 +1590,7 @@
         .tela-g[data-f] .gr-nota::after { content: "Excelente"; color: #202124; font-weight: 600; }
         .gr-txt { margin: 1em 1.2em 0; height: 6.5em; border: 1px solid #dadce0; border-radius: 0.6em; padding: 0.7em 0.8em; color: #70757a; font-size: 0.95em; }
         .gr-txt::after { content: "Conte sua experiência (opcional)"; }
-        .tela-g[data-f="1"] .gr-txt::after, .tela-g[data-f="2"] .gr-txt::after, .tela-g[data-f="3"] .gr-txt::after { content: "Atendimento excelente, recomendo muito! 👏"; color: #202124; }
+        .tela-g[data-f="1"] .gr-txt::after, .tela-g[data-f="2"] .gr-txt::after, .tela-g[data-f="3"] .gr-txt::after { content: "Atendimento excelente, recomendo muito!"; color: #202124; }
         .gr-foto { display: inline-flex; align-items: center; gap: 0.4em; margin: 0.9em 1.2em 0; padding: 0.45em 0.9em; border: 1px solid #dadce0; border-radius: 2em; color: #1a73e8; font-weight: 600; font-size: 0.9em; }
         .gr-acoes { position: absolute; left: 0; right: 0; bottom: 2.4em; display: flex; justify-content: flex-end; gap: 0.6em; padding: 0 1.2em; }
         .gr-acoes span { padding: 0.55em 1.4em; border-radius: 2em; font-weight: 600; font-size: 0.95em; color: #1a73e8; }
@@ -2923,6 +2875,31 @@
         .cw-enviar svg { margin-left: 2px; }
         .cw-enviar:hover { background: #1ebe5a; }
         .cw-enviar:active { transform: scale(.92); }
+        /* menu de ajuda: IA ou atendente */
+        .chat-widget-form[data-etapa="menu"] .cw-zap-area, .chat-widget-form[data-etapa="zap"] .cw-opcoes { display: none; }
+        .cw-opcoes { display: flex; flex-direction: column; gap: 6px; }
+        .cw-op { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 14px; background: #f0f2f5; color: #111b21; text-align: left; cursor: pointer; font-family: inherit; transition: background .2s; }
+        .cw-op:hover { background: #e4e7eb; }
+        .cw-op-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 19px; }
+        .cw-op-ia { background: linear-gradient(135deg, #8a2be2, #00d2ff); }
+        .cw-op-zap { background: #25D366; }
+        .cw-op-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+        .cw-op-tx b { font-size: .86rem; font-weight: 700; }
+        .cw-op-tx small { font-size: .72rem; color: #54656f; }
+        .cw-op-seta { flex: none; color: #8696a0; font-size: 13px; }
+        /* botão de ajuda com a cara da IA Saturno: esfera roxa e ciano, anel de luz girando devagar */
+        .chat-widget-btn { background: radial-gradient(circle at 32% 26%, #c48bff 0%, #7c3aed 42%, #0e7490 100%); box-shadow: 0 10px 30px rgba(0,0,0,.55), 0 0 22px rgba(138,43,226,.45), 0 0 14px rgba(0,210,255,.3); overflow: visible; }
+        .chat-widget-btn:hover { box-shadow: 0 14px 36px rgba(0,0,0,.6), 0 0 30px rgba(138,43,226,.6), 0 0 20px rgba(0,210,255,.45); }
+        .chat-widget-btn::before { inset: -4px; border: 0; border-radius: 50%; opacity: 1; transform: none;
+            background: conic-gradient(from 0deg, #00d2ff, #8a2be2, #ff4fd8, #00d2ff);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+            animation: cwAnel 6s linear infinite !important; }
+        .chat-widget-btn::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.45), transparent 42%); }
+        @keyframes cwAnel { to { transform: rotate(360deg); } }
+        .cw-ajuda-ic { position: relative; z-index: 1; font-size: 25px; color: #fff; line-height: 1; filter: drop-shadow(0 0 6px rgba(255,255,255,.7)); animation: cwBrilho 3.6s ease-in-out infinite; }
+        @keyframes cwBrilho { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(18deg); } }
+        @media (prefers-reduced-motion: reduce) { .chat-widget-btn::before, .cw-ajuda-ic { animation: none !important; } }
 
         /* ===================== PAINEL "RECEBER ATENDIMENTO PERSONALIZADO" ===================== */
         .wa-panel {
@@ -3216,8 +3193,11 @@
                 <span class="brand-name text-3xl md:text-4xl">Saturno NFC</span>
             </div>
 
-            <!-- Título Oculto original para manter estrutura -->
-            <h1 class="hidden">Saturno NFC</h1>
+            <!-- Proposta de valor antes do configurador: primeiro o porquê, depois o pedido -->
+            <h1 id="hero-titulo" class="hero-h1 font-black tracking-tighter leading-tight uppercase mt-1 mb-0 text-center hero-stagger" style="animation-delay: 0.15s;">
+                <span class="hero-ouro">Conectamos sua empresa<br>ao cliente em segundos.</span>
+            </h1>
+            <p class="hero-sub hero-stagger" style="animation-delay: 0.25s;">O cliente aproxima e chega no seu <b>site profissional</b>, pronto para <b>comprar seu produto ou serviço</b>.</p>
 
 
         </header>
@@ -3237,12 +3217,12 @@
                         <div class="wz" data-wz role="region" aria-label="Monte seu plano passo a passo"></div>
                         <div class="sp-cfg" id="sp-cfg">
                             <div class="sp-row sp-anim" style="--i:1">
-                                <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" decoding="async"></span>
+                                <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" loading="lazy" decoding="async"></span>
                                 <span class="sp-txt"><em class="sp-val">R$ 630,00</em><b>Site Profissional <small class="sp-sob">sob medida</small></b><span class="sp-beneficio">Sua empresa online, vendendo 24 horas por dia e transformando visitas em clientes.</span></span>
                                 <span class="sp-tog"><input id="sp-site" data-item="site" type="checkbox" role="switch" aria-label="Incluir site por R$ 630"><i></i></span>
                             </div>
                             <div class="sp-row sp-anim" style="--i:2">
-                                <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" decoding="async"></div>
+                                <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" loading="lazy" decoding="async"></div>
                                 <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span><span class="sp-promo"><i class="ph-fill ph-gift" aria-hidden="true"></i><span><b>2 cartões de presente</b> inclusos no seu site</span></span></div>
                                 <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
                                         <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
@@ -3251,7 +3231,7 @@
                                 </div>
                             </div>
                             <div class="sp-row sp-anim" style="--i:3">
-                                <div class="sp-thumb sp-thumb-chav"><img src="chaveiro-nfc-sem-fundo.webp" alt="" width="251" height="456" decoding="async"></div>
+                                <div class="sp-thumb sp-thumb-chav"><img src="chaveiro-nfc-sem-fundo.webp" alt="" width="251" height="456" loading="lazy" decoding="async"></div>
                                 <div class="sp-txt"><em class="sp-val">R$ 30,00 cada</em><b>Chaveiro Instagram <em class="sp-opc">Opcional</em></b><span>Aproximou, abre o Instagram da sua empresa ou o seu pessoal.</span></div>
                                 <div class="sp-qtd" role="group" aria-label="Quantidade de chaveiros Instagram">
                                         <button type="button" data-passo="-1" data-alvo="sp-k" aria-label="Remover um chaveiro"><i class="ph ph-minus"></i></button>
@@ -3260,7 +3240,7 @@
                                 </div>
                             </div>
                             <div class="sp-row sp-anim" style="--i:4">
-                                <div class="sp-thumb sp-thumb-tag"><img src="img/tapreview-card.webp" alt="" decoding="async"></div>
+                                <div class="sp-thumb sp-thumb-tag"><img src="img/tapreview-card.webp" alt="" loading="lazy" decoding="async"></div>
                                 <div class="sp-txt"><em class="sp-val">R$ 40,00 cada</em><b>Tag Google <em class="sp-opc">Opcional</em></b><span>Avaliações 5 estrelas a uma aproximação.</span></div>
                                 <div class="sp-qtd" role="group" aria-label="Quantidade de tags Avaliação Google">
                                         <button type="button" data-passo="-1" data-alvo="sp-g" aria-label="Remover uma tag"><i class="ph ph-minus"></i></button>
@@ -3284,11 +3264,6 @@
                         <a href="#conheca-tecnologia" class="btn-plano-tech">
                             <span class="bp-desk"><svg class="bp-nfc" viewBox="0 0 22 16" width="20" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="1" y="2" width="8" height="12" rx="1.6"/><path d="M13 5.2a4 4 0 0 1 0 5.6M16.2 3a7.2 7.2 0 0 1 0 10"/></svg> Como funciona o NFC <i class="ph ph-caret-right"></i></span>
                         </a>
-                        <!-- Título Principal (abaixo de "Como funciona o NFC") -->
-                        <h2 class="text-lg md:text-2xl font-black tracking-tighter leading-tight uppercase drop-shadow-[0_0_15px_rgba(56,189,248,0.3)] mt-6 mb-0 text-center hero-stagger" style="animation-delay: 0.2s;">
-                Conectamos sua empresa<br>
-                            <span class="text-shimmer">ao cliente em segundos.</span>
-                        </h2>
                     </div>
                 </div>
             </div>
@@ -3313,7 +3288,7 @@
                 <div id="card-inner-flip" class="w-full h-full relative preserve-3d">
 
                     <div id="hero-3d-card-bg" class="absolute inset-0 rounded-[1.25rem] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.55)] overflow-hidden backface-hidden bg-black">
-                        <img id="hero-3d-card-img" src="cartoes/terapya.png" alt="Cartão NFC produzido pela Saturno" class="absolute inset-0 w-full h-full object-cover" decoding="async">
+                        <img id="hero-3d-card-img" src="cartoes/terapya.webp" alt="Cartão NFC produzido pela Saturno" class="absolute inset-0 w-full h-full object-cover" decoding="async">
                     </div>
                 </div>
                 
@@ -3613,19 +3588,19 @@
                             <div class="inline-flex items-center gap-2 px-3 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[10px] font-bold mb-4 uppercase tracking-[0.2em] rounded-full">
                                 <i class="ph ph-arrows-clockwise"></i> Assinatura <span class="opacity-70 normal-case tracking-normal">(Opcional)</span>
                             </div>
-                            <h3 class="text-gestao text-2xl md:text-3xl font-black uppercase tracking-wide mb-3">Gestão Saturno</h3>
+                            <h3 class="text-gestao text-2xl md:text-3xl font-black uppercase tracking-wide mb-3">CRM conectada ao seu site</h3>
                             <p class="text-gray-500 text-[11px] uppercase tracking-wider mb-6 leading-relaxed font-semibold">
-                                CRM, manutenção, suporte, alterações, melhorias, acompanhamento, dados de acesso, atualizações e evolução do projeto.
+                                Cada pedido e cada cliente que chega pelo seu site cai num só painel, pronto para você vender mais.
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-left">
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">CRM Saturno</strong>: clientes, funil de vendas e WhatsApp num só painel (<a href="crm.html" class="underline underline-offset-2">saiba mais</a>)</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Alterações ilimitadas na página NFC</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Atualização de links, produtos e informações</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Relatórios completos enviados semanalmente</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Acompanhamento de acessos e desempenho</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Estatísticas de cliques, visualizações e conversões</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Suporte prioritário via WhatsApp</span></div>
-                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text">Backup e monitoramento da página</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Pedidos do site</strong> direto no painel, sem perder nenhum</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Clientes salvos</strong> automaticamente, com histórico</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Funil de vendas</strong>: veja quem está perto de comprar</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">WhatsApp integrado</strong> para responder na hora</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Você mesmo altera</strong> textos, preços e produtos do site</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Relatórios</strong> de acessos, cliques e vendas</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Suporte prioritário</strong> no WhatsApp</span></div>
+                                <div class="saturno-reveal flex items-start gap-2"><i class="ph ph-check icon-check"></i><span class="list-text"><strong class="text-white">Backup e monitoramento</strong> do site (<a href="crm.html" class="underline underline-offset-2">conheça a CRM</a>)</span></div>
                             </div>
                         </div>
                         <div class="w-full md:w-auto flex flex-col items-center justify-center border-t md:border-t-0 md:border-l border-white/10 pt-8 md:pt-0 md:pl-10 shrink-0">
@@ -3678,7 +3653,7 @@
                         </details>
                         <details class="faq-item" name="faq">
                             <summary>E se eu quiser alterar o site depois?<i class="ph ph-caret-down" aria-hidden="true"></i></summary>
-                            <p>Quem altera é a nossa equipe. Durante a produção, os ajustes já estão incluídos até você aprovar o site. Depois da entrega, as atualizações são feitas pela Gestão Saturno, um serviço opcional, e o cartão nunca precisa ser trocado.</p>
+                            <p>Quem altera é a nossa equipe. Durante a produção, os ajustes já estão incluídos até você aprovar o site. Depois da entrega, as atualizações ficam com a CRM conectada ao seu site, uma assinatura opcional, e o cartão nunca precisa ser trocado.</p>
                         </details>
                         <a href="blog/" class="faq-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.8rem 1rem;color:#fff;font-size:.95rem;text-decoration:none">
                             <span><strong style="color:#FFB800">Mais dúvidas? Veja o blog</strong><br><span style="font-size:.85em;opacity:.7">Funciona no iPhone? Quanto custa? NFC ou QR Code? Guias completos sobre cartão NFC.</span></span>
@@ -3750,20 +3725,26 @@
 
     <!-- Widget de Chat Flutuante: ajuda com o pedido via WhatsApp -->
     <div id="chat-widget">
-        <div id="chat-widget-bubble" class="chat-widget-bubble" role="button" tabindex="0" aria-label="Ajuda com seu pedido? Falar no WhatsApp">
+        <div id="chat-widget-bubble" class="chat-widget-bubble" role="button" tabindex="0" aria-label="Precisa de ajuda? Abrir o atendimento">
             <span class="cw-dot" aria-hidden="true"></span>
-            <span class="cw-msg">Ajuda com seu pedido?</span>
+            <span class="cw-msg">Precisa de ajuda?</span>
             <button type="button" id="chat-widget-bubble-close" class="chat-widget-bubble-close" aria-label="Fechar">
                 <i class="ph ph-x"></i>
             </button>
         </div>
 
-        <!-- Popup: balão branco de conversa; pede só o nome e abre o WhatsApp -->
-        <form id="chat-widget-form" class="chat-widget-form" novalidate>
+        <!-- Um botão só de ajuda: a pessoa escolhe entre a IA e um atendente no WhatsApp (este pede só o nome) -->
+        <form id="chat-widget-form" class="chat-widget-form" data-etapa="menu" novalidate>
             <button type="button" id="chat-widget-form-close" class="chat-widget-bubble-close" aria-label="Fechar">
                 <i class="ph ph-x"></i>
             </button>
-            <p class="chat-widget-form-title">Ajuda com seu pedido?</p>
+            <p class="chat-widget-form-title">Precisa de ajuda?</p>
+            <div class="cw-opcoes">
+                <p class="chat-widget-form-subtitle">Escolha como prefere ser atendido.</p>
+                <button type="button" class="cw-op" id="cw-op-ia"><span class="cw-op-ic cw-op-ia" aria-hidden="true"><i class="ph-fill ph-sparkle"></i></span><span class="cw-op-tx"><b>Conversar com a IA Saturno</b><small>Respostas na hora, 24 horas</small></span><i class="ph-bold ph-caret-right cw-op-seta" aria-hidden="true"></i></button>
+                <button type="button" class="cw-op" id="cw-op-zap"><span class="cw-op-ic cw-op-zap" aria-hidden="true"><i class="ph-fill ph-whatsapp-logo"></i></span><span class="cw-op-tx"><b>Falar com um atendente</b><small>Uma pessoa real no WhatsApp</small></span><i class="ph-bold ph-caret-right cw-op-seta" aria-hidden="true"></i></button>
+            </div>
+            <div class="cw-zap-area">
             <p class="chat-widget-form-subtitle">Me diga seu nome e continuamos no WhatsApp.</p>
             <div class="cw-compor">
                 <input id="chat-widget-nome" type="text" maxlength="60" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome" class="chat-widget-form-input">
@@ -3772,12 +3753,12 @@
                 </button>
             </div>
             <p id="chat-widget-form-erro" class="cw-erro hidden" role="alert">Digite seu nome para continuar.</p>
+            </div>
         </form>
 
-        <button type="button" id="chat-widget-btn" class="chat-widget-btn" aria-label="Ajuda com seu pedido? Falar no WhatsApp">
-            <!-- Logo oficial do WhatsApp (glifo branco sobre o verde da marca) -->
+        <button type="button" id="chat-widget-btn" class="chat-widget-btn" aria-label="Precisa de ajuda? Abrir o atendimento">
             <span class="cw-count" aria-hidden="true">1</span>
-            <svg class="chat-widget-wa" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#ffffff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <i class="ph-fill ph-sparkle cw-ajuda-ic" aria-hidden="true"></i>
         </button>
     </div>
 
@@ -3970,17 +3951,28 @@
         }
 
         initParticles();
-        animateParticles();
+        const particlasParadas = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (particlasParadas) { particlesArray.forEach(p => p.draw()); } else animateParticles();
         window.addEventListener('saturno-popup', () => {
-            if (particlesPausadas && !document.body.classList.contains('popup-aberto')) { particlesPausadas = false; animateParticles(); }
+            if (particlesPausadas && !particlasParadas && !document.body.classList.contains('popup-aberto')) { particlesPausadas = false; animateParticles(); }
         });
 
         // Redimensiona o canvas ao alterar o tamanho da janela
+        let larguraParticulas = window.innerWidth;
         window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-            initParticles();
+            if (window.innerWidth !== larguraParticulas) { larguraParticulas = canvas.width = window.innerWidth; initParticles(); }
+            else canvas.width = window.innerWidth;   // reatribuir limpa o canvas; o laço redesenha no próximo quadro
+            if (particlasParadas) particlesArray.forEach(p => p.draw());
         });
+        // animações CSS em loop pausam nas seções fora da tela (menos trabalho para o celular)
+        (function () {
+            if (!('IntersectionObserver' in window)) return;
+            const io = new IntersectionObserver((itens) => {
+                itens.forEach(it => it.target.classList.toggle('fora-da-tela', !it.isIntersecting));
+            }, { rootMargin: '200px 0px' });
+            document.querySelectorAll('main section, footer').forEach(el => io.observe(el));
+        })();
 
         // --- Sticky stack: a seção de trás vai apagando conforme a de frente sobe por cima dela ---
         function initStickyFade(backId, frontId) {
@@ -4055,12 +4047,22 @@
             if (!btn || !form || !nomeInput) return;
 
             function openForm() {
+                form.setAttribute('data-etapa', 'menu');
                 form.classList.add('chat-widget-form-open');
-                setTimeout(() => nomeInput.focus(), 200);
             }
             function closeForm() {
                 form.classList.remove('chat-widget-form-open');
             }
+            document.getElementById('cw-op-zap')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                form.setAttribute('data-etapa', 'zap');
+                setTimeout(() => nomeInput.focus(), 60);
+            });
+            document.getElementById('cw-op-ia')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeForm();
+                document.getElementById('sai-btn')?.click();   // abre o chat da IA (o botão próprio dela fica escondido)
+            });
 
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -4558,7 +4560,7 @@
 
 
             // ---------- Monte seu plano, passo a passo ----------
-            // Três escolhas e o resumo: site → cartões → extras (chaveiro, tag e CRM numa tela só) → resumo.
+            // Três escolhas e o resumo: site → cartões → adicionais (chaveiro e tag numa tela só) → resumo.
             // Um único configurador na página (no topo); a seção "Monte Seu Plano" só leva até ele.
             // O assistente só mexe nos campos do montador antigo (escondido), então preço, pedido e checkout seguem as mesmas regras.
             (function () {
@@ -4585,8 +4587,8 @@
                     ['img/wz/cartao-carol.webp', 'Carol Faria'], ['img/wz/cartao-venus.webp', 'Vênus Distribuidora']];
                 // itens opcionais, todos na mesma tela
                 var EXTRAS = [
-                    {campo: 'chaveiro', tipo: 'qtd', img: 'chaveiro-nfc-sem-fundo.webp', nome: 'Chaveiro Instagram', desc: function () { return 'Aproximou, abre o seu Instagram · ' + M.brl(P().chaveiro) + ' cada'; }},
-                    {campo: 'tag', tipo: 'qtd', img: 'img/tapreview-card.webp', nome: 'Tag Google', desc: function () { return 'Avaliações 5 estrelas no balcão · ' + M.brl(P().tag) + ' cada'; }}
+                    {campo: 'chaveiro', tipo: 'qtd', img: 'img/wz/chaveiro.webp', nome: 'Chaveiro Instagram', ben: '<b>+ seguidores</b> no Instagram', desc: function () { return M.brl(P().chaveiro) + ' cada'; }},
+                    {campo: 'tag', tipo: 'qtd', img: 'img/wz/tag-google.webp', nome: 'Tag Google', ben: '<b>+ avaliações</b> <span class="wz-ouro">5 estrelas</span>', desc: function () { return M.brl(P().tag) + ' cada'; }}
                 ];
                 function extrasAtivos() { return EXTRAS.filter(function (x) { return ativo(x.campo); }); }
 
@@ -4595,29 +4597,23 @@
                         tit: 'Vamos começar pelo seu site?',
                         sub: 'A página da sua empresa, com domínio próprio, fotos e botões de contato. Vendendo 24 horas por dia.',
                         lista: ['<b>Vende 24h</b> por dia', '<b>Cliente chama</b> no WhatsApp', '<b>Passa confiança</b>, vende mais', '<b>Poucas vendas</b> pagam o site'],
-                        preco: function () { return M.brl(P().site) + ' <span>ou ' + parc(P().site) + '</span>'; },
-                        selo: function () { return P().gratis ? 'Escolhendo o site, você ganha <b>' + plural(P().gratis, 'cartão NFC', 'cartões NFC') + ' de presente</b>' : ''; },
+                        preco: function () { return M.brl(P().site) + ' <span class="wz-parc">ou ' + parc(P().site) + '</span>'; },
+                        selo: function () { return P().gratis ? 'Escolhendo o site você ganha <b>' + plural(P().gratis, 'cartão NFC', 'cartões NFC') + ' de presente</b>' : ''; },
                         sim: 'Quero meu site', nao: 'Já tenho site, pular'},
                     {id: 'cartao', tipo: 'qtd', campo: 'cartao', midia: 'cartoes', um: 'cartão', varios: 'cartões', chips: [1, 2, 5, 10],
                         tit: 'Quantos cartões por aproximação?',
                         sub: 'O cliente encosta o celular no cartão e o seu site abre na hora, sem instalar nada.',
                         lista: ['<b>Nenhum contato</b> perdido', '<b>Indicação vira</b> cliente', '<b>Sem bateria</b>, iPhone e Android'],
                         preco: function () { return est().site && P().gratis ? P().gratis + ' grátis com o site <span>· ' + M.brl(P().cartao) + ' cada adicional</span>' : M.brl(P().cartao) + ' <span>cada</span>'; }},
-                    {id: 'chaveiro', tipo: 'qtd', campo: 'chaveiro', midia: 'chaveiro', um: 'chaveiro', varios: 'chaveiros', chips: [1, 2, 5],
-                        tit: 'Quer um chaveiro que abre o seu Instagram?',
-                        sub: 'Aproximou, o cliente já cai no seu perfil para seguir. Fica no bolso, sempre à mão.',
-                        lista: ['<b>Mais seguidores</b> no Instagram', '<b>Seguidor vira</b> cliente', '<b>Funciona</b> em iPhone e Android'],
-                        preco: function () { return M.brl(P().chaveiro) + ' <span>cada</span>'; }},
-                    {id: 'tag', tipo: 'qtd', campo: 'tag', midia: 'tag', um: 'tag', varios: 'tags', chips: [1, 2, 3],
-                        tit: 'E uma tag de avaliações no Google?',
-                        sub: 'Fica no balcão: o cliente encosta o celular e já avalia a sua empresa.',
-                        lista: ['<b>Mais avaliações</b> 5 estrelas', '<b>Mais clientes</b> te achando', '<b>Avalia em segundos</b>, sem procurar'],
-                        preco: function () { return M.brl(P().tag) + ' <span>cada</span>'; }},
+                    {id: 'extras', tipo: 'extras',
+                        tit: 'Personalize sua experiência',
+                        sub: 'Opcional. Leve sua marca para mais lugares.'},
                     {id: 'resumo', tipo: 'resumo'}
                 ];
                 function passos() {
                     return PASSOS.filter(function (p) {
                         if (p.tipo === 'resumo') return true;
+                        if (p.tipo === 'extras') return extrasAtivos().length > 0;
                         return ativo(p.id);
                     });
                 }
@@ -4626,8 +4622,8 @@
                     var e = est(), pr = P(), r = [];
                     if (e.site) r.push(['Site Profissional', 'sob medida', M.brl(pr.site), idxDe('site')]);
                     if (e.c) { var gr = gratisAgora(), pagos = e.c - gr; r.push([plural(e.c, 'cartão NFC', 'cartões NFC'), gr ? gr + ' de presente' : '', pagos ? M.brl(pagos * pr.cartao) : 'Grátis', idxDe('cartao')]); }
-                    if (e.k) r.push([plural(e.k, 'chaveiro Instagram', 'chaveiros Instagram'), '', M.brl(e.k * pr.chaveiro), idxDe('chaveiro')]);
-                    if (e.g) r.push([plural(e.g, 'tag Google', 'tags Google'), '', M.brl(e.g * pr.tag), idxDe('tag')]);
+                    if (e.k) r.push([plural(e.k, 'chaveiro Instagram', 'chaveiros Instagram'), '', M.brl(e.k * pr.chaveiro), idxDe('extras')]);
+                    if (e.g) r.push([plural(e.g, 'tag Google', 'tags Google'), '', M.brl(e.g * pr.tag), idxDe('extras')]);
                     return r;
                 }
                 function midiaHtml(p) {
@@ -4678,7 +4674,7 @@
                     var h = '<h3 class="wz-tit">' + p.tit + '</h3><p class="wz-sub">' + p.sub + '</p><ul class="wz-extras">';
                     extrasAtivos().forEach(function (x) {
                         h += '<li><span class="wz-ex-img">' + (x.img ? '<img src="' + x.img + '" alt="" decoding="async">' : '<i class="ph ' + x.icone + '" aria-hidden="true"></i>') + '</span>' +
-                            '<span class="wz-ex-tx"><b>' + x.nome + '</b><small>' + x.desc() + '</small>' +
+                            '<span class="wz-ex-tx"><b>' + x.nome + '</b>' + (x.ben ? '<span class="wz-ex-ben"><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span>' + x.ben + '</span></span>' : '') + '<small>' + x.desc() + '</small>' +
                             (x.link ? '<a href="' + x.link[1] + '" data-a="link">' + x.link[0] + '</a>' : '') + '</span>';
                         if (x.tipo === 'tog') h += '<button type="button" class="wz-sw" role="switch" aria-checked="false" aria-label="Incluir ' + x.nome + '" data-a="tog" data-c="' + x.campo + '"><i></i></button>';
                         else h += '<span class="wz-mini" role="group" aria-label="Quantidade de ' + x.nome + '">' +
@@ -4765,7 +4761,7 @@
                             var menos = corpo.querySelector('[data-a="menos"][data-c="' + x.campo + '"]'); if (menos) menos.disabled = q <= 0;
                         });
                         var algum = e.k || e.g || e.crm;
-                        v('prox').innerHTML = (algum ? 'Ver meu plano' : 'Não quero extras, ver meu plano') + ' <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
+                        v('prox').innerHTML = (algum ? 'Ver meu plano' : 'Agora não, ver meu plano') + ' <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
                         v('prox').classList.toggle('wz-pri-leve', !algum);
                         return;
                     }
@@ -4798,12 +4794,14 @@
                 }
                 function presente(btn) {
                     try { if (window.saturnoFesta) window.saturnoFesta(btn); } catch (err) {}
+                    // aviso discreto na parte de baixo da tela
+                    var velho = document.querySelector('.wz-toast'); if (velho) velho.remove();
                     var t = document.createElement('div');
                     t.className = 'wz-toast'; t.setAttribute('role', 'status');
-                    t.innerHTML = '<i class="ph-fill ph-gift" aria-hidden="true"></i><div><b>Presente desbloqueado!</b><span>' +
-                        plural(P().gratis, 'cartão NFC grátis já está', 'cartões NFC grátis já estão') + ' no seu plano.</span></div>';
-                    host.querySelector('.wz-card').appendChild(t);
-                    setTimeout(function () { t.remove(); }, 3400);
+                    t.innerHTML = '<i class="ph-fill ph-gift" aria-hidden="true"></i><span><b>' +
+                        plural(P().gratis, 'cartão grátis', 'cartões grátis') + '</b> no seu plano</span>';
+                    document.body.appendChild(t);
+                    setTimeout(function () { t.remove(); }, 3000);
                 }
 
                 host.addEventListener('click', function (ev) {
@@ -4876,7 +4874,7 @@
             // funcs: botões em destaque depois que o site abre, um por vez conforme a pessoa rola.
             // r = [esquerda, topo, direita, base] em % do print do site; ar = largura/altura do print.
             var TODOS_PROJETOS = [
-                { name: "Comfort Transport's", card: 'cartoes/3.png', site: 'img/mockup-comfort.webp', ar: 740 / 1600,
+                { name: "Comfort Transport's", card: 'cartoes/3.webp', site: 'img/mockup-comfort.webp', ar: 740 / 1600,
                     tema: { tc: '#f7b928', tc2: '#d97706', tbg1: 'rgba(26,31,44,.95)', tbg2: 'rgba(11,13,21,.96)', ttx: '#ffffff', tdesc: '#d8cfb6' }, funcs: [
                     { r: [70.5, 6.7, 96.3, 11.5], ic: 'ph-translate', t: 'Site em 3 idiomas', d: 'Português, inglês e espanhol: perfeito para atender turistas.' },
                     { r: [34.5, 37.1, 65.5, 40.5], ic: 'ph-user-plus', t: 'Salvar contato', d: 'O cliente salva o seu número na agenda com um toque.' },
@@ -4884,7 +4882,7 @@
                     { r: [3.5, 58.2, 96.5, 85.2], ic: 'ph-list-bullets', t: 'Todos os serviços', d: 'Agendamento, transfer para o aeroporto e transporte corporativo, cada um com seu botão.' },
                     { r: [82, 81.1, 95.5, 87.4], ic: 'ph-whatsapp-logo', t: 'WhatsApp sempre à mão', d: 'Botão flutuante acompanha o cliente em toda a página.' }
                 ]},
-                { name: 'Terapya Bar', card: 'cartoes/terapya.png', site: 'img/mockup-terapya.webp', ar: 740 / 1600,
+                { name: 'Terapya Bar', card: 'cartoes/terapya.webp', site: 'img/mockup-terapya.webp', ar: 740 / 1600,
                     tema: { tc: '#3ee6f0', tc2: '#ff3d6e', tbg1: 'rgba(12,14,26,.95)', tbg2: 'rgba(4,5,12,.96)', ttx: '#ffffff', tdesc: '#c9d3e6' }, funcs: [
                     { r: [18.6, 73.4, 81.4, 77.7], ic: 'ph-star', t: 'Nota do Google em destaque', d: 'A nota 4,8 e as 127 avaliações passam confiança antes da visita.' },
                     { r: [20, 92.6, 40.8, 99.4], ic: 'ph-map-pin', t: 'Como chegar', d: 'Um toque abre a rota até o bar no mapa do celular.' },
@@ -4892,20 +4890,20 @@
                     { r: [61.2, 92.6, 78, 99.4], ic: 'ph-whatsapp-logo', t: 'Reserva pelo WhatsApp', d: 'O cliente reserva a mesa e a mensagem já chega pronta no seu WhatsApp.' },
                     { r: [81, 92.6, 97.6, 99.4], ic: 'ph-thumbs-up', t: 'Avaliar no Google', d: 'Um toque leva o cliente direto para deixar a avaliação do bar no Google.' }
                 ]},
-                { name: 'PorElas Sem Glúten', card: 'cartoes/8.png', site: 'img/mockup-por-elas.webp', ar: 740 / 1600,
+                { name: 'PorElas Sem Glúten', card: 'cartoes/8.webp', site: 'img/mockup-por-elas.webp', ar: 740 / 1600,
                     tema: { tc: '#c8684a', tc2: '#7a3f28', tbg1: 'rgba(252,247,240,.97)', tbg2: 'rgba(240,230,215,.97)', ttx: '#3a2a22', tdesc: '#6b5a4e' }, funcs: [
                     { r: [88.6, 7.2, 98.2, 11.7], ic: 'ph-list', t: 'Menu completo', d: 'Cardápio, encomendas e contato organizados em um só lugar.' },
                     { r: [7, 18.6, 97, 55.5], ic: 'ph-cake', t: 'Fotos que vendem', d: 'Seus produtos em destaque, com a cara da sua marca.' },
                     { r: [27.5, 57.6, 72.5, 62.4], ic: 'ph-seal-check', t: 'Diferenciais em destaque', d: 'Selos mostram o que torna o seu produto único.' }
                 ]},
-                { name: 'Vênus Distribuidora', card: 'cartoes/venus.png', site: 'img/mockup-venus.webp', ar: 740 / 1600,
+                { name: 'Vênus Distribuidora', card: 'cartoes/venus.webp', site: 'img/mockup-venus.webp', ar: 740 / 1600,
                     tema: { tc: '#e8247f', tc2: '#f28c1a', tbg1: 'rgba(24,8,22,.95)', tbg2: 'rgba(6,3,8,.96)', ttx: '#ffffff', tdesc: '#e9cadb' }, funcs: [
                     { r: [13.5, 60.2, 86.5, 66.3], ic: 'ph-handshake', t: 'Loja no Mercado Livre', d: 'Leva o cliente direto para a sua loja oficial.' },
                     { r: [13.5, 67.5, 86.5, 73.6], ic: 'ph-shopping-bag', t: 'Loja na Shopee', d: 'Mais um canal de venda a um toque de distância.' },
                     { r: [13.5, 74.8, 86.5, 81], ic: 'ph-tiktok-logo', t: 'TikTok Shop', d: 'Novidade em destaque com selo para chamar atenção.' },
                     { r: [5, 82.3, 95, 84.9], ic: 'ph-star', t: 'Prova social', d: 'Nota e número de vendas passam confiança antes da compra.' }
                 ]},
-                { name: 'Maia Produtor', card: 'cartoes/maia.png', site: 'img/mockup-maia.webp', ar: 592 / 1280,
+                { name: 'Maia Produtor', card: 'cartoes/maia.webp', site: 'img/mockup-maia.webp', ar: 592 / 1280,
                     tema: { tc: '#ff2d55', tc2: '#9f0b25', tbg1: 'rgba(42,6,14,.94)', tbg2: 'rgba(14,3,6,.96)', ttx: '#ffffff', tdesc: '#f3c1c9' }, funcs: [
                     { r: [34.3, 35.8, 65.7, 38.8], ic: 'ph-user-plus', t: 'Salvar contato', d: 'Seus dados vão para a agenda do celular do cliente com 1 toque.' },
                     { r: [3.7, 45.3, 96.3, 56.4], ic: 'ph-calendar-star', t: 'Próximo evento em destaque', d: 'Um banner chamativo leva o cliente direto a garantir presença no próximo evento.' },
@@ -4913,7 +4911,7 @@
                     { r: [3.7, 70.5, 96.3, 78.4], ic: 'ph-bus', t: 'Excursões', d: 'As excursões disponíveis ficam a um toque, com todos os detalhes.' },
                     { r: [3.7, 80.2, 96.3, 88.1], ic: 'ph-t-shirt', t: 'Maia Wear', d: 'A marca de roupas ganha uma vitrine própria dentro do site.' }
                 ]},
-                { name: 'Botânico Chocolateria', card: 'cartoes/botanico.png', site: 'img/mockup-botanico.webp', ar: 740 / 1600,
+                { name: 'Botânico Chocolateria', card: 'cartoes/botanico.webp', site: 'img/mockup-botanico.webp', ar: 740 / 1600,
                     tema: { tc: '#e3c27a', tc2: '#8a6a2a', tbg1: 'rgba(14,40,26,.95)', tbg2: 'rgba(5,18,11,.96)', ttx: '#ffffff', tdesc: '#d3e2cc' }, funcs: [
                     { r: [15, 13.5, 85, 22], ic: 'ph-crown-simple', t: 'Marca em destaque', d: 'A identidade da chocolateria abre a página com elegância, logo no primeiro olhar.' },
                     { r: [8, 23.6, 92, 27.4], ic: 'ph-sparkle', t: 'Site que entra no clima', d: 'Decoração de Natal e mensagens da época: a vitrine muda com as datas especiais.' },
@@ -5088,7 +5086,7 @@
                 fT.textContent = f.t;
                 fD.textContent = f.d;
                 fNext.innerHTML = i < F - 1 ? 'Role para ver a próxima função <i class="ph ph-caret-down"></i>'
-                    : (k < N - 1 ? 'Role para aproximar o próximo cartão <i class="ph ph-caret-down"></i>' : 'Essa é a experiência do seu cliente ✨');
+                    : (k < N - 1 ? 'Role para aproximar o próximo cartão <i class="ph ph-caret-down"></i>' : 'Essa é a experiência do seu cliente');
                 func.classList.remove('troca'); void func.offsetWidth; func.classList.add('troca');
             }
             // cores do tour = cores do cliente cujo cartão está em cena
@@ -5237,19 +5235,19 @@
         // --- Cartão 3D do topo: alterna entre os cartões já produzidos (mesma animação de giro) ---
         const heroCards = [
             // primeiro, nesta ordem: Terapya, Botânico, Maia Produtor, Vênus, Kidestino, PorElas
-            'cartoes/terapya.png',
+            'cartoes/terapya.webp',
             'img/botanico.png',
-            'cartoes/maia.png',
-            'cartoes/venus.png',
+            'cartoes/maia.webp',
+            'cartoes/venus.webp',
             'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png',
-            'cartoes/8.png',
+            'cartoes/8.webp',
             // depois, os demais cartões (JP Joias e OuroPack saíram)
-            'cartoes/prime-perfumes-v2.png',
-            'cartoes/forma.png',
-            'cartoes/dddddd.png',
-            'cartoes/panoramaaa.png',
-            'cartoes/carolfariaa.png',
-            'cartoes/3.png'
+            'cartoes/prime-perfumes-v2.webp',
+            'cartoes/forma.webp',
+            'cartoes/dddddd.webp',
+            'cartoes/panoramaaa.webp',
+            'cartoes/carolfariaa.webp',
+            'cartoes/3.webp'
         ];
         heroCards.forEach(src => { const i = new Image(); i.src = src; });
 
@@ -5405,15 +5403,15 @@
             const lerp = (a, b, t) => a * (1 - t) + b * t;
 
             const PROJECTS = [
-                { name: 'Maia Produtor', img: 'cartoes/maia.png', link: 'https://maiaprodutor.site' },
-                { name: 'Forma Máxima', img: 'cartoes/forma.png', link: 'https://www.formamaxima.site' },
+                { name: 'Maia Produtor', img: 'cartoes/maia.webp', link: 'https://maiaprodutor.site' },
+                { name: 'Forma Máxima', img: 'cartoes/forma.webp', link: 'https://www.formamaxima.site' },
                 { name: 'Kidestino', img: 'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png', link: 'https://kidestinoop.com.br' },
-                { name: 'The Jolly Washer', img: 'cartoes/dddddd.png', link: 'https://thejollywasher.site' },
-                { name: 'Panorama Mercados', img: 'cartoes/panoramaaa.png', link: 'https://www.panoramamercados.com' },
-                { name: 'Carol Faria', img: 'cartoes/carolfariaa.png', link: 'https://carolfaria.site' },
-                { name: 'Vênus Distribuidora', img: 'cartoes/venus.png', link: 'https://venusdistribuidora.com' },
-                { name: 'PorElas Sem Glúten', img: 'cartoes/8.png', link: 'https://wa.me/5531920067518' },
-                { name: "Comfort Transport's", img: 'cartoes/3.png', link: 'https://wa.me/5531920067518' },
+                { name: 'The Jolly Washer', img: 'cartoes/dddddd.webp', link: 'https://thejollywasher.site' },
+                { name: 'Panorama Mercados', img: 'cartoes/panoramaaa.webp', link: 'https://www.panoramamercados.com' },
+                { name: 'Carol Faria', img: 'cartoes/carolfariaa.webp', link: 'https://carolfaria.site' },
+                { name: 'Vênus Distribuidora', img: 'cartoes/venus.webp', link: 'https://venusdistribuidora.com' },
+                { name: 'PorElas Sem Glúten', img: 'cartoes/8.webp', link: 'https://wa.me/5531920067518' },
+                { name: "Comfort Transport's", img: 'cartoes/3.webp', link: 'https://wa.me/5531920067518' },
                 { name: 'Botânico Chocolateria & Gelateria', img: 'img/botanico.png', link: 'https://wa.me/5531920067518' },
             ];
             // No celular cada projeto aparece uma vez só, com espaço entre os cartões
@@ -6766,7 +6764,7 @@
         (function () {
             var ia = document.getElementById('sai-btn');
             var sec3 = document.getElementById('como-funciona');
-            var titulo = document.querySelector('#linktree-buttons h2');
+            var titulo = document.getElementById('escolher-plano-panel');   // WhatsApp/ajuda: depois que o configurador sai da tela
             var pilha = document.getElementById('card-stack-front');
             var abriu = false, agendado = false;
             function checar() {
@@ -6779,7 +6777,7 @@
                 }
                 if (titulo) {
                     var t = titulo.getBoundingClientRect();
-                    var passou = t.bottom < 0 || (pilha && pilha.getBoundingClientRect().top < t.top);
+                    var passou = t.bottom < 0 || (pilha && pilha.getBoundingClientRect().top < t.bottom - 60);
                     document.body.classList.toggle('wa-liberado', !!passou);
                 }
             }
@@ -6814,7 +6812,7 @@
                 <textarea id="sai-texto" rows="1" maxlength="1000" enterkeyhint="send" placeholder="Pergunte o que quiser" aria-label="Mensagem"></textarea>
                 <div class="sai-perfil-wrap">
                     <div class="sai-dica" id="sai-dica" role="note" hidden>
-                        <span><b>Comece por aqui 👇</b>Toque para dizer o nome e o nicho da sua empresa. A IA monta o pedido certo para o seu negócio.</span>
+                        <span><b>Comece por aqui</b>Toque para dizer o nome e o nicho da sua empresa. A IA monta o pedido certo para o seu negócio.</span>
                         <button type="button" id="sai-dica-x" aria-label="Fechar dica"><i class="ph ph-x" aria-hidden="true"></i></button>
                     </div>
                     <button type="button" class="sai-seletor" id="sai-perfil" aria-haspopup="dialog" aria-expanded="false" title="Personalize a IA para o seu negócio">
@@ -7342,19 +7340,19 @@ function linhaEu(texto) {
         function naEmpresa() { return guia.empresa ? 'na *' + guia.empresa + '*' : 'no seu negócio'; }
         // ramos: reconhecidos pelo nome da empresa ou pela resposta, cada um com o jeito que a Saturno ajuda a prosperar
         var RAMOS = {
-            restaurante: {nome: 'Restaurante ou bar', frase: 'vi que vocês são do ramo de alimentação 🍽️',
+            restaurante: {nome: 'Restaurante ou bar', frase: 'vi que vocês são do ramo de alimentação',
                 re: /restaurante|pizzari|lanchonete|hamburg|burger|\bbar\b|boteco|\bcaf[eé]|cafeteria|padaria|panific|confeitaria|doceria|sorveteria|a[cç]a[ií]|bistr[oô]|churrascaria|sushi|temaki|japon[eê]s|cozinha|espetinho|pastel|marmit|delivery|cervejaria|chopp?eria|\bpub\b|gastro|food/i,
                 ajuda: 'Para restaurantes e bares, a Saturno ajuda assim:\n• *Site com cardápio e WhatsApp*: o cliente vê os pratos, o endereço e já chama para pedir.\n• *Cartão por aproximação*: o cliente está à mesa, aproxima o celular do cartão e abre o cardápio. Conhece pratos, porções, bebidas e adicionais enquanto decide o pedido.\n• *Tag Google*: na mesa ou no caixa, leva o cliente direto para avaliar. Mais avaliações, mais confiança para quem busca "onde comer".'},
-            saude: {nome: 'Saúde ou estética', frase: 'vi que vocês são da área de saúde e beleza 💆',
+            saude: {nome: 'Saúde ou estética', frase: 'vi que vocês são da área de saúde e beleza',
                 re: /cl[ií]nica|consult[oó]rio|odonto|dent[ai]|m[eé]dic|sa[uú]de|fisio|psic|nutri|est[eé]tica|sal[aã]o|barbearia|beleza|\bspa\b|manicure|\bunhas?\b|cabel|sobrancelha|depila|massag|pilates|academia|fitness|crossfit|yoga|veterin|laborat|terapi|derma|harmoniza|podolog|fonoaud/i,
                 ajuda: 'Para saúde, beleza e estética, a Saturno ajuda assim:\n• *Site com agenda*: mostra seus serviços e leva direto para marcar pelo WhatsApp.\n• *Cartão por aproximação*: cada profissional passa contato e Instagram num toque, e as indicações crescem.\n• *Tag Google*: na recepção, multiplica as avaliações no Google, que é onde o cliente decide onde ir.'},
-            imobiliaria: {nome: 'Imobiliária ou corretor', frase: 'vi que vocês são do mercado imobiliário 🏡',
+            imobiliaria: {nome: 'Imobiliária ou corretor', frase: 'vi que vocês são do mercado imobiliário',
                 re: /imobili|im[oó]ve(l|is)|corretor(?!a de seguro)|realty|empreendimento|incorporadora|loteamento|condom[ií]nio/i,
                 ajuda: 'Para imobiliárias e corretores, a Saturno ajuda assim:\n• *Site com seus imóveis*: um link profissional para mandar no WhatsApp e nos anúncios.\n• *Cartão por aproximação*: o cliente aproxima o celular e salva seu contato e seus imóveis na hora, sem cartão de papel perdido.\n• *Tag Google*: cada cliente atendido pode avaliar na hora, e quem pesquisa já encontra boas referências.'},
-            loja: {nome: 'Loja ou varejo', frase: 'vi que vocês são do varejo 🛍️',
+            loja: {nome: 'Loja ou varejo', frase: 'vi que vocês são do varejo',
                 re: /\bloja|boutique|\bmoda\b|roupa|cal[cç]ado|[oó]tica|joalheri|semijoia|perfumaria|cosm[eé]tic|presente|papelaria|livraria|eletr[oô]nic|celulares|inform[aá]tica|m[oó]veis|decora[cç]|materia(l|is) de constru|supermercado|mercadinho|empor|varejo|\bstore\b|\bshop\b|magazine|atacad|distribuidora|pet ?shop|farm[aá]cia|drogaria|conveni[eê]ncia/i,
                 ajuda: 'Para lojas, a Saturno ajuda assim:\n• *Site vitrine*: seus produtos e o WhatsApp a um toque, vendendo até com a loja fechada.\n• *Cartão por aproximação*: o vendedor passa o contato num toque e o cliente volta para comprar de novo.\n• *Tag Google*: no caixa, o cliente avalia a loja na hora, e quem pesquisa encontra opiniões reais.'},
-            servicos: {nome: 'Serviços ou consultoria', frase: 'vi que vocês são uma empresa de serviços 💼',
+            servicos: {nome: 'Serviços ou consultoria', frase: 'vi que vocês são uma empresa de serviços',
                 re: /advoga|advocacia|jur[ií]dic|contab|consultor|ag[eê]ncia|marketing|engenharia|arquitet|seguro|financ|cr[eé]dito|escola|curso|educa|idioma|oficina|mec[aâ]nic|auto ?center|el[eé]tric|encanad|reforma|constru|limpeza|dedetiz|transport|log[ií]stic|eventos|fotogra|buffet|gr[aá]fica|tecnologia|software|\bti\b|servi[cç]o|solu[cç]|assessoria|coach|mentor|digital/i,
                 ajuda: 'Para empresas de serviço, a Saturno ajuda assim:\n• *Site profissional*: seus serviços, resultados e contato reunidos para o cliente decidir rápido.\n• *Cartão por aproximação*: abre seu site na hora e mostra que sua empresa é moderna e confiável.\n• *Tag Google*: cada cliente atendido pode avaliar na hora, e quem pesquisa já chega confiando em você.'}
         };
@@ -7397,7 +7395,7 @@ function linhaEu(texto) {
             var sk = skillDo(guia.ramo, guia.ramoKey);
             guia.skill = sk;
             var situ = sk && sk.situacoes && sk.situacoes.length ? '\n\n*Imagine esta situação:* ' + sk.situacoes[Math.floor(Math.random() * sk.situacoes.length)] : '';
-            return ini + corpo + situ + '\n\nResultado: você apresenta o que oferece enquanto a pessoa está interessada e facilita o próximo passo da compra. 🚀';
+            return ini + corpo + situ + '\n\nResultado: você apresenta o que oferece enquanto a pessoa está interessada e facilita o próximo passo da compra.';
         }
         function corrigeRamo() {
             linhaEu('Meu ramo é outro'); vaiProFim(true);
@@ -7563,7 +7561,7 @@ function linhaEu(texto) {
             if (g.fim || g.etapa < 0 || esgotou()) return;
             var e = ETAPAS[g.etapa];
             txt.placeholder = e.dica || DICA;
-            fala(RETOMA[e.id] ? RETOMA[e.id]() : 'Agora, vamos continuar o seu pedido. 👇\n\n' + e.texto(), e.opcoes());
+            fala(RETOMA[e.id] ? RETOMA[e.id]() : 'Agora, vamos continuar o seu pedido.\n\n' + e.texto(), e.opcoes());
         }
         function finaliza() {
             var M = window.saturnoMontador;
@@ -7860,6 +7858,9 @@ function linhaEu(texto) {
 @keyframes wzVolta{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 .wz-media{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;margin:6px 0 14px}
 .wz-ic{width:88px;height:88px;border-radius:24px;display:grid;place-items:center;font-size:44px;color:#fff;background:linear-gradient(145deg,#34d058,#168a3d);box-shadow:0 16px 30px -14px rgba(48,209,88,.6)}
+.wz-media{position:relative;isolation:isolate}
+/* brilho verde suave atrás do iPhone e dos cartões */
+.wz-media:has(.wz-phone,.wz-pilha)::before{content:"";position:absolute;inset:4% 0 18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(48,209,88,.22),transparent 72%);filter:blur(6px)}
 .wz-legenda{margin:12px 0 0;font-size:12.5px;color:var(--wz-tx3);text-align:center;min-height:18px}
 .wz-legenda b{color:var(--wz-tx);font-weight:600}
 .wz-pontos{display:flex;justify-content:center;gap:6px;margin-top:8px}
@@ -7904,7 +7905,13 @@ function linhaEu(texto) {
 .wz-selo{display:flex;align-items:center;justify-content:center;gap:10px;max-width:420px;margin:0 auto 16px;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.35;color:#f5f5f7;
   background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.25);text-align:left}
 .wz-selo i{flex:none;font-size:22px;color:var(--wz-ac)}
+/* selo do presente todo em branco */
+.wz-selo{max-width:100%;color:#fff;background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.16) !important}
+.wz-selo i,.wz-selo b,.wz-selo span{color:#fff}
 .wz-selo b{color:#fff;font-weight:600}
+/* selo numa linha só, como os benefícios */
+.wz-selo > span{min-width:0;text-wrap:balance;text-align:center}
+@media (max-width:480px){.wz-selo{font-size:clamp(11px,3.4vw,14px);padding:11px 12px;gap:8px}.wz-selo i{font-size:19px}}
 .wz-acoes{display:grid;gap:8px}
 .wz-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 22px;border:0;border-radius:980px;font:inherit;font-size:17px;font-weight:600;letter-spacing:-.01em;
   text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
@@ -7940,8 +7947,27 @@ function linhaEu(texto) {
 /* extras: chaveiro, tag e CRM numa lista só */
 .wz-extras{list-style:none;margin:4px 0 16px;padding:0;border-top:1px solid var(--wz-linha)}
 .wz-extras li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--wz-linha)}
-.wz-ex-img{flex:none;width:52px;height:52px;border-radius:14px;background:var(--wz-sup);display:grid;place-items:center;overflow:hidden}
-.wz-ex-img img{max-width:44px;max-height:44px;object-fit:contain}
+.wz-ex-img{flex:none;width:72px;height:72px;border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(48,209,88,.12),transparent 70%),var(--wz-sup);display:grid;place-items:center;overflow:hidden}
+.wz-ex-img img{max-width:60px;max-height:62px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.wz-ex-ben{display:flex;align-items:center;gap:5px;font-size:13px;color:#c7c7cc;white-space:nowrap;min-width:0}
+.wz-ex-ben i{flex:none;font-size:14px;color:var(--wz-ac)}
+.wz-ex-ben > span{overflow:hidden;text-overflow:ellipsis}
+.wz-ex-ben b{color:#fff;font-weight:600}
+.wz-ouro{color:#FFC93C;font-weight:700;white-space:nowrap;text-shadow:0 0 12px rgba(255,184,0,.35)}
+/* adicionais em cartões lado a lado: produto grande, sem caixa atrás */
+.wz-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;border-top:0;margin:6px 0 18px}
+.wz-extras li{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px 14px;border:1px solid var(--wz-linha);border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.wz-extras .wz-ex-img{width:100%;height:132px;border-radius:0;background:radial-gradient(closest-side,rgba(48,209,88,.16),transparent 75%)}
+.wz-extras .wz-ex-img img{max-width:88%;max-height:128px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.65));animation:wzFlutua 5s ease-in-out infinite}
+.wz-extras li + li .wz-ex-img img{animation-delay:-2.5s}
+.wz-extras .wz-ex-tx{align-items:center;gap:4px;width:100%}
+.wz-extras .wz-ex-tx b{font-size:15px}
+.wz-extras .wz-ex-ben{white-space:normal;justify-content:center;align-items:flex-start;text-align:center;font-size:13px;line-height:1.3}
+.wz-extras .wz-ex-ben i{margin-top:1px}
+.wz-extras .wz-ex-tx small{font-size:13px;font-weight:600;color:#fff}
+.wz-extras .wz-mini{margin-top:2px}
+@media (prefers-reduced-motion:reduce){.wz-extras .wz-ex-img img{animation:none}}
 .wz-ex-img i{font-size:26px;color:var(--wz-ac)}
 .wz-ex-tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .wz-ex-tx b{font-size:15.5px;font-weight:600;color:#fff}
@@ -7978,6 +8004,9 @@ function linhaEu(texto) {
 .wz-total div{display:flex;flex-direction:column;align-items:flex-end}
 .wz-total strong{font-size:30px;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.05}
 .wz-total small{font-size:14px;color:var(--wz-tx2)}
+/* parcelas sem juros em verde */
+.wz-preco span.wz-parc,.wz-rod-dir small,.wz-total small{color:var(--wz-ac);font-weight:500}
+.wz-preco span.wz-parc{white-space:nowrap}
 .wz-btn.wz-pedir{min-height:56px}
 .wz-btn.wz-zap{min-height:50px;background:#fff;color:#0b0b12;font-weight:600}
 .wz-btn.wz-zap:hover{background:#ececf0;color:#0b0b12}
@@ -7985,13 +8014,17 @@ function linhaEu(texto) {
 .wz-conf{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0;padding:0}
 .wz-conf li{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--wz-sup);font-size:12.5px;line-height:1.3;color:#e5e5ea}
 .wz-conf i{flex:none;font-size:20px;color:var(--wz-ac)}
-.wz-toast{position:absolute;left:50%;top:14px;z-index:20;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 28px);padding:12px 18px 12px 14px;border-radius:18px;
-  background:rgba(16,34,22,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(48,209,88,.3);color:#fff;box-shadow:0 20px 40px -14px rgba(0,0,0,.7);animation:wzToast 3.4s cubic-bezier(.16,1,.3,1) forwards}
-.wz-toast i{font-size:30px;color:var(--wz-ac);flex:none}
-.wz-toast div{display:flex;flex-direction:column;gap:1px}
-.wz-toast b{font-size:15px;font-weight:600}
-.wz-toast span{font-size:13px;color:rgba(255,255,255,.8)}
-@keyframes wzToast{0%{opacity:0;transform:translate(-50%,-14px) scale(.96)}10%,82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px)}}
+/* selos de confiança em branco, estilo Apple */
+.wz-conf li{background:#fff;color:#1d1d1f;font-weight:500;box-shadow:0 6px 18px -10px rgba(0,0,0,.6)}
+.wz-conf i{color:#1d1d1f}
+.wz-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:2147483000;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);
+  padding:9px 16px 9px 12px;border-radius:999px;background:rgba(22,22,26,.82);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.1);color:#e5e5ea;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);pointer-events:none;
+  animation:wzToast 3s cubic-bezier(.22,1,.36,1) forwards}
+.wz-toast i{font-size:17px;color:var(--wz-ac);flex:none}
+.wz-toast b{color:#fff;font-weight:600}
+@keyframes wzToast{0%{opacity:0;transform:translate(-50%,14px) scale(.94);filter:blur(4px)}12%,80%{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}100%{opacity:0;transform:translate(-50%,8px) scale(.98);filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){@keyframes wzToast{0%{opacity:0;transform:translateX(-50%)}10%,85%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%)}}}
 
 /* "Monte Seu Plano" mais abaixo: leva ao configurador do topo (um só na página) */
 .wz-ir{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:560px;margin:0 auto 3.5rem;padding:22px;border-radius:26px;text-align:center;
@@ -8029,7 +8062,10 @@ function linhaEu(texto) {
 #escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-lista{max-width:none;margin-bottom:14px}
 #escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-sub{margin-bottom:10px}
 #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-tit{font-size:24px}
-#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-pilha{width:100%;margin:0}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-pilha{width:76%;margin:16% 0 0}
+/* pilha dentro da coluna da imagem: os cartões de trás não passam por cima do texto */
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-c.p1{transform:translate(14%,-12%) rotate(4deg) scale(.93)}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-c.p2{transform:translate(26%,-24%) rotate(9deg) scale(.86)}
 #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-duo{height:auto}
 #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-prod{height:auto;max-height:190px;max-width:100%}
 @media (max-width:480px){
@@ -8042,7 +8078,12 @@ function linhaEu(texto) {
   #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista li{font-size:clamp(10px,3.1vw,14px);line-height:1.3;gap:5px;align-items:center}
   #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista i{font-size:15px;margin-top:1px}
   #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-reco{font-size:11px;padding:3px 8px;margin-bottom:6px}
-  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-phone{width:min(100%,96px)}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-phone{width:min(100%,118px)}
+  /* site e cartões: imagem maior no celular */
+  #escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone){grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+  #escolher-plano-panel .wz-passo:has(> .wz-media .wz-pilha){grid-template-columns:minmax(0,41%) minmax(0,1fr)}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-pilha{width:78%;margin:18% 0 0}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-c{border-radius:9px}
   #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-prod{max-height:150px}
   #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-legenda{font-size:11px;margin-top:6px}
 }

@@ -1042,7 +1042,7 @@
                             <span><span class="sim-step">2</span> Escreva a legenda da foto</span>
                             <span class="normal-case tracking-normal font-semibold" id="sim-legenda-contador">0/60</span>
                         </label>
-                        <input type="text" id="sim-legenda" class="sim-input" maxlength="60" placeholder="Novo visual ✂️" autocomplete="off">
+                        <input type="text" id="sim-legenda" class="sim-input" maxlength="60" placeholder="Novo visual" autocomplete="off">
                     </div>
 
                     <label class="sim-check">
@@ -1092,7 +1092,7 @@
                             </div>
                             <div class="sim-caption">
                                 <strong id="prev-nome-legenda">Studio Beleza</strong>
-                                <span id="prev-legenda">Novo visual ✂️</span>
+                                <span id="prev-legenda">Novo visual</span>
                             </div>
                             <div class="sim-nav">
                                 <i class="ph-fill ph-house"></i>
@@ -1422,12 +1422,12 @@
 
             // O que muda no preview para cada nicho
             const NICHOS = {
-                salao:       { nome: 'Salões e barbearias',  perfil: 'Studio Beleza',  icone: 'ph-scissors',   cena: 'Selfie pós-corte',        legenda: 'Novo visual ✂️',     foto: 'img/espelho-cenas/salao.webp', tint: 'rgba(225, 48, 108, 0.55)' },
-                restaurante: { nome: 'Restaurantes e cafés', perfil: 'Sabor da Casa',  icone: 'ph-fork-knife', cena: 'Foto antes do jantar',    legenda: 'Sabor que marca 🍽️',            foto: 'img/espelho-cenas/restaurante.webp', tint: 'rgba(245, 96, 64, 0.55)' },
-                loja:        { nome: 'Lojas',                perfil: 'Loja Estilo',    icone: 'ph-t-shirt',    cena: 'Look do dia no provador', legenda: 'Look do dia 🛍️',          foto: 'img/espelho-cenas/loja.webp', tint: 'rgba(193, 53, 132, 0.55)' },
-                clinica:     { nome: 'Clínicas de estética', perfil: 'Clínica Belle',  icone: 'ph-sparkle',    cena: 'O antes e depois',        legenda: 'Sua melhor versão ✨',       foto: 'img/espelho-cenas/clinica.webp', tint: 'rgba(131, 58, 180, 0.6)' },
-                evento:      { nome: 'Eventos',              perfil: 'Festa Perfeita', icone: 'ph-confetti',   cena: 'Registro da festa',       legenda: 'Noite perfeita 🎉', foto: 'img/espelho-cenas/evento.webp', tint: 'rgba(252, 175, 69, 0.6)' },
-                academia:    { nome: 'Academias',            perfil: 'Academia Fit',   icone: 'ph-barbell',    cena: 'Selfie pós-treino',       legenda: 'Foco e força 💪',            foto: 'img/espelho-cenas/academia.webp', tint: 'rgba(255, 184, 0, 0.55)' }
+                salao:       { nome: 'Salões e barbearias',  perfil: 'Studio Beleza',  icone: 'ph-scissors',   cena: 'Selfie pós-corte',        legenda: 'Novo visual',     foto: 'img/espelho-cenas/salao.webp', tint: 'rgba(225, 48, 108, 0.55)' },
+                restaurante: { nome: 'Restaurantes e cafés', perfil: 'Sabor da Casa',  icone: 'ph-fork-knife', cena: 'Foto antes do jantar',    legenda: 'Sabor que marca',            foto: 'img/espelho-cenas/restaurante.webp', tint: 'rgba(245, 96, 64, 0.55)' },
+                loja:        { nome: 'Lojas',                perfil: 'Loja Estilo',    icone: 'ph-t-shirt',    cena: 'Look do dia no provador', legenda: 'Look do dia',          foto: 'img/espelho-cenas/loja.webp', tint: 'rgba(193, 53, 132, 0.55)' },
+                clinica:     { nome: 'Clínicas de estética', perfil: 'Clínica Belle',  icone: 'ph-sparkle',    cena: 'O antes e depois',        legenda: 'Sua melhor versão',       foto: 'img/espelho-cenas/clinica.webp', tint: 'rgba(131, 58, 180, 0.6)' },
+                evento:      { nome: 'Eventos',              perfil: 'Festa Perfeita', icone: 'ph-confetti',   cena: 'Registro da festa',       legenda: 'Noite perfeita', foto: 'img/espelho-cenas/evento.webp', tint: 'rgba(252, 175, 69, 0.6)' },
+                academia:    { nome: 'Academias',            perfil: 'Academia Fit',   icone: 'ph-barbell',    cena: 'Selfie pós-treino',       legenda: 'Foco e força',            foto: 'img/espelho-cenas/academia.webp', tint: 'rgba(255, 184, 0, 0.55)' }
             };
             let nichoAtual = 'salao';
 

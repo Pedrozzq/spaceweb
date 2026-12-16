@@ -3231,21 +3231,22 @@
             <div id="escolher-plano-panel" class="wa-panel w-full rounded-2xl border border-white/10 bg-[rgba(15,15,22,0.75)] backdrop-blur-md">
                 <div class="px-1 pb-4 pt-1 sm:px-5 sm:pb-5 sm:pt-1 flex flex-col gap-3">
                     <div class="sp-head sp-anim" style="--i:0">
-                        <h3>Personalize do seu jeito.</h3>
+                        <h3>Monte seu plano em 1 minuto.</h3>
                     </div>
                     <div class="flex flex-col gap-2 md:gap-3 w-full">
+                        <div class="wz" data-wz role="region" aria-label="Monte seu plano passo a passo"></div>
                         <div class="sp-cfg" id="sp-cfg">
                             <div class="sp-row sp-anim" style="--i:1">
                                 <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" decoding="async"></span>
                                 <span class="sp-txt"><em class="sp-val">R$ 630,00</em><b>Site Profissional <small class="sp-sob">sob medida</small></b><span class="sp-beneficio">Sua empresa online, vendendo 24 horas por dia e transformando visitas em clientes.</span></span>
-                                <span class="sp-tog"><input id="sp-site" data-item="site" type="checkbox" role="switch" checked aria-label="Incluir site por R$ 630"><i></i></span>
+                                <span class="sp-tog"><input id="sp-site" data-item="site" type="checkbox" role="switch" aria-label="Incluir site por R$ 630"><i></i></span>
                             </div>
                             <div class="sp-row sp-anim" style="--i:2">
                                 <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" decoding="async"></div>
                                 <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span><span class="sp-promo"><i class="ph-fill ph-gift" aria-hidden="true"></i><span><b>2 cartões de presente</b> inclusos no seu site</span></span></div>
                                 <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
                                         <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
-                                        <input id="sp-n" type="number" inputmode="numeric" min="0" max="200" value="2" aria-label="Quantidade de cartões NFC">
+                                        <input id="sp-n" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de cartões NFC">
                                         <button type="button" data-passo="1" data-alvo="sp-n" aria-label="Adicionar um cartão"><i class="ph ph-plus"></i></button>
                                 </div>
                             </div>
@@ -3448,18 +3449,19 @@
                     </header>
     
                     <!-- MONTADOR NA PÁGINA: usa os mesmos valores do montador em popup -->
+
                     <div class="sp-cfg sps-cfg" id="sps-cfg">
                         <div class="sp-row">
                             <span class="sp-thumb sp-3d"><img src="img/pedido-site-3d.webp" alt="" width="136" height="260" loading="lazy" decoding="async"></span>
                             <span class="sp-txt"><em class="sp-val">R$ 630,00</em><b>Site Profissional <small class="sp-sob">sob medida</small></b><span class="sp-beneficio">Sua empresa online, vendendo 24 horas por dia e transformando visitas em clientes.</span></span>
-                            <span class="sp-tog"><input id="sps-site" data-item="site" type="checkbox" role="switch" checked aria-label="Incluir site por R$ 630"><i></i></span>
+                            <span class="sp-tog"><input id="sps-site" data-item="site" type="checkbox" role="switch" aria-label="Incluir site por R$ 630"><i></i></span>
                         </div>
                         <div class="sp-row">
                             <div class="sp-thumb sp-3d sp-3d-card"><img src="img/caixa-cartao.webp" alt="" width="156" height="120" loading="lazy" decoding="async"></div>
                             <div class="sp-txt"><em class="sp-val">R$ 35,00 cada</em><b>Cartões por aproximação <em class="sp-opc">Opcional</em></b><span>Aproximou, seu site abre na hora no celular.</span><span class="sp-promo"><i class="ph-fill ph-gift" aria-hidden="true"></i><span><b>2 cartões de presente</b> inclusos no seu site</span></span></div>
                             <div class="sp-qtd" role="group" aria-label="Quantidade de cartões NFC">
                                 <button type="button" data-passo="-1" data-alvo="sp-n" aria-label="Remover um cartão"><i class="ph ph-minus"></i></button>
-                                <input id="sps-n" type="number" inputmode="numeric" min="0" max="200" value="2" aria-label="Quantidade de cartões NFC">
+                                <input id="sps-n" type="number" inputmode="numeric" min="0" max="200" value="0" aria-label="Quantidade de cartões NFC">
                                 <button type="button" data-passo="1" data-alvo="sp-n" aria-label="Adicionar um cartão"><i class="ph ph-plus"></i></button>
                             </div>
                         </div>
@@ -4379,6 +4381,7 @@
                 });
                 if (pular) { preco.classList.remove('pulo'); void preco.offsetWidth; preco.classList.add('pulo'); setTimeout(function () { preco.classList.remove('pulo'); }, 200); }
                 espelhaSecao(total);
+                document.dispatchEvent(new Event('saturno-plano'));
                 return total;
             }
             panel.querySelectorAll('.sp-qtd button').forEach(function (b) {
@@ -4413,6 +4416,11 @@
                 crmIn.setAttribute('aria-label', 'Incluir CRM: 1º mês de ' + brl(CRM_1MES) + ' junto com o pedido');
                 atualizaPreco();
             }
+            // CRM retirado das opções do site: o campo continua (o resto do código usa), sempre desligado
+            crmIn.checked = false; crmIn.disabled = true;
+            var spsCrm = document.getElementById('sps-crm'); if (spsCrm) { spsCrm.checked = false; spsCrm.disabled = true; }
+            window.saturnoMontador.atualiza = atualizaPreco;
+            window.saturnoMontador.precos = function () { return {site: BASE, cartao: POR_CARTAO, tag: POR_TAG, chaveiro: POR_CHAVEIRO, crm: CRM_1MES, gratis: CARTOES_GRATIS}; };
             aplicaCfg();
             document.addEventListener('saturno-cfg', aplicaCfg);
             if (sec) {
@@ -4530,9 +4538,9 @@
             if (volta) {
                 try {
                     var salvo = JSON.parse(sessionStorage.getItem('saturno_pedido') || 'null');
-                    if (salvo) { cIn.value = salvo.c; gIn.value = salvo.g; kIn.value = salvo.k || 0; cIn.value = val(cIn); gIn.value = val(gIn); kIn.value = val(kIn); crmIn.checked = !!salvo.crm; siteIn.checked = salvo.s !== false; }
+                    if (salvo) { cIn.value = salvo.c; gIn.value = salvo.g; kIn.value = salvo.k || 0; cIn.value = val(cIn); gIn.value = val(gIn); kIn.value = val(kIn); crmIn.checked = false; siteIn.checked = salvo.s !== false; }
                 } catch (err) {}
-                if (volta[1] === 'crm') crmIn.checked = true;
+
                 atualizaPreco();
                 abrirPlanos();
                 try { history.replaceState(null, '', location.pathname); } catch (err) {}
@@ -4547,6 +4555,314 @@
                 }
                 window.open('https://wa.me/5531920067518?text=' + encodeURIComponent('Olá! Vim pelo site e quero fazer o pedido: ' + resumo + '. Pode me passar os detalhes?'), '_blank', 'noopener');
             });
+
+
+            // ---------- Monte seu plano, passo a passo ----------
+            // Três escolhas e o resumo: site → cartões → extras (chaveiro, tag e CRM numa tela só) → resumo.
+            // Um único configurador na página (no topo); a seção "Monte Seu Plano" só leva até ele.
+            // O assistente só mexe nos campos do montador antigo (escondido), então preço, pedido e checkout seguem as mesmas regras.
+            (function () {
+                var M = window.saturnoMontador, host = document.querySelector('[data-wz]');
+                if (!M || !M.atualiza || !host) return;
+                var $ = function (id) { return document.getElementById(id); };
+                var IN = {site: $('sp-site'), cartao: $('sp-n'), chaveiro: $('sp-k'), tag: $('sp-g'), crm: $('sp-crm')};
+                var reduz = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+                function P() { return M.precos(); }
+                function ativo(k) { var it = (window.SATURNO_CFG || {}).itens || {}; return it[k] !== false; }
+                function est() { return {site: IN.site.checked, c: M.val(IN.cartao), k: M.val(IN.chaveiro), g: M.val(IN.tag), crm: IN.crm.checked}; }
+                function total() { var e = est(); return M.calcula(e.c, e.g, e.crm, e.site, e.k); }
+                function nParc() { return window.cfgParc ? window.cfgParc() : 4; }
+                function parc(v) { var n = nParc(); return n > 1 ? n + 'x de ' + M.brl(v / n) + ' sem juros' : 'à vista no cartão ou Pix'; }
+                function gratisAgora() { var e = est(); return e.site ? Math.min(e.c, P().gratis) : 0; }
+                function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+                function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+
+                // trabalhos reais da Saturno mostrados no passo a passo
+                var SITES = [['img/mockup-terapya.webp', 'Terapya Bar'], ['img/mockup-botanico.webp', 'Botânico Chocolateria'], ['img/mockup-maia.webp', 'Maia Produtor'],
+                    ['img/mockup-por-elas.webp', 'PorElas Sem Glúten'], ['img/mockup-comfort.webp', "Comfort Transport's"]];
+                var CARTOES = [['img/wz/cartao-terapya.webp', 'Terapya Bar'], ['img/wz/cartao-prime.webp', 'Prime Perfumes'], ['img/wz/cartao-zoo.webp', 'Zoo Tabacaria'],
+                    ['img/wz/cartao-botanico.webp', 'Botânico Chocolateria'], ['img/wz/cartao-maia.webp', 'Maia Produtor'], ['img/wz/cartao-forma.webp', 'Forma Máxima'],
+                    ['img/wz/cartao-carol.webp', 'Carol Faria'], ['img/wz/cartao-venus.webp', 'Vênus Distribuidora']];
+                // itens opcionais, todos na mesma tela
+                var EXTRAS = [
+                    {campo: 'chaveiro', tipo: 'qtd', img: 'chaveiro-nfc-sem-fundo.webp', nome: 'Chaveiro Instagram', desc: function () { return 'Aproximou, abre o seu Instagram · ' + M.brl(P().chaveiro) + ' cada'; }},
+                    {campo: 'tag', tipo: 'qtd', img: 'img/tapreview-card.webp', nome: 'Tag Google', desc: function () { return 'Avaliações 5 estrelas no balcão · ' + M.brl(P().tag) + ' cada'; }}
+                ];
+                function extrasAtivos() { return EXTRAS.filter(function (x) { return ativo(x.campo); }); }
+
+                var PASSOS = [
+                    {id: 'site', tipo: 'sn', campo: 'site', midia: 'sites', reco: true,
+                        tit: 'Vamos começar pelo seu site?',
+                        sub: 'A página da sua empresa, com domínio próprio, fotos e botões de contato. Vendendo 24 horas por dia.',
+                        lista: ['<b>Vende 24h</b> por dia', '<b>Cliente chama</b> no WhatsApp', '<b>Passa confiança</b>, vende mais', '<b>Poucas vendas</b> pagam o site'],
+                        preco: function () { return M.brl(P().site) + ' <span class="wz-parc">ou ' + parc(P().site) + '</span>'; },
+                        selo: function () { return P().gratis ? 'Com o site, <b>' + plural(P().gratis, 'cartão NFC', 'cartões NFC') + ' de presente</b>' : ''; },
+                        sim: 'Quero meu site', nao: 'Já tenho site, pular'},
+                    {id: 'cartao', tipo: 'qtd', campo: 'cartao', midia: 'cartoes', um: 'cartão', varios: 'cartões', chips: [1, 2, 5, 10],
+                        tit: 'Quantos cartões por aproximação?',
+                        sub: 'O cliente encosta o celular no cartão e o seu site abre na hora, sem instalar nada.',
+                        lista: ['<b>Nenhum contato</b> perdido', '<b>Indicação vira</b> cliente', '<b>Sem bateria</b>, iPhone e Android'],
+                        preco: function () { return est().site && P().gratis ? P().gratis + ' grátis com o site <span>· ' + M.brl(P().cartao) + ' cada adicional</span>' : M.brl(P().cartao) + ' <span>cada</span>'; }},
+                    {id: 'chaveiro', tipo: 'qtd', campo: 'chaveiro', midia: 'chaveiro', um: 'chaveiro', varios: 'chaveiros', chips: [1, 2, 5],
+                        tit: 'Quer um chaveiro que abre o seu Instagram?',
+                        sub: 'Aproximou, o cliente já cai no seu perfil para seguir. Fica no bolso, sempre à mão.',
+                        lista: ['<b>Mais seguidores</b> no Instagram', '<b>Seguidor vira</b> cliente', '<b>Funciona</b> em iPhone e Android'],
+                        preco: function () { return M.brl(P().chaveiro) + ' <span>cada</span>'; }},
+                    {id: 'tag', tipo: 'qtd', campo: 'tag', midia: 'tag', um: 'tag', varios: 'tags', chips: [1, 2, 3],
+                        tit: 'E uma tag de avaliações no Google?',
+                        sub: 'Fica no balcão: o cliente encosta o celular e já avalia a sua empresa.',
+                        lista: ['<b>Mais avaliações</b> 5 estrelas', '<b>Mais clientes</b> te achando', '<b>Avalia em segundos</b>, sem procurar'],
+                        preco: function () { return M.brl(P().tag) + ' <span>cada</span>'; }},
+                    {id: 'resumo', tipo: 'resumo'}
+                ];
+                function passos() {
+                    return PASSOS.filter(function (p) {
+                        if (p.tipo === 'resumo') return true;
+                        return ativo(p.id);
+                    });
+                }
+                function idxDe(id) { var ps = passos(); for (var k = 0; k < ps.length; k++) if (ps[k].id === id) return k; return 0; }
+                function itensResumo() {
+                    var e = est(), pr = P(), r = [];
+                    if (e.site) r.push(['Site Profissional', 'sob medida', M.brl(pr.site), idxDe('site')]);
+                    if (e.c) { var gr = gratisAgora(), pagos = e.c - gr; r.push([plural(e.c, 'cartão NFC', 'cartões NFC'), gr ? gr + ' de presente' : '', pagos ? M.brl(pagos * pr.cartao) : 'Grátis', idxDe('cartao')]); }
+                    if (e.k) r.push([plural(e.k, 'chaveiro Instagram', 'chaveiros Instagram'), '', M.brl(e.k * pr.chaveiro), idxDe('chaveiro')]);
+                    if (e.g) r.push([plural(e.g, 'tag Google', 'tags Google'), '', M.brl(e.g * pr.tag), idxDe('tag')]);
+                    return r;
+                }
+                function midiaHtml(p) {
+                    var pontos = function (n) { var h = '<div class="wz-pontos" aria-hidden="true">'; for (var i = 0; i < n; i++) h += '<i' + (i ? '' : ' class="on"') + '></i>'; return h + '</div>'; };
+                    if (p.midia === 'sites') return '<div class="wz-phone"><span class="wz-ilha" aria-hidden="true"></span><div class="wz-phone-tela">' +
+                        SITES.map(function (x, i) { return '<img src="' + x[0] + '" alt="Site criado pela Saturno para ' + x[1] + '"' + (i ? ' loading="lazy"' : ' class="on"') + ' decoding="async">'; }).join('') +
+                        '</div></div><p class="wz-legenda">Site criado pela Saturno · <b data-legenda>' + SITES[0][1] + '</b></p>' + pontos(SITES.length);
+                    if (p.midia === 'cartoes') return '<div class="wz-pilha">' +
+                        CARTOES.map(function (x, i) { return '<img class="wz-c' + (i < 3 ? ' p' + i : '') + '" src="' + x[0] + '" alt="Cartão NFC criado para ' + x[1] + '" decoding="async"' + (i > 2 ? ' loading="lazy"' : '') + '>'; }).join('') +
+                        '</div><p class="wz-legenda">Cartão criado para <b data-legenda>' + CARTOES[0][1] + '</b></p>';
+                    if (p.midia === 'chaveiro') return '<div class="wz-duo"><img class="wz-prod wz-chav" src="img/wz/chaveiro.webp" alt="Chaveiro NFC do Instagram" decoding="async"></div>' +
+                        '<p class="wz-legenda">Aproximou, <b>abre o Instagram</b></p>';
+                    if (p.midia === 'tag') return '<div class="wz-duo"><img class="wz-prod wz-tag" src="img/wz/tag-google.webp" alt="Tag NFC de avaliação do Google" decoding="async"></div>' +
+                        '<p class="wz-legenda">Aproximou, <b>abre a avaliação no Google</b></p>';
+                    return '';
+                }
+
+                var atual = 0, dir = 1, tGira = null;
+                host.innerHTML = '<div class="wz-card"><div class="wz-corpo"></div>' +
+                    '<div class="wz-rodape" aria-live="polite"><div class="wz-rod-esq"><small data-v="rot">Seu plano</small><span data-v="det"></span></div>' +
+                    '<div class="wz-rod-dir"><strong data-v="total"></strong><small data-v="parc"></small></div></div></div>';
+                var corpo = host.querySelector('.wz-corpo');
+                function v(nome) { return corpo.querySelector('[data-v="' + nome + '"]'); }
+
+                function resumoHtml() {
+                    var r = itensResumo(), t = total(), e = est();
+                    if (!r.length) return '<div class="wz-media"><span class="wz-ic"><i class="ph ph-shopping-bag-open" aria-hidden="true"></i></span></div>' +
+                        '<h3 class="wz-tit">Seu plano ainda está vazio</h3><p class="wz-sub">Comece pelo recomendado: site com ' + plural(P().gratis || 2, 'cartão NFC', 'cartões NFC') + ' de presente.</p>' +
+                        '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="reinicia">Começar pelo recomendado</button></div>';
+                    var h = '<h3 class="wz-tit">Seu plano está pronto</h3><p class="wz-sub">Confira os itens. Dá para alterar qualquer um antes de finalizar.</p><ul class="wz-itens">';
+                    r.forEach(function (x) {
+                        h += '<li><span class="wz-it-n">' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</span>' +
+                            '<span class="wz-it-v">' + x[2] + '<button type="button" data-a="ir" data-i="' + x[3] + '">Alterar</button></span></li>';
+                    });
+                    h += '</ul><div class="wz-total"><span>Total</span><div><strong>' + M.brl(t) + '</strong>' + (nParc() > 1 ? '<small>ou ' + parc(t) + '</small>' : '') + '</div></div>';
+                    h += '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri wz-pedir" data-a="pedir"><i class="ph-bold ph-lock-simple" aria-hidden="true"></i>Fazer meu pedido</button>' +
+                        '<a class="wz-btn wz-sec wz-zap" target="_blank" rel="noopener noreferrer" href="https://wa.me/5531920067518?text=' +
+                        encodeURIComponent('Olá! Montei meu plano no site e quero tirar uma dúvida antes de fechar: ' + M.resumo(e.c, e.g, e.crm, e.site, e.k) + ' (' + M.brl(t) + ').') +
+                        '"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Tirar uma dúvida no WhatsApp</a></div>';
+                    h += '<ul class="wz-conf">' +
+                        '<li><i class="ph-fill ph-shield-check" aria-hidden="true"></i>Pagamento seguro pelo Mercado Pago</li>' +
+                        '<li><i class="ph-fill ph-credit-card" aria-hidden="true"></i>' + esc(window.cfgPagTxt ? window.cfgPagTxt() : 'Cartão ou Pix') + '</li>' +
+                        '<li><i class="ph-fill ph-truck" aria-hidden="true"></i>' + esc(window.cfgFreteTxt ? window.cfgFreteTxt().replace(/, conforme o projeto$/, '') : 'Entrega para todo o Brasil') + '</li>' +
+                        '<li><i class="ph-fill ph-chats-circle" aria-hidden="true"></i>Atendimento de pessoas reais no WhatsApp</li></ul>';
+                    return h;
+                }
+                function extrasHtml(p) {
+                    var h = '<h3 class="wz-tit">' + p.tit + '</h3><p class="wz-sub">' + p.sub + '</p><ul class="wz-extras">';
+                    extrasAtivos().forEach(function (x) {
+                        h += '<li><span class="wz-ex-img">' + (x.img ? '<img src="' + x.img + '" alt="" decoding="async">' : '<i class="ph ' + x.icone + '" aria-hidden="true"></i>') + '</span>' +
+                            '<span class="wz-ex-tx"><b>' + x.nome + '</b><small>' + x.desc() + '</small>' +
+                            (x.link ? '<a href="' + x.link[1] + '" data-a="link">' + x.link[0] + '</a>' : '') + '</span>';
+                        if (x.tipo === 'tog') h += '<button type="button" class="wz-sw" role="switch" aria-checked="false" aria-label="Incluir ' + x.nome + '" data-a="tog" data-c="' + x.campo + '"><i></i></button>';
+                        else h += '<span class="wz-mini" role="group" aria-label="Quantidade de ' + x.nome + '">' +
+                            '<button type="button" data-a="menos" data-c="' + x.campo + '" aria-label="Remover um"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>' +
+                            '<b data-q="' + x.campo + '">0</b>' +
+                            '<button type="button" data-a="mais" data-c="' + x.campo + '" aria-label="Adicionar um"><i class="ph-bold ph-plus" aria-hidden="true"></i></button></span>';
+                        h += '</li>';
+                    });
+                    h += '</ul><div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="prox" data-v="prox"></button></div>';
+                    return h;
+                }
+
+                function render() {
+                    var ps = passos(); if (atual >= ps.length) atual = ps.length - 1;
+                    var p = ps[atual], n = ps.length - 1, h = '', fim = p.tipo === 'resumo';
+                    host.classList.toggle('wz-no-resumo', fim);
+                    h += '<div class="wz-topo">' +
+                        '<button type="button" class="wz-volta" data-a="volta" aria-label="Voltar"' + (atual ? '' : ' hidden') + '><i class="ph ph-arrow-left" aria-hidden="true"></i></button>' +
+                        '<div class="wz-prog"><span class="wz-prog-tx">' + (fim ? 'Revise e finalize' : 'Passo ' + (atual + 1) + ' de ' + n) + '</span>' +
+                        '<span class="wz-barra"><i style="width:' + Math.round((fim ? 1 : (atual + 1) / (n + 1)) * 100) + '%"></i></span></div>' +
+                        (fim ? '<span class="wz-seg" aria-hidden="true"></span>' : '<button type="button" class="wz-pula" data-a="resumo">Resumo</button>') + '</div>';
+                    h += '<div class="wz-passo' + (dir < 0 ? ' wz-de-tras' : '') + '" aria-live="polite">';
+                    if (fim) h += resumoHtml();
+                    else if (p.tipo === 'extras') h += extrasHtml(p);
+                    else {
+                        h += '<div class="wz-media">' + midiaHtml(p) + '</div>';
+                        if (p.reco) h += '<p class="wz-reco"><i class="ph-fill ph-star" aria-hidden="true"></i>Recomendado para começar</p>';
+                        h += '<h3 class="wz-tit">' + p.tit + '</h3><p class="wz-sub">' + p.sub + '</p>';
+                        h += '<ul class="wz-lista">' + p.lista.map(function (t) { return '<li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span>' + t + '</span></li>'; }).join('') + '</ul>';
+                        h += '<p class="wz-preco" data-v="preco"></p>';
+                        var selo = p.selo && p.selo();
+                        if (selo) h += '<p class="wz-selo"><i class="ph-fill ph-gift" aria-hidden="true"></i><span>' + selo + '</span></p>';
+                        if (p.tipo === 'sn') {
+                            h += '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="sim"><i class="ph-bold ph-check" aria-hidden="true"></i>' + p.sim + '</button>' +
+                                '<button type="button" class="wz-btn wz-sec" data-a="nao">' + p.nao + '</button></div>';
+                        } else {
+                            h += '<div class="wz-qtd" role="group" aria-label="Quantidade de ' + p.varios + '">' +
+                                '<button type="button" data-a="menos" aria-label="Remover um"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>' +
+                                '<span class="wz-num"><b data-v="qtd"></b><small data-v="un"></small></span>' +
+                                '<button type="button" data-a="mais" aria-label="Adicionar um"><i class="ph-bold ph-plus" aria-hidden="true"></i></button></div>';
+                            h += '<div class="wz-chips">' + p.chips.map(function (c) { return '<button type="button" data-a="chip" data-n="' + c + '">' + c + '</button>'; }).join('') + '</div>';
+                            h += '<p class="wz-nota" data-v="nota"></p>';
+                            h += '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="prox" data-v="prox"></button></div>';
+                        }
+                    }
+                    h += '</div>';
+                    corpo.innerHTML = h;
+                    atualiza();
+                    gira(p);
+                }
+                // troca o site no iPhone e o cartão da frente da pilha a cada poucos segundos
+                function gira(p) {
+                    clearInterval(tGira);
+                    var lista = p.midia === 'sites' ? SITES : p.midia === 'cartoes' ? CARTOES : null;
+                    if (!lista) return;   // com "reduzir movimento" troca também, só que sem animação e mais devagar
+                    var k = 0, leg = corpo.querySelector('[data-legenda]'), pts = corpo.querySelectorAll('.wz-pontos i');
+                    var imgs = corpo.querySelectorAll(p.midia === 'sites' ? '.wz-phone-tela img' : '.wz-c');
+                    tGira = setInterval(function () {
+                        if (document.hidden || !imgs[0].isConnected) return;
+                        k = (k + 1) % lista.length;
+                        imgs.forEach(function (im, i) {
+                            if (p.midia === 'sites') im.classList.toggle('on', i === k);
+                            else { var pos = (i - k + lista.length) % lista.length; im.className = 'wz-c' + (pos < 3 ? ' p' + pos : ''); }
+                        });
+                        pts.forEach(function (pt, i) { pt.classList.toggle('on', i === k); });
+                        if (leg) leg.textContent = lista[k][1];
+                    }, reduz ? 4000 : p.midia === 'sites' ? 2600 : 2200);
+                }
+
+                function atualiza() {
+                    var t = total(), e = est(), p = passos()[atual], gr = P().gratis;
+                    // nada escolhido: a barra mostra a sugestão (ancoragem) em vez de R$ 0,00
+                    host.querySelector('[data-v="rot"]').textContent = t ? 'Seu plano' : 'Recomendado';
+                    host.querySelector('[data-v="det"]').textContent = t ? M.resumo(e.c, e.g, e.crm, e.site, e.k) : 'Site' + (gr && ativo('cartao') ? ' + ' + gr + ' cartões grátis' : '');
+                    host.querySelector('[data-v="total"]').textContent = M.brl(t || P().site);
+                    host.querySelector('[data-v="parc"]').textContent = nParc() > 1 ? parc(t || P().site) : '';
+                    host.classList.toggle('wz-sugestao', !t);
+                    if (!p || p.tipo === 'resumo') return;
+                    if (p.tipo === 'extras') {
+                        extrasAtivos().forEach(function (x) {
+                            if (x.tipo === 'tog') { var sw = corpo.querySelector('[data-c="' + x.campo + '"]'); if (sw) sw.setAttribute('aria-checked', IN[x.campo].checked ? 'true' : 'false'); return; }
+                            var q = M.val(IN[x.campo]), b = corpo.querySelector('[data-q="' + x.campo + '"]');
+                            if (b) b.textContent = q;
+                            var menos = corpo.querySelector('[data-a="menos"][data-c="' + x.campo + '"]'); if (menos) menos.disabled = q <= 0;
+                        });
+                        var algum = e.k || e.g || e.crm;
+                        v('prox').innerHTML = (algum ? 'Ver meu plano' : 'Não quero extras, ver meu plano') + ' <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
+                        v('prox').classList.toggle('wz-pri-leve', !algum);
+                        return;
+                    }
+                    v('preco').innerHTML = p.preco();
+                    if (p.tipo === 'sn') {
+                        var on = IN[p.campo].checked, sim = corpo.querySelector('[data-a="sim"]');
+                        sim.classList.toggle('on', on); sim.setAttribute('aria-pressed', on ? 'true' : 'false');
+                        return;
+                    }
+                    var q = M.val(IN[p.campo]), nota = '';
+                    v('qtd').textContent = q; v('un').textContent = q === 1 ? p.um : p.varios;
+                    corpo.querySelector('[data-a="menos"]').disabled = q <= 0;
+                    corpo.querySelectorAll('[data-a="chip"]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === q); });
+                    if (p.id === 'cartao' && e.site && gr) {
+                        if (!q) nota = 'Você tem direito a ' + gr + ' cartões grátis com o site';
+                        else if (q <= gr) nota = '<i class="ph-fill ph-gift" aria-hidden="true"></i> ' + (q === 1 ? 'Este cartão sai' : 'Estes cartões saem') + ' de graça com o seu site';
+                        else nota = '<i class="ph-fill ph-gift" aria-hidden="true"></i> ' + gr + ' grátis + ' + plural(q - gr, 'adicional', 'adicionais') + ' por ' + M.brl((q - gr) * P().cartao);
+                    } else if (q) nota = plural(q, p.um, p.varios) + ' por ' + M.brl(q * P()[p.campo]);
+                    v('nota').innerHTML = nota;
+                    v('prox').innerHTML = (q ? 'Continuar com ' + plural(q, p.um, p.varios) : 'Não quero, continuar') + ' <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
+                    v('prox').classList.toggle('wz-pri-leve', !q);
+                }
+
+                function vai(i) {
+                    var ps = passos();
+                    i = Math.max(0, Math.min(ps.length - 1, i));
+                    dir = i >= atual ? 1 : -1; atual = i; render();
+                    var top = host.getBoundingClientRect().top;
+                    if (top < 40 || top > innerHeight * .45) window.scrollTo({top: scrollY + top - 80, behavior: reduz ? 'auto' : 'smooth'});
+                }
+                function presente(btn) {
+                    try { if (window.saturnoFesta) window.saturnoFesta(btn); } catch (err) {}
+                    // aviso discreto no topo da tela, estilo notificação do iPhone
+                    var velho = document.querySelector('.wz-toast'); if (velho) velho.remove();
+                    var t = document.createElement('div');
+                    t.className = 'wz-toast'; t.setAttribute('role', 'status');
+                    t.innerHTML = '<i class="ph-fill ph-gift" aria-hidden="true"></i><span><b>' +
+                        plural(P().gratis, 'cartão grátis', 'cartões grátis') + '</b> no seu plano</span>';
+                    document.body.appendChild(t);
+                    setTimeout(function () { t.remove(); }, 3000);
+                }
+
+                host.addEventListener('click', function (ev) {
+                    var b = ev.target.closest('[data-a]');
+                    if (!b || !host.contains(b)) return;
+                    var a = b.getAttribute('data-a'), p = passos()[atual];
+                    if (a === 'volta') return vai(atual - 1);
+                    if (a === 'ir') return vai(+b.getAttribute('data-i'));
+                    if (a === 'resumo') return vai(passos().length - 1);
+                    if (a === 'reinicia') return vai(0);
+                    if (a === 'link') { var e0 = est(); try { sessionStorage.setItem('saturno_pedido', JSON.stringify({c: e0.c, g: e0.g, k: e0.k, crm: e0.crm, s: e0.site})); } catch (err) {} return; }
+                    if (a === 'pedir') { if (total()) $('sp-pedir').click(); return; }
+                    if (a === 'sim' || a === 'nao') {
+                        var quer = a === 'sim', antes = IN[p.campo].checked;
+                        IN[p.campo].checked = quer;
+                        if (p.campo === 'site' && antes !== quer) M.ajustaCartoes(IN.cartao, quer);
+                        M.atualiza(true);
+                        if (p.campo === 'site' && quer && !antes && P().gratis) {
+                            b.disabled = true; presente(b);
+                            return setTimeout(function () { vai(atual + 1); }, reduz ? 700 : 1800);
+                        }
+                        return setTimeout(function () { vai(atual + 1); }, 220);
+                    }
+                    if (a === 'prox') return vai(atual + 1);
+                    var campo = b.getAttribute('data-c') || (p && p.campo);
+                    if (!campo || !IN[campo]) return;
+                    var inp = IN[campo];
+                    if (a === 'tog') { inp.checked = !inp.checked; M.atualiza(true); return; }
+                    if (a === 'mais') inp.value = M.val(inp) + 1;
+                    if (a === 'menos') inp.value = M.val(inp) - 1;
+                    if (a === 'chip') inp.value = +b.getAttribute('data-n');
+                    inp.value = M.val(inp);
+                    M.atualiza(true);
+                    var num = b.getAttribute('data-c') ? corpo.querySelector('[data-q="' + campo + '"]') : v('qtd');
+                    if (num && !reduz) { num.classList.remove('pulo'); void num.offsetWidth; num.classList.add('pulo'); }
+                });
+                // voltou da página do CRM com um pedido salvo: já mostra o resumo
+                if (total()) atual = passos().length - 1;
+                render();
+
+                // "Monte Seu Plano" mais abaixo: um botão que leva ao configurador do topo, mostrando o plano em andamento
+                var ir = document.querySelector('[data-wz-ir]');
+                function pintaIr() {
+                    if (!ir) return;
+                    var t = total(), e = est();
+                    ir.querySelector('[data-ir-tx]').textContent = t ? 'Seu plano: ' + M.resumo(e.c, e.g, e.crm, e.site, e.k) + ' · ' + M.brl(t) : 'Três escolhas rápidas, com ajuda em cada uma. Leva menos de um minuto.';
+                    ir.querySelector('[data-ir-btn]').textContent = t ? 'Continuar meu plano' : 'Montar meu plano';
+                }
+                if (ir) ir.querySelector('[data-ir-btn]').addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    var top = host.getBoundingClientRect().top + scrollY - 80;
+                    window.scrollTo({top: top, behavior: reduz ? 'auto' : 'smooth'});
+                });
+                pintaIr();
+                document.addEventListener('saturno-plano', function () { var p = passos()[atual]; if (p && p.tipo === 'resumo') render(); else atualiza(); pintaIr(); });
+                document.addEventListener('saturno-cfg', function () { render(); pintaIr(); });
+            })();
 
             })();
 
@@ -5721,6 +6037,7 @@
             }
             // cadastra o cliente e o lead na CRM. Se falhar, a pessoa segue para o WhatsApp do mesmo jeito.
             window.saturnoRegistrarPedido = registrarNaCrm;   // também usada pelo chat de IA
+            window.saturnoFesta = festa;   // confete do "Quero meu site" no assistente
             function registrarNaCrm(dados) {
                 try {
                     fetch('https://lrthxbchqafcjbvjwcne.supabase.co/rest/v1/rpc/site_registrar_pedido', {
@@ -5764,7 +6081,7 @@
                 dadosProntos = !!(cliente && cliente.nome && cliente.empresa);
                 if (dadosProntos) { nome.value = cliente.nome; empresa.value = cliente.empresa; }
                 avisa('');
-                poeModo(itensPedido ? 'escolha' : 'zap');
+                poeModo(itensPedido ? 'pagar' : 'zap');
                 clearTimeout(tFecha); ov.classList.remove('fechando', 'on'); void ov.offsetWidth;   // reinicia a animação
                 card.setAttribute('data-plano', p);
                 cNome.classList.remove('erro'); cEmp.classList.remove('erro'); PARA_PAGAR.forEach(function (c) { ent('Campo' + c[0]).classList.remove('erro'); });
@@ -5775,7 +6092,8 @@
                 document.body.style.overflow = 'hidden';
                 document.body.classList.add('popup-aberto'); window.dispatchEvent(new Event('saturno-popup'));
                 // começa pelo primeiro campo vazio (nome e empresa ficam salvos de visitas anteriores)
-                if (modo !== 'escolha') foca(limpa(nome).length < 2 || limpa(empresa).length >= 2 ? nome : empresa, 750);
+                if (modo === 'pagar') setTimeout(focaEtapa, 750);
+                else foca(limpa(nome).length < 2 || limpa(empresa).length >= 2 ? nome : empresa, 750);
             }
             function fechar() {
                 if (aguardandoPg) { guardaPg(null); paraEspera(); }   // desistiu de esperar: não reabre ao recarregar
@@ -5806,7 +6124,7 @@
             document.getElementById('orbPagar').addEventListener('click', function () { segue('pagar'); });
             document.getElementById('orbZap').addEventListener('click', function () { segue('zap'); });
             var volta = document.getElementById('orbVolta');
-            volta.addEventListener('click', function () { avisa(''); if (modo === 'pagar' && etapaPagamento > 1) { etapaPagamento--; pintaEtapa(); return focaEtapa(); } poeModo('escolha'); });
+            volta.addEventListener('click', function () { avisa(''); if (modo === 'pagar' && etapaPagamento > 1) { etapaPagamento--; pintaEtapa(); return focaEtapa(); } fechar(); });
             // voltar uma etapa sem fechar o teclado
             volta.addEventListener('pointerdown', function (e) { if (modo === 'pagar' && etapaPagamento > 1 && e.isPrimary && e.button === 0) e.preventDefault(); });
             document.getElementById('orbEndEdita').addEventListener('click', function () { editaEnd = true; resumoEnd(); ent('Rua').focus(); });
@@ -6708,7 +7026,7 @@ function linhaEu(texto) {
             var cI = campo('sp-n'), gI = campo('sp-g'), kI = campo('sp-k'), crm = c.querySelector('[data-item="crm"]'), site = c.querySelector('[data-item="site"]');
             var pedir = c.querySelector('.sp-pedir');
             var det = c.querySelector('.sp-det'), preco = c.querySelector('.sp-total strong');
-            cI.value = p.itens.c; gI.value = p.itens.g; kI.value = p.itens.k || 0; crm.checked = !!p.itens.crm; site.checked = p.itens.site !== false;
+            cI.value = p.itens.c; gI.value = p.itens.g; kI.value = p.itens.k || 0; crm.checked = false;   // CRM retirado das opções site.checked = p.itens.site !== false;
             function pinta() {
                 var nc = M.val(cI), ng = M.val(gI), nk = M.val(kI), total = M.calcula(nc, ng, crm.checked, site.checked, nk);
                 det.textContent = M.resumo(nc, ng, crm.checked, site.checked, nk);
@@ -7514,6 +7832,233 @@ function linhaEu(texto) {
 #orbCard.m-pagar .orb-btn{background:#15803d}
 #orbCard.m-pagar .orb-btn:disabled{opacity:.65;cursor:wait}
 @media(max-width:767px){#orbCard.m-pagar #orbBtn{background:#15803d}#orbCard.m-pagar{padding:24px 18px 16px}}
+</style>
+<style>
+/* ===== Monte seu plano, passo a passo · layout limpo da Apple com a identidade da Saturno (preto e verde) =====
+   O montador antigo fica escondido logo depois e guarda os valores. */
+.wz + .sp-cfg,.wz-ir + .sp-cfg{display:none !important}
+/* CRM retirado das opções do plano */
+.sp-cfg .sp-row:has([data-item="crm"]),.sp-cfg .sp-oque{display:none !important}
+.wz{--wz-ac:#30d158;--wz-ac2:#1fa84a;--wz-tx:#f5f5f7;--wz-tx2:#a1a1a6;--wz-tx3:#86868b;--wz-sup:rgba(255,255,255,.06);--wz-sup2:rgba(255,255,255,.1);--wz-linha:rgba(255,255,255,.08);
+  position:relative;width:100%;max-width:560px;margin:0 auto;text-align:left;color:var(--wz-tx);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.wz-card{position:relative;overflow:hidden;padding:18px 22px 20px;border-radius:30px;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(48,209,88,.08),transparent 60%),linear-gradient(180deg,#17171b,#0b0b0e);
+  border:1px solid rgba(48,209,88,.16);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+.wz-topo{display:flex;align-items:center;gap:12px;min-height:34px}
+.wz-volta{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:0;background:var(--wz-sup);color:var(--wz-tx);font-size:16px;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.wz-volta:hover{background:var(--wz-sup2)}
+.wz-volta[hidden]{display:grid;visibility:hidden}
+.wz-prog{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.wz-prog-tx{font-size:12px;font-weight:600;color:var(--wz-tx3);text-align:center;letter-spacing:.02em}
+.wz-barra{display:block;height:3px;border-radius:99px;background:var(--wz-sup2);overflow:hidden}
+.wz-barra i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--wz-ac2),var(--wz-ac));transition:width .6s cubic-bezier(.16,1,.3,1)}
+.wz-seg{flex:none;width:58px;height:34px}
+.wz-pula{flex:none;min-width:58px;height:34px;padding:0 10px;border-radius:999px;border:0;background:var(--wz-sup);color:var(--wz-tx2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.wz-pula:hover{color:var(--wz-tx);background:var(--wz-sup2)}
+.wz-passo{padding-top:8px;animation:wzEntra .55s cubic-bezier(.16,1,.3,1)}
+.wz-passo.wz-de-tras{animation-name:wzVolta}
+@keyframes wzEntra{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes wzVolta{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.wz-media{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;margin:6px 0 14px}
+.wz-ic{width:88px;height:88px;border-radius:24px;display:grid;place-items:center;font-size:44px;color:#fff;background:linear-gradient(145deg,#34d058,#168a3d);box-shadow:0 16px 30px -14px rgba(48,209,88,.6)}
+.wz-legenda{margin:12px 0 0;font-size:12.5px;color:var(--wz-tx3);text-align:center;min-height:18px}
+.wz-legenda b{color:var(--wz-tx);font-weight:600}
+.wz-pontos{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.wz-pontos i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s,width .3s}
+.wz-pontos i.on{width:16px;border-radius:3px;background:var(--wz-ac)}
+
+/* site: iPhone desenhado aqui mesmo, passando pelos sites que a Saturno já entregou */
+.wz-phone{position:relative;width:132px;aspect-ratio:740/1600;padding:5px;border-radius:26px;
+  background:linear-gradient(145deg,#5a5a60,#1c1c1f 40%,#3a3a3f 60%,#111);box-shadow:0 30px 40px -22px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1),0 0 40px -10px rgba(48,209,88,.25)}
+.wz-phone::before{content:"";position:absolute;right:-2px;top:28%;width:2px;height:16%;border-radius:2px;background:#3a3a3f}
+.wz-phone-tela{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:#000}
+.wz-phone-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.4s ease}
+.wz-phone-tela img.on{opacity:1;transform:none}
+.wz-ilha{position:absolute;left:50%;top:10px;width:34%;height:9px;transform:translateX(-50%);border-radius:9px;background:#000;z-index:2}
+
+/* cartões: pilha com os cartões reais dos clientes */
+.wz-pilha{position:relative;width:min(300px,82%);aspect-ratio:1011/638;margin:8px auto 0}
+.wz-c{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;object-fit:cover;box-shadow:0 18px 30px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);
+  transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease;opacity:0;transform:translate(-40px,20px) rotate(-14deg) scale(.9)}
+.wz-c.p0{opacity:1;z-index:3;transform:rotate(-3deg)}
+.wz-c.p1{opacity:1;z-index:2;transform:translate(22px,-12px) rotate(4deg) scale(.93)}
+.wz-duo{position:relative;display:flex;align-items:center;justify-content:center;height:190px}
+.wz-prod{height:180px;width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(0 22px 26px rgba(0,0,0,.75));animation:wzFlutua 5s ease-in-out infinite}
+.wz-chav{height:170px}
+@keyframes wzFlutua{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.wz-c.p2{opacity:.8;z-index:1;transform:translate(40px,-22px) rotate(10deg) scale(.86)}
+
+.wz-reco{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:0 auto 8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;
+  color:#fff;background:linear-gradient(180deg,#34d058,#1f9d47)}
+.wz-reco i{font-size:12px}
+.wz .wz-tit{margin:0 0 6px;font-size:28px;font-weight:600;line-height:1.12;letter-spacing:-.02em;color:#fff;text-align:center;text-transform:none;text-wrap:balance}
+.wz-sub{margin:0 auto 16px;max-width:430px;font-size:16px;line-height:1.45;color:var(--wz-tx2);text-align:center;letter-spacing:-.01em}
+.wz-lista{list-style:none;display:grid;gap:8px;max-width:330px;margin:0 auto 16px;padding:0}
+.wz-lista li{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.35;color:#c7c7cc}
+.wz-lista li b{color:#fff;font-weight:600}
+/* cada benefício numa linha só */
+.wz-lista li > i{flex:none}
+.wz-lista li > span{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wz-lista i{flex:none;margin-top:1px;font-size:17px;color:var(--wz-ac)}
+.wz-preco{margin:0 0 14px;text-align:center;font-size:17px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.wz-preco span{font-size:14px;font-weight:400;color:var(--wz-tx2)}
+.wz-selo{display:flex;align-items:center;justify-content:center;gap:10px;max-width:420px;margin:0 auto 16px;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.35;color:#f5f5f7;
+  background:rgba(48,209,88,.08);border:1px solid rgba(48,209,88,.25);text-align:left}
+.wz-selo i{flex:none;font-size:22px;color:var(--wz-ac)}
+.wz-selo b{color:#fff;font-weight:600}
+/* selo numa linha só, como os benefícios */
+.wz-selo > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:480px){.wz-selo{font-size:clamp(11px,3.4vw,14px);padding:11px 12px;gap:8px}.wz-selo i{font-size:19px}}
+.wz-acoes{display:grid;gap:8px}
+.wz-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 22px;border:0;border-radius:980px;font:inherit;font-size:17px;font-weight:600;letter-spacing:-.01em;
+  text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.wz-btn:active{transform:scale(.98)}
+.wz-btn:focus-visible,.wz-volta:focus-visible,.wz-pula:focus-visible,.wz-chips button:focus-visible,.wz-qtd button:focus-visible,.wz-mini button:focus-visible,.wz-sw:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(48,209,88,.35)}
+.wz-pri{color:#fff;background:linear-gradient(180deg,#34d058,#1f9d47);box-shadow:0 12px 28px -14px rgba(48,209,88,.8)}
+.wz-pri:hover{background:linear-gradient(180deg,#3ddc62,#22a94d)}
+.wz-pri.on{box-shadow:0 0 0 4px rgba(48,209,88,.22)}
+.wz-pri:disabled{opacity:.9;cursor:default}
+.wz-pri.wz-pri-leve{background:var(--wz-sup2);color:var(--wz-tx);box-shadow:none}
+.wz-pri.wz-pri-leve:hover{background:rgba(255,255,255,.15)}
+/* pular / agora não: neutro, sem cor de alerta */
+.wz-sec{min-height:46px;background:transparent;color:var(--wz-tx2);font-size:16px;font-weight:500}
+.wz-sec:hover{color:var(--wz-tx)}
+.wz-qtd{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 0 14px}
+.wz-qtd button,.wz-mini button{padding:0;border-radius:50%;border:0;background:var(--wz-sup2);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .12s;touch-action:manipulation}
+.wz-qtd button{width:52px;height:52px;font-size:20px}
+.wz-qtd button:hover,.wz-mini button:hover{background:rgba(255,255,255,.16)}
+.wz-qtd button:active,.wz-mini button:active{transform:scale(.92)}
+.wz-qtd button:disabled,.wz-mini button:disabled{opacity:.3;cursor:default}
+.wz-num{display:flex;flex-direction:column;align-items:center;min-width:76px}
+.wz-num b{font-size:48px;font-weight:600;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.wz-num b.pulo,.wz-mini b.pulo{animation:wzPulo .28s ease}
+@keyframes wzPulo{50%{transform:scale(1.14)}}
+.wz-num small{margin-top:5px;font-size:13px;color:var(--wz-tx3)}
+.wz-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+.wz-chips button{min-width:58px;height:40px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--wz-tx);font:inherit;font-size:15px;font-weight:500;cursor:pointer;touch-action:manipulation;transition:border-color .2s}
+.wz-chips button:hover{border-color:rgba(255,255,255,.4)}
+.wz-chips button.on{border:2px solid var(--wz-ac);padding:0 15px;color:#fff}
+.wz-nota{min-height:20px;margin:0 0 14px;text-align:center;font-size:14px;color:var(--wz-tx2)}
+.wz-nota i{color:var(--wz-ac);vertical-align:-2px}
+
+/* extras: chaveiro, tag e CRM numa lista só */
+.wz-extras{list-style:none;margin:4px 0 16px;padding:0;border-top:1px solid var(--wz-linha)}
+.wz-extras li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--wz-linha)}
+.wz-ex-img{flex:none;width:52px;height:52px;border-radius:14px;background:var(--wz-sup);display:grid;place-items:center;overflow:hidden}
+.wz-ex-img img{max-width:44px;max-height:44px;object-fit:contain}
+.wz-ex-img i{font-size:26px;color:var(--wz-ac)}
+.wz-ex-tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wz-ex-tx b{font-size:15.5px;font-weight:600;color:#fff}
+.wz-ex-tx small{font-size:12.5px;line-height:1.35;color:var(--wz-tx2)}
+.wz-ex-tx a{width:max-content;font-size:12.5px;color:var(--wz-ac);text-decoration:none}
+.wz-ex-tx a:hover{text-decoration:underline}
+.wz-mini{flex:none;display:flex;align-items:center;gap:8px}
+.wz-mini button{width:34px;height:34px;font-size:14px}
+.wz-mini b{min-width:20px;text-align:center;font-size:17px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.wz-sw{flex:none;position:relative;width:51px;height:31px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.16);cursor:pointer;transition:background .25s}
+.wz-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,.7,.4,1)}
+.wz-sw[aria-checked="true"]{background:linear-gradient(180deg,#34d058,#1f9d47)}
+.wz-sw[aria-checked="true"] i{transform:translateX(20px)}
+
+.wz-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--wz-sup);border:1px solid var(--wz-linha)}
+.wz-no-resumo .wz-rodape{display:none}
+.wz-rod-esq{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wz-rod-esq small{font-size:12px;font-weight:600;color:var(--wz-tx3)}
+.wz-sugestao .wz-rod-esq small{color:var(--wz-ac)}
+.wz-rod-esq span{font-size:14px;color:var(--wz-tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-rod-dir{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.wz-rod-dir strong{font-size:17px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.wz-sugestao .wz-rod-dir strong{color:var(--wz-tx2)}
+.wz-rod-dir small{font-size:12px;color:var(--wz-tx3)}
+.wz-itens{list-style:none;margin:0 0 4px;padding:0;border-top:1px solid var(--wz-linha)}
+.wz-itens li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--wz-linha)}
+.wz-it-n{display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:600;color:#fff;min-width:0}
+.wz-it-n small{font-size:13px;font-weight:400;color:var(--wz-ac)}
+.wz-it-v{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;font-size:16px;color:#e5e5ea;font-variant-numeric:tabular-nums}
+.wz-it-v button{border:0;background:none;padding:2px 0;color:var(--wz-ac);font:inherit;font-size:13.5px;cursor:pointer}
+.wz-it-v button:hover{text-decoration:underline}
+.wz-total{display:flex;align-items:flex-end;justify-content:space-between;margin:16px 2px 18px}
+.wz-total > span{font-size:17px;font-weight:600;color:#fff}
+.wz-total div{display:flex;flex-direction:column;align-items:flex-end}
+.wz-total strong{font-size:30px;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.05}
+.wz-total small{font-size:14px;color:var(--wz-tx2)}
+/* parcelas sem juros em verde */
+.wz-preco span.wz-parc,.wz-rod-dir small,.wz-total small{color:var(--wz-ac);font-weight:500}
+.wz-preco span.wz-parc{white-space:nowrap}
+.wz-btn.wz-pedir{min-height:56px}
+.wz-btn.wz-zap{min-height:50px;background:#fff;color:#0b0b12;font-weight:600}
+.wz-btn.wz-zap:hover{background:#ececf0;color:#0b0b12}
+.wz-zap i{color:#25D366;font-size:19px}
+.wz-conf{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0;padding:0}
+.wz-conf li{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--wz-sup);font-size:12.5px;line-height:1.3;color:#e5e5ea}
+.wz-conf i{flex:none;font-size:20px;color:var(--wz-ac)}
+.wz-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2147483000;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);
+  padding:9px 16px 9px 12px;border-radius:999px;background:rgba(22,22,26,.82);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.1);color:#e5e5ea;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);pointer-events:none;
+  animation:wzToast 3s cubic-bezier(.22,1,.36,1) forwards}
+.wz-toast i{font-size:17px;color:var(--wz-ac);flex:none}
+.wz-toast b{color:#fff;font-weight:600}
+@keyframes wzToast{0%{opacity:0;transform:translate(-50%,-10px) scale(.94);filter:blur(4px)}12%,80%{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}100%{opacity:0;transform:translate(-50%,-6px) scale(.98);filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){@keyframes wzToast{0%{opacity:0;transform:translateX(-50%)}10%,85%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%)}}}
+
+/* "Monte Seu Plano" mais abaixo: leva ao configurador do topo (um só na página) */
+.wz-ir{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:560px;margin:0 auto 3.5rem;padding:22px;border-radius:26px;text-align:center;
+  background:linear-gradient(180deg,#17171b,#0b0b0e);border:1px solid rgba(48,209,88,.16);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Plus Jakarta Sans",sans-serif}
+.wz-ir p{margin:0;font-size:15px;line-height:1.45;color:#a1a1a6}
+.wz-ir .wz-btn{max-width:320px;color:#fff;background:linear-gradient(180deg,#34d058,#1f9d47)}
+
+@media (max-width:480px){
+  .wz-card{padding:16px 16px 18px;border-radius:26px}
+  .wz .wz-tit{font-size:24px}
+  .wz-sub{font-size:15px}
+  .wz-phone{width:118px}
+  .wz-conf{grid-template-columns:1fr}
+  .wz-total strong{font-size:27px}
+  .wz-ex-img{width:46px;height:46px}
+  /* mockups menores no celular */
+  #escolher-plano-panel .wz-media{min-height:0;margin:2px 0 10px}
+  #escolher-plano-panel .wz-phone{width:88px;padding:4px;border-radius:19px}
+  #escolher-plano-panel .wz-phone-tela{border-radius:15px}
+  #escolher-plano-panel .wz-ilha{top:7px;height:6px}
+  #escolher-plano-panel .wz-pilha{width:min(210px,62%);margin-top:4px}
+  #escolher-plano-panel .wz-c{border-radius:10px}
+  #escolher-plano-panel .wz-ic{width:64px;height:64px;border-radius:18px;font-size:32px}
+  #escolher-plano-panel .wz-legenda{margin-top:8px;font-size:12px}
+  #escolher-plano-panel .wz-duo{height:160px}
+  #escolher-plano-panel .wz-prod{height:150px}
+  #escolher-plano-panel .wz-chav{height:140px}
+}
+/* seção 1: imagem ao lado dos textos (título, descrição e benefícios à direita) */
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo){display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px;align-items:center}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > *{grid-column:1 / -1}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-media{grid-column:1;grid-row:1 / span 4;align-self:center;margin:0 0 14px;min-height:0}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > :is(.wz-reco,.wz-tit,.wz-sub,.wz-lista){grid-column:2;text-align:left;margin-left:0;margin-right:0}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-reco{justify-content:flex-start}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-lista{max-width:none;margin-bottom:14px}
+#escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo) > .wz-sub{margin-bottom:10px}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-tit{font-size:24px}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-pilha{width:76%;margin:16% 0 0}
+/* pilha dentro da coluna da imagem: os cartões de trás não passam por cima do texto */
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-c.p1{transform:translate(14%,-12%) rotate(4deg) scale(.93)}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-c.p2{transform:translate(26%,-24%) rotate(9deg) scale(.86)}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-duo{height:auto}
+#escolher-plano-panel .wz-passo:has(> .wz-media) .wz-prod{height:auto;max-height:190px;max-width:100%}
+@media (max-width:480px){
+  #escolher-plano-panel .wz-passo:has(> .wz-media .wz-phone, > .wz-media .wz-pilha, > .wz-media .wz-duo){grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:10px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-tit{font-size:19px;line-height:1.15}
+  /* celular: sem a descrição, só os benefícios com o check verde */
+  #escolher-plano-panel .wz-passo:has(> .wz-media) > .wz-sub{display:none}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) > .wz-tit{margin-bottom:10px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista{gap:7px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista li{font-size:clamp(10px,3.1vw,14px);line-height:1.3;gap:5px;align-items:center}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-lista i{font-size:15px;margin-top:1px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-reco{font-size:11px;padding:3px 8px;margin-bottom:6px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-phone{width:min(100%,96px)}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-prod{max-height:150px}
+  #escolher-plano-panel .wz-passo:has(> .wz-media) .wz-legenda{font-size:11px;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.wz-passo,.wz-num b.pulo,.wz-mini b.pulo,.wz-prod{animation:none}.wz-phone-tela img,.wz-c,.wz-sw i{transition:none}}
 </style>
 <style>
 /* ===== Checkout no celular: uma pergunta por tela =====
