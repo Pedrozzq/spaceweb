@@ -88,6 +88,11 @@
             var q = new URLSearchParams(location.search);
             var pedido = q.get('external_reference') || '', pagamento = q.get('payment_id') || q.get('collection_id') || '';
             var tentativas = 0;
+            // o pedido chegou aqui: apaga o pedido em aberto, senão o site traria a pessoa de volta para esta página a cada visita
+            try {
+                var g = JSON.parse(localStorage.getItem('saturno_pagamento') || 'null');
+                if (!g || !pedido || String(g.pedido).toLowerCase() === pedido.toLowerCase()) localStorage.removeItem('saturno_pagamento');
+            } catch (e) {}
             function $(id) { return document.getElementById(id); }
             function brl(v) { return Number(v || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}); }
             function mostra(id) { $(id).hidden = false; }
