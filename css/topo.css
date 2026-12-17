@@ -1,0 +1,43 @@
+.hero-h1{font-size:clamp(1.18rem,5.1vw,1.9rem)}.hero-ouro{--h1:#b8860b;--h2:#FFD700;--h3:#fff3b0;--hg:rgba(255,184,0,.28);display:inline-block;
+background:linear-gradient(100deg,var(--h1),var(--h2) 22%,var(--h3) 50%,var(--h2) 78%,var(--h1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+filter:drop-shadow(0 0 14px var(--hg));animation:heroOuro 9s ease-in-out infinite alternate,heroCores 20s ease-in-out infinite}
+@keyframes heroOuro{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* título alterna suavemente: dourado (atual) → cinza → marrom → roxo → dourado */
+@property --h1{syntax:'<color>';inherits:false;initial-value:#b8860b}
+@property --h2{syntax:'<color>';inherits:false;initial-value:#FFD700}
+@property --h3{syntax:'<color>';inherits:false;initial-value:#fff3b0}
+@property --hg{syntax:'<color>';inherits:false;initial-value:rgba(255,184,0,.28)}
+@keyframes heroCores{
+0%,24%{--h1:#b8860b;--h2:#FFD700;--h3:#fff3b0;--hg:rgba(255,184,0,.28)}
+33%,57%{--h1:#6b7280;--h2:#d1d5db;--h3:#ffffff;--hg:rgba(209,213,219,.22)}
+66%,90%{--h1:#6b3f1d;--h2:#c08552;--h3:#f3d9b1;--hg:rgba(192,133,82,.26)}
+100%{--h1:#b8860b;--h2:#FFD700;--h3:#fff3b0;--hg:rgba(255,184,0,.28)}}
+@media (prefers-reduced-motion:reduce){.hero-ouro{animation-duration:9s,40s}}.hero-sub{max-width:34rem;margin:.7rem auto 1rem;padding:0 .5rem;font-size:clamp(.875rem,3.6vw,1rem);line-height:1.45;color:rgba(255,255,255,.68);text-align:center}.hero-sub b{color:#fff;font-weight:700}
+.hero-ctas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 1.4rem}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-.01em;transition:transform .2s,background .2s}
+.hero-cta i{font-size:17px}
+.hero-cta-pri{background:#fff;color:#0b0b12}
+.hero-cta-pri:hover{background:#ececf0}
+.hero-cta-sec{position:relative;color:#fff;border:1px solid rgba(168,85,247,.45);background:linear-gradient(180deg,rgba(168,85,247,.16),rgba(124,58,237,.08));box-shadow:0 0 18px -6px rgba(168,85,247,.55),inset 0 1px 0 rgba(255,255,255,.08);animation:ctaRoxo 4s ease-in-out infinite}
+.hero-cta-sec i{color:#d8b4fe}
+.hero-cta-sec:hover{background:linear-gradient(180deg,rgba(168,85,247,.26),rgba(124,58,237,.14));border-color:rgba(192,132,252,.7)}
+@keyframes ctaRoxo{0%,100%{box-shadow:0 0 16px -8px rgba(168,85,247,.5),inset 0 1px 0 rgba(255,255,255,.08)}50%{box-shadow:0 0 24px -4px rgba(168,85,247,.7),inset 0 1px 0 rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){.hero-cta-sec{animation:none}}
+.hero-cta:active{transform:scale(.97)}
+@media (max-width:767px){.hero-ctas{flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:340px;padding:0 8px}.hero-cta{justify-content:center;min-height:48px}}
+/* barra fixa do pedido no celular */
+.barra-pedido{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:69;display:none;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 10px 10px 18px;border-radius:999px;background:rgba(18,18,22,.86);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px -12px rgba(0,0,0,.8);color:#fff;transform:translateY(140%);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+.barra-pedido .bp-tx{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.barra-pedido .bp-tx b{font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.barra-pedido .bp-tx small{font-size:12.5px;color:#30d158;white-space:nowrap}
+.barra-pedido a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;background:#fff;color:#0b0b12;font-size:15px;font-weight:600}
+@media (max-width:767px){
+  .barra-pedido{display:flex}
+  body.wa-liberado:not(.popup-aberto):not(.sai-aberto):not(.tour-on) .barra-pedido{transform:none;opacity:1}
+  body.wa-liberado #chat-widget{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+}
+@media (prefers-reduced-motion:reduce){.barra-pedido{transition:opacity .3s}}
+.fora-da-tela, .fora-da-tela *, .fora-da-tela *::before, .fora-da-tela *::after{animation-play-state:paused !important}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
