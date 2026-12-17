@@ -796,10 +796,10 @@
                 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
 
                 // trabalhos reais da Saturno mostrados no passo a passo
-                var SITES = [['img/mockup-terapya.webp', 'Terapya Bar'], ['img/mockup-botanico.webp', 'Botânico Chocolateria'], ['img/mockup-maia.webp', 'Maia Produtor'],
+                var SITES = [['img/mockup-terapya.webp', 'Terapya Bar'],
                     ['img/mockup-por-elas.webp', 'PorElas Sem Glúten'], ['img/mockup-comfort.webp', "Comfort Transport's"]];
                 var CARTOES = [['img/wz/cartao-terapya.webp', 'Terapya Bar'], ['img/wz/cartao-prime.webp', 'Prime Perfumes'], ['img/wz/cartao-zoo.webp', 'Zoo Tabacaria'],
-                    ['img/wz/cartao-botanico.webp', 'Botânico Chocolateria'], ['img/wz/cartao-maia.webp', 'Maia Produtor'], ['img/wz/cartao-forma.webp', 'Forma Máxima'],
+                    ['img/wz/cartao-forma.webp', 'Forma Máxima'],
                     ['img/wz/cartao-carol.webp', 'Carol Faria'], ['img/wz/cartao-venus.webp', 'Vênus Distribuidora']];
                 // itens opcionais, todos na mesma tela
                 var EXTRAS = [
@@ -820,7 +820,7 @@
                         tit: 'Quantos cartões por aproximação?',
                         sub: 'O cliente encosta o celular no cartão e o seu site abre na hora, sem instalar nada.',
                         lista: ['<b>Nenhum contato</b> perdido', '<b>Indicação vira</b> cliente', '<b>Sem bateria</b>, iPhone e Android'],
-                        preco: function () { return est().site && P().gratis ? P().gratis + ' grátis com o site <span>· ' + M.brl(P().cartao) + ' cada adicional</span>' : M.brl(P().cartao) + ' <span>cada</span>'; }},
+                        preco: function () { return est().site && P().gratis ? '<b class="wz-verde">' + P().gratis + ' grátis com o site</b> <span>· ' + M.brl(P().cartao) + ' cada adicional</span>' : M.brl(P().cartao) + ' <span>cada</span>'; }},
                     {id: 'extras', tipo: 'extras',
                         tit: 'Personalize sua experiência',
                         sub: 'Opcional. Leve sua marca para mais lugares.'},
@@ -1183,6 +1183,17 @@
             if (!molde) return;
             var MOLDE_HTML = molde.innerHTML;
             var emTour = [];
+            // Altura das cenas em px a partir de uma altura de tela "travada": no celular (e nos
+            // navegadores do Instagram/Facebook) a barra de endereço aparece e some ao rolar e
+            // muda a altura da tela; se as cenas acompanhassem, a página inteira pularia sozinha.
+            // Só recalcula quando a largura muda (girar o celular).
+            var vhFixo = window.innerHeight, larguraFixa = window.innerWidth, alturas = [];
+            function aplicaAltura(el, n) { el.style.height = Math.round(n * vhFixo / 100) + 'px'; }
+            window.addEventListener('resize', function () {
+                if (window.innerWidth === larguraFixa) return;
+                larguraFixa = window.innerWidth; vhFixo = window.innerHeight;
+                alturas.forEach(function (a) { aplicaAltura(a[0], a[1]); });
+            });
             // cada cena só é montada quando chega perto da tela; a altura já fica reservada
             // desde o início para a página não pular quando ela é montada
             var ioCena = 'IntersectionObserver' in window ? new IntersectionObserver(function (itens) {
@@ -1195,7 +1206,9 @@
             [molde].concat([].slice.call(document.querySelectorAll('.tap-scene[data-projeto]:not(#tap-scene)'))).forEach(function (cena, idx) {
                 var pr = TODOS_PROJETOS[+cena.getAttribute('data-projeto') || 0];
                 if (!pr) return;
-                cena.style.height = (100 + (1 + pr.funcs.length * FEAT) * SEG_VH) + 'vh';
+                if (cena.hasAttribute('data-oculta')) return;   // cena escondida: não monta
+                alturas.push([cena, 100 + (1 + pr.funcs.length * FEAT) * SEG_VH]);
+                aplicaAltura(cena, alturas[alturas.length - 1][1]);
                 var monta = function () {
                     if (cena !== molde) cena.innerHTML = MOLDE_HTML;
                     montaCena(cena, [pr], idx);
@@ -1273,7 +1286,7 @@
                 capCount.textContent = N > 1 ? (i + 1) + '/' + N : (PRATICA_PROJECTS[i].cap1 || 'Projeto real');
             }
 
-            scene.style.height = (100 + WT * SEG_VH) + 'vh';
+            // altura já definida (em px estáveis) por aplicaAltura antes de montar a cena
             var ticking = false, feita = false;
             var captionIndex = -1;
 
@@ -1474,10 +1487,8 @@
         // --- 6. CARTÃO 3D INTERATIVO (Lógica Importada) ---
         // --- Cartão 3D do topo: alterna entre os cartões já produzidos (mesma animação de giro) ---
         const heroCards = [
-            // primeiro, nesta ordem: Terapya, Botânico, Maia Produtor, Vênus, Kidestino, PorElas
+            // primeiro, nesta ordem: Terapya, Vênus, Kidestino, PorElas (Maia e Botânico saíram)
             'cartoes/terapya.webp',
-            'img/botanico.png',
-            'cartoes/maia.webp',
             'cartoes/venus.webp',
             'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png',
             'cartoes/8.webp',
@@ -1643,7 +1654,6 @@
             const lerp = (a, b, t) => a * (1 - t) + b * t;
 
             const PROJECTS = [
-                { name: 'Maia Produtor', img: 'cartoes/maia.webp', link: 'https://maiaprodutor.site' },
                 { name: 'Forma Máxima', img: 'cartoes/forma.webp', link: 'https://www.formamaxima.site' },
                 { name: 'Kidestino', img: 'cartoes/C%C3%B3pia%20de%20C%C3%B3pia%20de%20Saturno%20NFC.png', link: 'https://kidestinoop.com.br' },
                 { name: 'The Jolly Washer', img: 'cartoes/dddddd.webp', link: 'https://thejollywasher.site' },
@@ -1652,7 +1662,6 @@
                 { name: 'Vênus Distribuidora', img: 'cartoes/venus.webp', link: 'https://venusdistribuidora.com' },
                 { name: 'PorElas Sem Glúten', img: 'cartoes/8.webp', link: 'https://wa.me/5531920067518' },
                 { name: "Comfort Transport's", img: 'cartoes/3.webp', link: 'https://wa.me/5531920067518' },
-                { name: 'Botânico Chocolateria & Gelateria', img: 'img/botanico.png', link: 'https://wa.me/5531920067518' },
             ];
             // No celular cada projeto aparece uma vez só, com espaço entre os cartões
             // para cada um aparecer inteiro; no desktop o arco repete os projetos x3.
@@ -1838,7 +1847,8 @@
             });
             heroEl.addEventListener('mouseleave', () => { parallaxValue = 0; scheduleUpdate(); });
 
-            window.addEventListener('resize', () => { measure(); applyFrame(); updateScrollProgress(); });
+            let larguraMorph = window.innerWidth;
+            window.addEventListener('resize', () => { if (window.innerWidth === larguraMorph) { applyFrame(); return; } larguraMorph = window.innerWidth; measure(); applyFrame(); updateScrollProgress(); });
         })();
 
         // Garante que os ícones Lucide da seção de portfólio sejam renderizados

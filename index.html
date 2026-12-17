@@ -306,7 +306,7 @@
          Mudou classes do Tailwind no HTML? Gere de novo o css/tailwind.css. -->
     <link rel="stylesheet" href="css/tailwind.css?v=1">
 
-    <link rel="stylesheet" href="css/site.css?v=1">
+    <link rel="stylesheet" href="css/site.css?v=2">
     <script src="js/config-site.js?v=1"></script>
 </head>
 <body class="antialiased selection:bg-brand-purple selection:text-white loading">
@@ -743,7 +743,8 @@
                     </div>
                 </div>
 
-                <div class="text-center mb-14 reveal-node">
+                <!-- título da cena do Botânico: oculto junto com a cena -->
+                <div class="text-center mb-14 reveal-node" hidden style="display:none">
                     <span class="font-bold uppercase tracking-[0.4em] text-[9px]" style="color:#ff4d5e;">Uso Pessoal &amp; Equipes Comerciais</span>
                     <h2 class="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter mt-3">Como Funciona na <span class="text-gradient-red">Prática</span></h2>
                     <p class="mt-4 text-gray-400 text-sm max-w-2xl mx-auto italic-serif">Veja exatamente o que o seu cliente experiencia quando você apresenta o seu Cartão NFC.</p>
@@ -751,7 +752,7 @@
 
                 <!-- CENA: cada cartão do portfólio sobe até o celular e abre o site do cliente
                      (cartões e telas são montados pelo script da cena a partir de PRATICA_PROJECTS) -->
-                <div class="tap-scene" id="tap-scene" data-projeto="5">
+                <div class="tap-scene" id="tap-scene" data-projeto="5" data-oculta hidden style="display:none">
                     <div class="tap-stage">
                         <p class="tap-hint">Role para aproximar o cartão <i class="ph ph-caret-down"></i></p>
 
@@ -882,11 +883,6 @@
                     </div>
                 </div>
 
-                <!-- Cena do celular espalhada pela página: projeto Maia Produtor (montada pelo script a partir de #tap-scene) -->
-                <section class="w-full cena-espalhada" aria-label="Maia Produtor na prática">
-                    <p class="cena-olho">Projeto real na prática</p>
-                    <div class="tap-scene" data-projeto="4"></div>
-                </section>
 
                 <!-- Perguntas frequentes: respostas aprovadas na skill faq do agente -->
                 <div id="faq" class="w-full max-w-md mx-auto mb-10 reveal-node">
@@ -1060,7 +1056,7 @@
     </div>
 
     <!-- Scripts de Interatividade -->
-    <script src="js/pagina.js?v=1"></script>
+    <script src="js/pagina.js?v=3"></script>
 
     <!-- =====================================================================
          ESCOLHA DE PLANO → pergunta o nome e a empresa antes de abrir o WhatsApp
