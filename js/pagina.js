@@ -776,8 +776,8 @@
 
 
             // ---------- Monte seu plano, passo a passo ----------
-            // Três escolhas e o resumo: site → cartões → adicionais (chaveiro e tag numa tela só) → resumo.
-            // Um único configurador na página (no topo); a seção "Monte Seu Plano" só leva até ele.
+            // Um palco com as peças reais (celular, cartões, chaveiro, tag) que acompanha a ficha de escolhas:
+            // site → cartões → extras → resumo. O nome da empresa digitado aparece no cartão e já vai preenchido no pedido.
             // O assistente só mexe nos campos do montador antigo (escondido), então preço, pedido e checkout seguem as mesmas regras.
             (function () {
                 var M = window.saturnoMontador, host = document.querySelector('[data-wz]');
@@ -795,292 +795,197 @@
                 function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
                 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
 
-                // trabalhos reais da Saturno mostrados no passo a passo
-                var SITES = [['img/mockup-terapya.webp', 'Terapya Bar'],
-                    ['img/mockup-por-elas.webp', 'PorElas Sem Glúten'], ['img/mockup-comfort.webp', "Comfort Transport's"]];
+                // trabalhos reais da Saturno
+                var SITES = [['img/mockup-terapya.webp', 'Terapya Bar'], ['img/mockup-por-elas.webp', 'PorElas Sem Glúten'], ['img/mockup-botanico.webp', 'Botânico'],
+                    ['img/mockup-venus.webp', 'Vênus Distribuidora'], ['img/mockup-jolly.webp', 'The Jolly Washer']];
                 var CARTOES = [['img/wz/cartao-terapya.webp', 'Terapya Bar'], ['img/wz/cartao-prime.webp', 'Prime Perfumes'], ['img/wz/cartao-zoo.webp', 'Zoo Tabacaria'],
-                    ['img/wz/cartao-forma.webp', 'Forma Máxima'],
-                    ['img/wz/cartao-carol.webp', 'Carol Faria'], ['img/wz/cartao-venus.webp', 'Vênus Distribuidora']];
-                // itens opcionais, todos na mesma tela
+                    ['img/wz/cartao-carol.webp', 'Carol Faria'], ['img/wz/cartao-forma.webp', 'Forma Máxima']];
                 var EXTRAS = [
-                    {campo: 'chaveiro', tipo: 'qtd', img: 'img/wz/chaveiro.webp', nome: 'Chaveiro Instagram', ben: '<b>+ seguidores</b> no Instagram', desc: function () { return M.brl(P().chaveiro) + ' cada'; }},
-                    {campo: 'tag', tipo: 'qtd', img: 'img/wz/tag-google.webp', nome: 'Tag Google', ben: '<b>+ avaliações</b> <span class="wz-ouro">5 estrelas</span>', desc: function () { return M.brl(P().tag) + ' cada'; }}
+                    {campo: 'chaveiro', nome: 'Chaveiro Instagram', desc: 'Aproximou, abre o seu perfil.'},
+                    {campo: 'tag', nome: 'Tag Google', desc: 'Aproximou, abre a avaliação da sua empresa no Google.'}
                 ];
                 function extrasAtivos() { return EXTRAS.filter(function (x) { return ativo(x.campo); }); }
-
-                var PASSOS = [
-                    {id: 'site', tipo: 'sn', campo: 'site', midia: 'sites', reco: true,
-                        tit: 'Vamos começar pelo seu site?',
-                        sub: 'A página da sua empresa, com domínio próprio, fotos e botões de contato. Vendendo 24 horas por dia.',
-                        lista: ['<b>Vende 24h</b> por dia', '<b>Domínio</b> .com.br', '<b>Hospedagem</b> inclusa', '<b>Sem mensalidade</b> obrigatória'],
-                        preco: function () { return M.brl(P().site) + ' <span class="wz-parc">ou ' + parc(P().site) + '</span>'; },
-                        selo: function () { return ''; },
-                        sim: 'Quero meu site', nao: 'Já tenho site, pular'},
-                    {id: 'cartao', tipo: 'qtd', campo: 'cartao', midia: 'cartoes', um: 'cartão', varios: 'cartões', chips: [1, 2, 5, 10],
-                        tit: 'Quantos cartões por aproximação?',
-                        sub: 'O cliente encosta o celular no cartão e o seu site abre na hora, sem instalar nada.',
-                        lista: ['<b>Nenhum contato</b> perdido', '<b>Indicação vira</b> cliente', '<b>Sem bateria</b>, iPhone e Android'],
-                        preco: function () { return est().site && P().gratis ? '<b class="wz-verde">' + P().gratis + ' grátis com o site</b> <span>· ' + M.brl(P().cartao) + ' cada adicional</span>' : M.brl(P().cartao) + ' <span>cada</span>'; }},
-                    {id: 'extras', tipo: 'extras',
-                        tit: 'Personalize sua experiência',
-                        sub: 'Opcional. Leve sua marca para mais lugares.'},
-                    {id: 'resumo', tipo: 'resumo'}
-                ];
                 function passos() {
-                    return PASSOS.filter(function (p) {
-                        if (p.tipo === 'resumo') return true;
-                        if (p.tipo === 'extras') return extrasAtivos().length > 0;
-                        return ativo(p.id);
+                    return [['site', 'Site'], ['cartao', 'Cartões'], ['extras', 'Extras'], ['resumo', 'Resumo']].filter(function (p) {
+                        return p[0] === 'resumo' || (p[0] === 'extras' ? extrasAtivos().length > 0 : ativo(p[0]));
                     });
                 }
-                function idxDe(id) { var ps = passos(); for (var k = 0; k < ps.length; k++) if (ps[k].id === id) return k; return 0; }
-                function itensResumo() {
-                    var e = est(), pr = P(), r = [];
-                    if (e.site) r.push(['Site Profissional', 'sob medida', M.brl(pr.site), idxDe('site')]);
-                    if (e.c) { var gr = gratisAgora(), pagos = e.c - gr; r.push([plural(e.c, 'cartão NFC', 'cartões NFC'), gr ? gr + ' de presente' : '', pagos ? M.brl(pagos * pr.cartao) : 'Grátis', idxDe('cartao')]); }
-                    if (e.k) r.push([plural(e.k, 'chaveiro Instagram', 'chaveiros Instagram'), '', M.brl(e.k * pr.chaveiro), idxDe('extras')]);
-                    if (e.g) r.push([plural(e.g, 'tag Google', 'tags Google'), '', M.brl(e.g * pr.tag), idxDe('extras')]);
-                    return r;
-                }
-                function midiaHtml(p) {
-                    var pontos = function (n) { var h = '<div class="wz-pontos" aria-hidden="true">'; for (var i = 0; i < n; i++) h += '<i' + (i ? '' : ' class="on"') + '></i>'; return h + '</div>'; };
-                    if (p.midia === 'sites') return '<div class="wz-phone"><span class="wz-ilha" aria-hidden="true"></span><div class="wz-phone-tela">' +
-                        SITES.map(function (x, i) { return '<img src="' + x[0] + '" alt="Site criado pela Saturno para ' + x[1] + '"' + (i ? ' loading="lazy"' : ' class="on"') + ' decoding="async">'; }).join('') +
-                        '</div></div><p class="wz-legenda">Site criado pela Saturno · <b data-legenda>' + SITES[0][1] + '</b></p>' + pontos(SITES.length);
-                    if (p.midia === 'cartoes') return '<div class="wz-pilha">' +
-                        CARTOES.map(function (x, i) { return '<img class="wz-c' + (i < 3 ? ' p' + i : '') + '" src="' + x[0] + '" alt="Cartão NFC criado para ' + x[1] + '" decoding="async"' + (i > 2 ? ' loading="lazy"' : '') + '>'; }).join('') +
-                        '</div><p class="wz-legenda">Cartão criado para <b data-legenda>' + CARTOES[0][1] + '</b></p>';
-                    if (p.midia === 'chaveiro') return '<div class="wz-duo"><img class="wz-prod wz-chav" src="img/wz/chaveiro.webp" alt="Chaveiro NFC do Instagram" decoding="async"></div>' +
-                        '<p class="wz-legenda">Aproximou, <b>abre o Instagram</b></p>';
-                    if (p.midia === 'tag') return '<div class="wz-duo"><img class="wz-prod wz-tag" src="img/wz/tag-google.webp" alt="Tag NFC de avaliação do Google" decoding="async"></div>' +
-                        '<p class="wz-legenda">Aproximou, <b>abre a avaliação no Google</b></p>';
-                    return '';
-                }
+                function idxDe(id) { var ps = passos(); for (var k = 0; k < ps.length; k++) if (ps[k][0] === id) return k; return 0; }
 
-                var atual = 0, dir = 1, tGira = null;
-                host.innerHTML = '<div class="wz-card"><div class="wz-corpo"></div>' +
-                    '<div class="wz-rodape" aria-live="polite"><div class="wz-rod-esq"><small data-v="rot">Seu plano</small><span data-v="det"></span></div>' +
-                    '<div class="wz-rod-dir"><strong data-v="total"></strong><small data-v="parc"></small></div></div></div>';
-                var corpo = host.querySelector('.wz-corpo');
-                function v(nome) { return corpo.querySelector('[data-v="' + nome + '"]'); }
+                var nome = '';
+                try { nome = sessionStorage.getItem('saturno_nome') || ''; } catch (err) {}
+                var atual = 0, visto = 0;
+                var NFC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 8.5a7 7 0 0 1 0 7M10 6a11 11 0 0 1 0 12M14 3.5a15.5 15.5 0 0 1 0 17"/></svg>';
 
-                function resumoHtml() {
-                    var r = itensResumo(), t = total(), e = est();
-                    if (!r.length) return '<div class="wz-media"><span class="wz-ic"><i class="ph ph-shopping-bag-open" aria-hidden="true"></i></span></div>' +
-                        '<h3 class="wz-tit">Seu plano ainda está vazio</h3><p class="wz-sub">Comece pelo recomendado: site com ' + plural(P().gratis || 2, 'cartão NFC', 'cartões NFC') + ' de presente.</p>' +
-                        '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="reinicia">Começar pelo recomendado</button></div>';
-                    var h = '<h3 class="wz-tit">Seu plano está pronto</h3><p class="wz-sub">Confira os itens. Dá para alterar qualquer um antes de finalizar.</p><ul class="wz-itens">';
-                    r.forEach(function (x) {
-                        h += '<li><span class="wz-it-n">' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</span>' +
-                            '<span class="wz-it-v">' + x[2] + '<button type="button" data-a="ir" data-i="' + x[3] + '">Alterar</button></span></li>';
-                    });
-                    h += '</ul>';
-                    if (e.site) h += '<div class="wz-inclui"><p class="wz-inclui-t">Incluído no site</p><ul>' +
-                        ['Domínio próprio .com.br', 'Hospedagem', 'WhatsApp, mapa e salvar contato', 'Ajustes até você aprovar'].concat(P().gratis ? [plural(P().gratis, 'cartão NFC grátis', 'cartões NFC grátis')] : [])
-                            .map(function (t) { return '<li><i class="ph ph-check" aria-hidden="true"></i>' + t + '</li>'; }).join('') +
-                        '</ul><p class="wz-sem-mens"><i class="ph ph-seal-check" aria-hidden="true"></i>Sem mensalidade obrigatória</p></div>';
-                    h += '<div class="wz-total"><span>Total</span><div><strong>' + M.brl(t) + '</strong>' + (nParc() > 1 ? '<small>ou ' + parc(t) + '</small>' : '') + '</div></div>';
-                    h += '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri wz-pedir" data-a="pedir"><i class="ph-bold ph-lock-simple" aria-hidden="true"></i>Fazer meu pedido</button>' +
-                        '<p class="wz-garantia"><i class="ph ph-shield-check" aria-hidden="true"></i>Ajustes ilimitados até aprovar ou seu dinheiro de volta</p>' +
-                        '<a class="wz-btn wz-sec wz-zap" target="_blank" rel="noopener noreferrer" href="https://wa.me/5531920067518?text=' +
-                        encodeURIComponent('Olá! Montei meu plano no site e quero tirar uma dúvida antes de fechar: ' + M.resumo(e.c, e.g, e.crm, e.site, e.k) + ' (' + M.brl(t) + ').') +
-                        '"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Tirar uma dúvida no WhatsApp</a></div>';
-                    h += '<ul class="wz-conf">' +
-                        '<li><i class="ph ph-shield-check" aria-hidden="true"></i>Pagamento seguro pelo Mercado Pago</li>' +
-                        '<li><i class="ph ph-credit-card" aria-hidden="true"></i>' + esc(window.cfgPagTxt ? window.cfgPagTxt() : 'Cartão ou Pix') + '</li>' +
-                        '<li><i class="ph ph-truck" aria-hidden="true"></i>' + esc(window.cfgFreteTxt ? window.cfgFreteTxt().replace(/, conforme o projeto$/, '') : 'Entrega para todo o Brasil') + '</li>' +
-                        '<li><i class="ph ph-chats-circle" aria-hidden="true"></i>Atendimento de pessoas reais no WhatsApp</li></ul>';
-                    return h;
+                host.innerHTML = '<div class="wz-card"><div class="wz-palco"><div class="wz-cena" aria-hidden="true">' +
+                    '<div class="wz-fone"><span class="wz-tela">' + SITES.map(function (x, i) { return '<img src="' + x[0] + '" alt=""' + (i ? ' loading="lazy"' : ' class="on"') + ' decoding="async">'; }).join('') + '</span></div>' +
+                    CARTOES.map(function (x, i) { return '<div class="wz-k" style="--k:' + i + '"><img src="' + x[0] + '" alt="" decoding="async"><span class="wz-arte"><b></b>' + NFC + '</span></div>'; }).join('') +
+                    '<img class="wz-chav" src="img/wz/chaveiro.webp" alt="" decoding="async"><img class="wz-tag" src="img/wz/tag-google.webp" alt="" decoding="async">' +
+                    '</div><p class="wz-legenda"></p></div>' +
+                    '<nav class="wz-nav" aria-label="Etapas do plano"></nav><div class="wz-corpo"></div>' +
+                    '<div class="wz-rodape"><div class="wz-rod"><div aria-live="polite"><strong data-v="total"></strong><small data-v="parc"></small></div>' +
+                    '<button type="button" class="wz-ok"></button></div><button type="button" class="wz-pula" data-a="nao">Já tenho um site</button></div></div>';
+                var corpo = host.querySelector('.wz-corpo'), nav = host.querySelector('.wz-nav'), cena = host.querySelector('.wz-cena'),
+                    legenda = host.querySelector('.wz-legenda'), ok = host.querySelector('.wz-ok'), pula = host.querySelector('.wz-pula'),
+                    telas = host.querySelectorAll('.wz-tela img'), cartoes = host.querySelectorAll('.wz-k'), iSite = 0;
+                function v(n) { return corpo.querySelector('[data-v="' + n + '"]'); }
+
+                // celular: troca o site mostrado a cada poucos segundos, só quando ele está em cena
+                setInterval(function () {
+                    if (document.hidden || cena.getAttribute('data-p') !== 'site') return;
+                    iSite = (iSite + 1) % SITES.length;
+                    telas.forEach(function (im, i) { im.classList.toggle('on', i === iSite); });
+                    pintaLegenda();
+                }, 1900);
+                // cartões: o da frente sai e o próximo assume; para quando a pessoa digita o nome (aí o cartão é o dela)
+                // a etapa sempre abre no primeiro da lista
+                var iCartao = 0, tCartao = null;
+                function giraCartoes() { iCartao = 0; clearInterval(tCartao); tCartao = setInterval(function () {
+                    if (document.hidden || nome || cena.getAttribute('data-p') !== 'cartao') return;
+                    iCartao = (iCartao + 1) % CARTOES.length;
+                    pintaPalco();
+                }, 1500); }
+                giraCartoes();
+
+                function pintaLegenda() {
+                    var p = passos()[atual][0], e = est();
+                    legenda.textContent = p === 'site' ? 'Site feito para ' + SITES[iSite][1]
+                        : p === 'cartao' && e.c ? (nome ? 'Prévia. A arte final é criada com você.' : 'Cartão feito para ' + CARTOES[iCartao][1]) : '';
                 }
-                function extrasHtml(p) {
-                    var h = '<h3 class="wz-tit">' + p.tit + '</h3><p class="wz-sub">' + p.sub + '</p><ul class="wz-extras">';
-                    extrasAtivos().forEach(function (x) {
-                        h += '<li><span class="wz-ex-img">' + (x.img ? '<img src="' + x.img + '" alt="" decoding="async">' : '<i class="ph ' + x.icone + '" aria-hidden="true"></i>') + '</span>' +
-                            '<span class="wz-ex-tx"><b>' + x.nome + '</b>' + (x.ben ? '<span class="wz-ex-ben"><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span>' + x.ben + '</span></span>' : '') + '<small>' + x.desc() + '</small>' +
-                            (x.link ? '<a href="' + x.link[1] + '" data-a="link">' + x.link[0] + '</a>' : '') + '</span>';
-                        if (x.tipo === 'tog') h += '<button type="button" class="wz-sw" role="switch" aria-checked="false" aria-label="Incluir ' + x.nome + '" data-a="tog" data-c="' + x.campo + '"><i></i></button>';
-                        else h += '<span class="wz-mini" role="group" aria-label="Quantidade de ' + x.nome + '">' +
-                            '<button type="button" data-a="menos" data-c="' + x.campo + '" aria-label="Remover um"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>' +
-                            '<b data-q="' + x.campo + '">0</b>' +
-                            '<button type="button" data-a="mais" data-c="' + x.campo + '" aria-label="Adicionar um"><i class="ph-bold ph-plus" aria-hidden="true"></i></button></span>';
-                        h += '</li>';
+                function pintaPalco() {
+                    var e = est(), p = passos()[atual][0];
+                    cena.setAttribute('data-p', p);
+                    cena.classList.toggle('sem-site', p !== 'site' && !e.site);
+                    cena.classList.toggle('tem-nome', !!nome);
+                    cartoes.forEach(function (c, i) {
+                        var pos = (i - iCartao + CARTOES.length) % CARTOES.length;
+                        c.style.setProperty('--k', pos); c.classList.toggle('on', pos < e.c);
                     });
-                    h += '</ul><div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="prox" data-v="prox"></button></div>';
-                    return h;
+                    cena.querySelector('.wz-chav').classList.toggle('on', e.k > 0);
+                    cena.querySelector('.wz-tag').classList.toggle('on', e.g > 0);
+                    var t = nome.length;
+                    cena.style.setProperty('--corpo', 'calc(var(--u)*' + (t <= 10 ? 8 : t <= 18 ? 6.4 : 5) + ')');
+                    if (nome) cena.querySelectorAll('.wz-arte b').forEach(function (b) { b.textContent = nome; });
+                    pintaLegenda();
                 }
+                function qtd(campo, rotulo) {
+                    return '<div class="wz-qtd" role="group" aria-label="Quantidade: ' + rotulo + '"><button type="button" data-a="menos" data-c="' + campo + '" aria-label="Remover um"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>' +
+                        '<output data-q="' + campo + '"></output><button type="button" data-a="mais" data-c="' + campo + '" aria-label="Adicionar um"><i class="ph-bold ph-plus" aria-hidden="true"></i></button></div>';
+                }
+                function tit(t, s) { return '<h3 class="wz-tit" tabindex="-1">' + t + '</h3>' + (s ? '<p class="wz-sub">' + s + '</p>' : ''); }
+
+                var TELA = {
+                    site: function () {
+                        var g = ativo('cartao') ? P().gratis : 0;
+                        return tit('O site da sua empresa', 'Feito sob medida, com fotos, mapa e WhatsApp. Você pede ajustes até aprovar.') +
+                            '<dl class="wz-ficha"><div><dt>Domínio .com.br</dt><dd>Incluído</dd></div><div><dt>Hospedagem</dt><dd>Incluída</dd></div>' +
+                            '<div><dt>Mensalidade</dt><dd>Não obrigatória</dd></div>' + (g ? '<div><dt>Cartões NFC</dt><dd>' + g + ' de presente</dd></div>' : '') + '</dl>';
+                    },
+                    cartao: function () {
+                        return tit('Cartões por aproximação', 'O cliente encosta o celular e o seu site abre. Sem aplicativo e sem bateria.') +
+                            '<div class="wz-linhas"><div class="wz-linha"><div><b>Quantidade</b><small data-v="nota"></small></div>' + qtd('cartao', 'cartões NFC') + '</div>' +
+                            '<label class="wz-nome"><span>Veja com o nome da sua empresa</span><input id="wz-nome" type="text" maxlength="28" autocomplete="organization" autocapitalize="words" enterkeyhint="done" placeholder="Nome da empresa" value="' + esc(nome) + '"></label></div>';
+                    },
+                    extras: function () {
+                        return tit('Quer levar mais alguma coisa?', 'Os dois são opcionais e já chegam configurados.') + '<div class="wz-linhas">' +
+                            extrasAtivos().map(function (x) {
+                                return '<div class="wz-linha"><div><b>' + x.nome + '</b><small>' + x.desc + '<br>' + M.brl(P()[x.campo]) + ' cada</small></div>' + qtd(x.campo, x.nome) + '</div>';
+                            }).join('') + '</div>';
+                    },
+                    resumo: function () {
+                        var e = est(), pr = P(), r = [], gr = gratisAgora();
+                        if (!total()) return tit('Seu plano está vazio', 'Escolha o site, os cartões ou só um item avulso para continuar.');
+                        if (e.site) r.push(['Site profissional', '', M.brl(pr.site), 'site']);
+                        if (e.c) r.push([plural(e.c, 'cartão NFC', 'cartões NFC'), gr && e.c > gr ? gr + ' de presente' : '', e.c > gr ? M.brl((e.c - gr) * pr.cartao) : 'Presente', 'cartao']);
+                        if (e.k) r.push([plural(e.k, 'chaveiro Instagram', 'chaveiros Instagram'), '', M.brl(e.k * pr.chaveiro), 'extras']);
+                        if (e.g) r.push([plural(e.g, 'tag Google', 'tags Google'), '', M.brl(e.g * pr.tag), 'extras']);
+                        var h = tit(nome ? 'O plano da ' + esc(nome) : 'Seu plano') + '<ul class="wz-itens">' + r.map(function (x) {
+                            return '<li><span>' + x[0] + (x[1] ? '<small>' + x[1] + '</small>' : '') + '</span><span>' + x[2] +
+                                '<button type="button" class="wz-link" data-a="ir" data-i="' + idxDe(x[3]) + '" aria-label="Alterar ' + x[0] + '">Alterar</button></span></li>';
+                        }).join('') + '</ul><div class="wz-notas">';
+                        if (e.site) h += '<p>O site inclui domínio .com.br, hospedagem, WhatsApp, mapa e botão de salvar contato. <strong>Ajustes ilimitados até aprovar ou seu dinheiro de volta.</strong></p>';
+                        h += '<p>' + esc(window.cfgPagTxt ? window.cfgPagTxt() : 'Cartão ou Pix') + ', pelo Mercado Pago. ' +
+                            esc(window.cfgFreteTxt ? window.cfgFreteTxt().replace(/, conforme o projeto$/, '') : 'Entrega para todo o Brasil') + '.</p>' +
+                            '<a class="wz-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/5531920067518?text=' +
+                            encodeURIComponent('Olá! Montei meu plano no site e quero tirar uma dúvida antes de fechar: ' + M.resumo(e.c, e.g, e.crm, e.site, e.k) + ' (' + M.brl(total()) + ').') +
+                            '">Tirar uma dúvida no WhatsApp</a></div>';
+                        return h;
+                    }
+                };
 
                 function render() {
-                    var ps = passos(); if (atual >= ps.length) atual = ps.length - 1;
-                    var p = ps[atual], n = ps.length - 1, h = '', fim = p.tipo === 'resumo';
-                    host.classList.toggle('wz-no-resumo', fim);
-                    h += '<div class="wz-topo">' +
-                        '<button type="button" class="wz-volta" data-a="volta" aria-label="Voltar"' + (atual ? '' : ' hidden') + '><i class="ph ph-arrow-left" aria-hidden="true"></i></button>' +
-                        '<div class="wz-prog"><span class="wz-prog-tx">' + (fim ? 'Revise e finalize' : 'Passo ' + (atual + 1) + ' de ' + n) + '</span>' +
-                        '<span class="wz-barra"><i style="width:' + Math.round((fim ? 1 : (atual + 1) / (n + 1)) * 100) + '%"></i></span></div>' +
-                        '<span class="wz-seguro" role="img" aria-label="Compra segura" title="Compra segura"><i class="ph-fill ph-shield-check" aria-hidden="true"></i></span></div>';
-                    h += '<div class="wz-passo' + (dir < 0 ? ' wz-de-tras' : '') + '" aria-live="polite">';
-                    if (fim) h += resumoHtml();
-                    else if (p.tipo === 'extras') h += extrasHtml(p);
-                    else {
-                        h += '<div class="wz-media">' + midiaHtml(p) + '</div>';
-                        h += '<h3 class="wz-tit">' + p.tit + '</h3><p class="wz-sub">' + p.sub + '</p>';
-                        h += '<ul class="wz-lista">' + p.lista.map(function (t) { return '<li><i class="ph-fill ph-check-circle" aria-hidden="true"></i><span>' + t + '</span></li>'; }).join('') + '</ul>';
-                        if (p.reco) h += '<p class="wz-reco"><i class="ph-fill ph-gift" aria-hidden="true"></i>' + (P().gratis ? 'Você ganha ' + plural(P().gratis, 'cartão NFC', 'cartões NFC') : 'Recomendado para começar') + '</p>';
-                        h += '<p class="wz-preco" data-v="preco"></p>';
-                        if (p.extra) h += p.extra;
-                        var selo = p.selo && p.selo();
-                        if (selo) h += '<p class="wz-selo"><i class="ph-fill ph-gift" aria-hidden="true"></i><span>' + selo + '</span></p>';
-                        if (p.tipo === 'sn') {
-                            h += '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="sim"><i class="ph-bold ph-check" aria-hidden="true"></i>' + p.sim + '</button>' +
-                                '<button type="button" class="wz-btn wz-sec" data-a="nao">' + p.nao + '</button></div>';
-                        } else {
-                            h += '<div class="wz-qtd" role="group" aria-label="Quantidade de ' + p.varios + '">' +
-                                '<button type="button" data-a="menos" aria-label="Remover um"><i class="ph-bold ph-minus" aria-hidden="true"></i></button>' +
-                                '<span class="wz-num"><b data-v="qtd"></b><small data-v="un"></small></span>' +
-                                '<button type="button" data-a="mais" aria-label="Adicionar um"><i class="ph-bold ph-plus" aria-hidden="true"></i></button></div>';
-                            h += '<div class="wz-chips">' + p.chips.map(function (c) { return '<button type="button" data-a="chip" data-n="' + c + '">' + c + '</button>'; }).join('') + '</div>';
-                            h += '<p class="wz-nota" data-v="nota"></p>';
-                            h += '<div class="wz-acoes"><button type="button" class="wz-btn wz-pri" data-a="prox" data-v="prox"></button></div>';
-                        }
-                    }
-                    h += '</div>';
-                    corpo.innerHTML = h;
+                    var ps = passos(); atual = Math.min(atual, ps.length - 1); visto = Math.max(visto, atual);
+                    corpo.innerHTML = '<div class="wz-passo">' + TELA[ps[atual][0]]() + '</div>';
                     atualiza();
-                    gira(p);
                 }
-                // troca o site no iPhone e o cartão da frente da pilha a cada poucos segundos
-                function gira(p) {
-                    clearInterval(tGira);
-                    var lista = p.midia === 'sites' ? SITES : p.midia === 'cartoes' ? CARTOES : null;
-                    if (!lista) return;   // com "reduzir movimento" troca também, só que sem animação e mais devagar
-                    var k = 0, leg = corpo.querySelector('[data-legenda]'), pts = corpo.querySelectorAll('.wz-pontos i');
-                    var imgs = corpo.querySelectorAll(p.midia === 'sites' ? '.wz-phone-tela img' : '.wz-c');
-                    tGira = setInterval(function () {
-                        if (document.hidden || !imgs[0].isConnected) return;
-                        k = (k + 1) % lista.length;
-                        imgs.forEach(function (im, i) {
-                            if (p.midia === 'sites') im.classList.toggle('on', i === k);
-                            else { var pos = (i - k + lista.length) % lista.length; im.className = 'wz-c' + (pos < 3 ? ' p' + pos : ''); }
-                        });
-                        pts.forEach(function (pt, i) { pt.classList.toggle('on', i === k); });
-                        if (leg) leg.textContent = lista[k][1];
-                    }, reduz ? 4000 : p.midia === 'sites' ? 2600 : 2200);
-                }
-
                 function atualiza() {
-                    var t = total(), e = est(), p = passos()[atual], gr = P().gratis;
-                    // nada escolhido: a barra mostra a sugestão (ancoragem) em vez de R$ 0,00
-                    host.querySelector('[data-v="rot"]').textContent = t ? 'Seu plano' : 'Recomendado';
-                    host.querySelector('[data-v="det"]').textContent = t ? M.resumo(e.c, e.g, e.crm, e.site, e.k) : 'Site' + (gr && ativo('cartao') ? ' + ' + gr + ' cartões grátis' : '');
-                    host.querySelector('[data-v="total"]').textContent = M.brl(t || P().site);
-                    host.querySelector('[data-v="parc"]').textContent = nParc() > 1 ? parc(t || P().site) : '';
-                    host.classList.toggle('wz-sugestao', !t);
-                    if (!p || p.tipo === 'resumo') return;
-                    if (p.tipo === 'extras') {
-                        extrasAtivos().forEach(function (x) {
-                            if (x.tipo === 'tog') { var sw = corpo.querySelector('[data-c="' + x.campo + '"]'); if (sw) sw.setAttribute('aria-checked', IN[x.campo].checked ? 'true' : 'false'); return; }
-                            var q = M.val(IN[x.campo]), b = corpo.querySelector('[data-q="' + x.campo + '"]');
-                            if (b) b.textContent = q;
-                            var menos = corpo.querySelector('[data-a="menos"][data-c="' + x.campo + '"]'); if (menos) menos.disabled = q <= 0;
-                        });
-                        var algum = e.k || e.g || e.crm;
-                        v('prox').innerHTML = (algum ? 'Ver meu plano' : 'Agora não, ver meu plano') + ' <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
-                        v('prox').classList.toggle('wz-pri-leve', !algum);
-                        return;
-                    }
-                    v('preco').innerHTML = p.preco();
-                    if (p.tipo === 'sn') {
-                        var on = IN[p.campo].checked, sim = corpo.querySelector('[data-a="sim"]');
-                        sim.classList.toggle('on', on); sim.setAttribute('aria-pressed', on ? 'true' : 'false');
-                        return;
-                    }
-                    var q = M.val(IN[p.campo]), nota = '';
-                    v('qtd').textContent = q; v('un').textContent = q === 1 ? p.um : p.varios;
-                    corpo.querySelector('[data-a="menos"]').disabled = q <= 0;
-                    corpo.querySelectorAll('[data-a="chip"]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === q); });
-                    if (p.id === 'cartao' && e.site && gr) {
-                        if (!q) nota = 'Você tem direito a ' + gr + ' cartões grátis com o site';
-                        else if (q <= gr) nota = '<i class="ph-fill ph-gift" aria-hidden="true"></i> ' + (q === 1 ? 'Este cartão sai' : 'Estes cartões saem') + ' de graça com o seu site';
-                        else nota = '<i class="ph-fill ph-gift" aria-hidden="true"></i> ' + gr + ' grátis + ' + plural(q - gr, 'adicional', 'adicionais') + ' por ' + M.brl((q - gr) * P().cartao);
-                    } else if (q) nota = plural(q, p.um, p.varios) + ' por ' + M.brl(q * P()[p.campo]);
-                    v('nota').innerHTML = nota;
-                    v('prox').innerHTML = (q ? 'Continuar com ' + plural(q, p.um, p.varios) : 'Não quero, continuar') + ' <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>';
-                    v('prox').classList.toggle('wz-pri-leve', !q);
+                    var ps = passos(), p = ps[atual][0], t = total(), e = est(), gr = P().gratis, um = P().cartao;
+                    nav.innerHTML = ps.map(function (x, i) {
+                        return '<button type="button" data-a="' + (x[0] === 'resumo' && t ? 'resumo' : 'ir') + '" data-i="' + i + '"' + (i === atual ? ' aria-current="step"' : i < visto ? ' class="feito"' : '') + '>' + x[1] + '</button>';
+                    }).join('');
+                    // na primeira etapa, antes de escolher, o rodapé mostra o preço do site
+                    var mostra = t || (p === 'site' ? P().site : 0);
+                    host.querySelector('[data-v="total"]').textContent = M.brl(mostra);
+                    host.querySelector('[data-v="parc"]').textContent = mostra ? parc(mostra) : 'Nada escolhido ainda';
+                    pula.hidden = p !== 'site';
+                    var algo = p === 'cartao' ? e.c : p === 'extras' ? e.k || e.g : 1;
+                    ok.textContent = p === 'site' ? (e.site ? 'Continuar' : 'Quero o site') : p === 'resumo' ? (t ? 'Fazer meu pedido' : 'Começar') : algo ? 'Continuar' : 'Pular';
+                    ok.setAttribute('data-a', p === 'site' ? 'sim' : p === 'resumo' ? (t ? 'pedir' : 'reinicia') : 'prox');
+                    corpo.querySelectorAll('[data-q]').forEach(function (o) {
+                        var c = o.getAttribute('data-q'), q = M.val(IN[c]);
+                        o.textContent = q;
+                        corpo.querySelector('[data-a="menos"][data-c="' + c + '"]').disabled = q <= 0;
+                    });
+                    if (p === 'cartao') v('nota').textContent = e.site && gr
+                        ? (e.c > gr ? gr + ' de presente, ' + plural(e.c - gr, 'adicional', 'adicionais') + ' por ' + M.brl((e.c - gr) * um) : gr + ' de presente. Adicional, ' + M.brl(um))
+                        : M.brl(um) + ' cada';
+                    if (p === 'cartao') v('nota').textContent = v('nota').textContent.replace(/R\$ /g, 'R$\u00a0');
+                    pintaPalco();
                 }
-
                 function vai(i) {
-                    var ps = passos();
-                    i = Math.max(0, Math.min(ps.length - 1, i));
-                    dir = i >= atual ? 1 : -1; atual = i; render();
+                    atual = Math.max(0, Math.min(passos().length - 1, i)); giraCartoes(); render();
+                    var t = corpo.querySelector('.wz-tit'); if (t) t.focus({preventScroll: true});
                     var top = host.getBoundingClientRect().top;
-                    if (top < 40 || top > innerHeight * .45) window.scrollTo({top: scrollY + top - 80, behavior: reduz ? 'auto' : 'smooth'});
-                }
-                function presente(btn) {
-                    try { if (window.saturnoFesta) window.saturnoFesta(btn); } catch (err) {}
-                    // aviso discreto na parte de baixo da tela
-                    var velho = document.querySelector('.wz-toast'); if (velho) velho.remove();
-                    var t = document.createElement('div');
-                    t.className = 'wz-toast'; t.setAttribute('role', 'status');
-                    t.innerHTML = '<i class="ph-fill ph-gift" aria-hidden="true"></i><span><b>' +
-                        plural(P().gratis, 'cartão grátis', 'cartões grátis') + '</b> no seu plano</span>';
-                    document.body.appendChild(t);
-                    setTimeout(function () { t.remove(); }, 3000);
+                    if (top < -20 || top > innerHeight * .45) window.scrollTo({top: scrollY + top - 16, behavior: reduz ? 'auto' : 'smooth'});
                 }
 
+                host.addEventListener('input', function (ev) {
+                    if (ev.target.id !== 'wz-nome') return;
+                    nome = ev.target.value.replace(/\s+/g, ' ').trim();
+                    try { sessionStorage.setItem('saturno_nome', nome); } catch (err) {}
+                    pintaPalco();
+                });
+                host.addEventListener('keydown', function (ev) { if (ev.target.id === 'wz-nome' && ev.key === 'Enter') { ev.preventDefault(); ev.target.blur(); } });
                 host.addEventListener('click', function (ev) {
                     var b = ev.target.closest('[data-a]');
                     if (!b || !host.contains(b)) return;
-                    var a = b.getAttribute('data-a'), p = passos()[atual];
-                    if (a === 'volta') return vai(atual - 1);
+                    var a = b.getAttribute('data-a');
                     if (a === 'ir') return vai(+b.getAttribute('data-i'));
                     if (a === 'resumo') return vai(passos().length - 1);
                     if (a === 'reinicia') return vai(0);
-                    if (a === 'link') { var e0 = est(); try { sessionStorage.setItem('saturno_pedido', JSON.stringify({c: e0.c, g: e0.g, k: e0.k, crm: e0.crm, s: e0.site})); } catch (err) {} return; }
-                    if (a === 'pedir') { if (total()) $('sp-pedir').click(); return; }
-                    if (a === 'sim' || a === 'nao') {
-                        var quer = a === 'sim', antes = IN[p.campo].checked;
-                        IN[p.campo].checked = quer;
-                        if (p.campo === 'site' && antes !== quer) M.ajustaCartoes(IN.cartao, quer);
-                        M.atualiza(true);
-                        if (p.campo === 'site' && quer && !antes && P().gratis) {
-                            b.disabled = true; presente(b);
-                            return setTimeout(function () { vai(atual + 1); }, reduz ? 700 : 1800);
-                        }
-                        return setTimeout(function () { vai(atual + 1); }, 220);
-                    }
                     if (a === 'prox') return vai(atual + 1);
-                    var campo = b.getAttribute('data-c') || (p && p.campo);
-                    if (!campo || !IN[campo]) return;
-                    var inp = IN[campo];
-                    if (a === 'tog') { inp.checked = !inp.checked; M.atualiza(true); return; }
-                    if (a === 'mais') inp.value = M.val(inp) + 1;
-                    if (a === 'menos') inp.value = M.val(inp) - 1;
-                    if (a === 'chip') inp.value = +b.getAttribute('data-n');
+                    if (a === 'pedir') {
+                        var emp = $('orbEmpresa');
+                        if (emp && nome && !emp.value) emp.value = nome;
+                        if (total()) $('sp-pedir').click();
+                        return;
+                    }
+                    if (a === 'sim' || a === 'nao') {
+                        var quer = a === 'sim';
+                        if (IN.site.checked !== quer) { IN.site.checked = quer; M.ajustaCartoes(IN.cartao, quer); M.atualiza(true); }
+                        return vai(atual + 1);
+                    }
+                    var inp = IN[b.getAttribute('data-c')];
+                    if (!inp) return;
+                    inp.value = M.val(inp) + (a === 'mais' ? 1 : -1);
                     inp.value = M.val(inp);
                     M.atualiza(true);
-                    var num = b.getAttribute('data-c') ? corpo.querySelector('[data-q="' + campo + '"]') : v('qtd');
-                    if (num && !reduz) { num.classList.remove('pulo'); void num.offsetWidth; num.classList.add('pulo'); }
                 });
                 // voltou da página do CRM com um pedido salvo: já mostra o resumo
                 if (total()) atual = passos().length - 1;
                 render();
-
-                // "Monte Seu Plano" mais abaixo: um botão que leva ao configurador do topo, mostrando o plano em andamento
-                var ir = document.querySelector('[data-wz-ir]');
-                function pintaIr() {
-                    if (!ir) return;
-                    var t = total(), e = est();
-                    ir.querySelector('[data-ir-tx]').textContent = t ? 'Seu plano: ' + M.resumo(e.c, e.g, e.crm, e.site, e.k) + ' · ' + M.brl(t) : 'Três escolhas rápidas, com ajuda em cada uma. Leva menos de um minuto.';
-                    ir.querySelector('[data-ir-btn]').textContent = t ? 'Continuar meu plano' : 'Montar meu plano';
-                }
-                if (ir) ir.querySelector('[data-ir-btn]').addEventListener('click', function (ev) {
-                    ev.preventDefault();
-                    var top = host.getBoundingClientRect().top + scrollY - 80;
-                    window.scrollTo({top: top, behavior: reduz ? 'auto' : 'smooth'});
-                });
-                pintaIr();
-                document.addEventListener('saturno-plano', function () { var p = passos()[atual]; if (p && p.tipo === 'resumo') render(); else atualiza(); pintaIr(); });
-                document.addEventListener('saturno-cfg', function () { render(); pintaIr(); });
+                document.addEventListener('saturno-plano', function () { if (passos()[atual][0] === 'resumo') render(); else atualiza(); });
+                document.addEventListener('saturno-cfg', render);
             })();
 
             })();
