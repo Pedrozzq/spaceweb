@@ -65,6 +65,7 @@
 .wz-nav button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--fio);transition:background .3s,height .3s}
 .wz-nav button.feito::after{background:rgba(255,255,255,.5)}
 .wz-nav button[aria-current]{color:#fff}.wz-nav button[aria-current]::after{height:2px;background:#fff}
+.wz-nav button.cheia::after,.wz-nav button.cheia[aria-current]::after{height:2px;background:#30d158}
 @media (hover:hover){.wz-nav button:hover{color:#fff}}
 
 /* ---------- ficha ---------- */

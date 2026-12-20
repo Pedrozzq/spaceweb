@@ -920,8 +920,10 @@
                 }
                 function atualiza() {
                     var ps = passos(), p = ps[atual][0], t = total(), e = est(), gr = P().gratis, um = P().cartao;
+                    var cheia = {site: e.site, cartao: e.c > 0, extras: e.k + e.g > 0};   // etapa com algo escolhido: barrinha verde
                     nav.innerHTML = ps.map(function (x, i) {
-                        return '<button type="button" data-a="' + (x[0] === 'resumo' && t ? 'resumo' : 'ir') + '" data-i="' + i + '"' + (i === atual ? ' aria-current="step"' : i < visto ? ' class="feito"' : '') + '>' + x[1] + '</button>';
+                        return '<button type="button" data-a="' + (x[0] === 'resumo' && t ? 'resumo' : 'ir') + '" data-i="' + i + '"' + (i === atual ? ' aria-current="step"' : '') +
+                            ' class="' + (i < visto ? 'feito ' : '') + (cheia[x[0]] ? 'cheia' : '') + '"' + (cheia[x[0]] ? ' aria-label="' + x[1] + ', escolhido"' : '') + '>' + x[1] + '</button>';
                     }).join('');
                     // na primeira etapa, antes de escolher, o rodapé mostra o preço do site
                     var mostra = t || (p === 'site' ? P().site : 0);
