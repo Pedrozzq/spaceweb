@@ -1462,8 +1462,8 @@
             opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
         .plm-ov.on { opacity: 1; visibility: visible; }
         /* popup aberto: pausa as animações da página por trás (só o popup continua animando) */
-        body.popup-aberto > :not(.plm-ov):not(.orb-ov), body.popup-aberto > :not(.plm-ov):not(.orb-ov) *,
-        body.popup-aberto > :not(.plm-ov):not(.orb-ov) *::before, body.popup-aberto > :not(.plm-ov):not(.orb-ov) *::after { animation-play-state: paused !important; }
+        body.popup-aberto > :not(.plm-ov):not(.orb-ov):not(.wz-pop), body.popup-aberto > :not(.plm-ov):not(.orb-ov):not(.wz-pop) *,
+        body.popup-aberto > :not(.plm-ov):not(.orb-ov):not(.wz-pop) *::before, body.popup-aberto > :not(.plm-ov):not(.orb-ov):not(.wz-pop) *::after { animation-play-state: paused !important; }
         /* hiperespaço: raios saindo do centro por um instante */
         .plm-ov::before { content: ""; position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; pointer-events: none; opacity: 0;
             background: repeating-conic-gradient(from 0deg, transparent 0deg 2.6deg, rgba(255,240,200,.55) 2.6deg 2.8deg, transparent 2.8deg 6.1deg, rgba(255,255,255,.35) 6.1deg 6.25deg, transparent 6.25deg 9deg);

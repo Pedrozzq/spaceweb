@@ -61,7 +61,10 @@
                 {campos: ENTREGA, tit: 'Onde vamos entregar?', rot: 'Entrega'}
             ];
             var editaEnd = false;
-            function passos() { return celular() ? PASSOS_CEL : PASSOS_PC; }
+            // nome da empresa já digitado na prévia do cartão ("Monte seu plano"): não pergunta de novo
+            var empPronta = false, SEM_EMP_CEL = PASSOS_CEL.filter(function (p) { return p.campos[0] !== 'Emp'; });
+            var SEM_EMP_PC = [{campos: ['Nome', 'Email', 'Fone'], tit: PASSOS_PC[0].tit, rot: PASSOS_PC[0].rot}, PASSOS_PC[1]];
+            function passos() { return celular() ? (empPronta ? SEM_EMP_CEL : PASSOS_CEL) : (empPronta ? SEM_EMP_PC : PASSOS_PC); }
             function entrada(k) { return k === 'Emp' ? empresa : ent(k); }
             function caixa(k) { return ent('Campo' + k); }
             function valido(k) {
@@ -199,6 +202,9 @@
                 plano = p; pedidoPersonalizado = !!personalizado; valorPedido = valor || 0; itensPedido = itens || null;
                 dadosProntos = !!(cliente && cliente.nome && cliente.empresa);
                 if (dadosProntos) { nome.value = cliente.nome; empresa.value = cliente.empresa; }
+                var empCartao = !dadosProntos && itensPedido && window.saturnoPlano ? window.saturnoPlano.empresa() : '';
+                empPronta = empCartao.length >= 2;
+                if (empPronta) empresa.value = empCartao;
                 avisa('');
                 poeModo(itensPedido ? 'pagar' : 'zap');
                 clearTimeout(tFecha); ov.classList.remove('fechando', 'on'); void ov.offsetWidth;   // reinicia a animação
@@ -326,6 +332,7 @@
                 guardaPg(null); paraEspera();
                 if (!g || !g.itens) return fechar();
                 plano = g.plano || plano; valorPedido = g.valor || 0; itensPedido = g.itens;
+                empPronta = false;   // aqui a pessoa quer corrigir os dados: mostra todos
                 avisa(''); poeModo('pagar'); etapaPagamento = 1; pintaEtapa(); focaEtapa();
             });
             // celular, mesma aba: o pedido está salvo; ao tocar em "Continuar", segue para o Mercado Pago sem perder a guarda
@@ -377,6 +384,7 @@
                     } else if (err && err.name === 'AbortError') txt = 'O pagamento demorou para responder. Confira a internet e toque de novo: seus dados continuam aqui.';
                     else if (navigator.onLine === false) txt = 'Você está sem internet. Reconecte e toque de novo: seus dados continuam aqui.';
                     else txt = 'Não conseguimos abrir o pagamento agora. Seus dados continuam aqui: toque de novo.';
+                    if (alvoK === 'Emp') empPronta = false;
                     poeModo('pagar');
                     var ps = passos(), idx = ps.length;
                     if (alvoK) for (var i = 0; i < ps.length; i++) if (ps[i].campos.indexOf(alvoK) >= 0) { idx = i + 1; break; }

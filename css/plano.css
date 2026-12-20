@@ -1,7 +1,7 @@
 /* ===== Monte seu plano =====
    Palco de estúdio com as peças reais + ficha de escolhas. Só preto, branco e cinza: a cor vem dos produtos.
    O montador antigo (#sp-cfg) fica escondido logo depois e guarda os valores. */
-.wz + .sp-cfg{display:none !important}
+#sp-cfg{display:none !important}
 /* CRM retirado das opções do plano */
 .sp-cfg .sp-row:has([data-item="crm"]),.sp-cfg .sp-oque{display:none !important}
 
@@ -43,8 +43,8 @@
 
 /* onde cada peça fica em cada etapa */
 .wz-k{transform:translateY(calc(var(--u)*90)) rotate(-7deg)}
-.wz-chav{transform:translate(calc(var(--u)*-85),0) rotate(-14deg)}
-.wz-tag{transform:translate(calc(var(--u)*85),0) rotate(10deg)}
+.wz-chav{transform:translate(calc(-50cqw - var(--u)*45),0) rotate(-14deg)}
+.wz-tag{transform:translate(calc(50cqw + var(--u)*45),0) rotate(10deg)}
 [data-p=site] .wz-fone{transform:translateY(calc(var(--u)*56 - 50cqh))}
 [data-p=cartao] .wz-fone{transform:translate(0,calc(var(--u)*-8)) scale(.82);opacity:.28}
 [data-p=cartao] .wz-k.on{transform:translate(calc(var(--k)*var(--u)*3.2 - var(--u)*4),calc(var(--u)*6 - var(--k)*var(--u)*6.4)) rotate(-7deg) scale(calc(1 - var(--k)*.045))}
@@ -122,6 +122,52 @@ a.wz-link{display:inline-flex;align-items:center}
 @media (max-width:420px){.wz-rod{gap:10px}.wz-rod small{font-size:11.5px;letter-spacing:-.015em;white-space:nowrap}.wz .wz-ok{min-width:128px;padding:0 15px;font-size:15px}}
 @media (max-width:350px){.wz-rod small{white-space:normal}.wz .wz-ok{min-width:0}}
 
+/* botão principal: brilho que respira, chamando para o próximo passo */
+.wz .wz-ok{animation:wzPulsa 1.9s ease-out infinite}
+@keyframes wzPulsa{0%{box-shadow:0 0 0 0 rgba(244,244,242,.5)}70%,100%{box-shadow:0 0 0 13px rgba(244,244,242,0)}}
+.wz .wz-ok:is(:hover,:active,:focus-visible){animation-play-state:paused}
+
+/* ---------- celular: vitrine na página ---------- */
+.wz-entrada{display:none}
+.wz-cel :is(.wz-nav,.wz-corpo,.wz-rodape){display:none}
+.wz-cel .wz-palco{height:clamp(280px,46svh,400px);cursor:pointer}
+.wz-cel .wz-entrada{display:block;padding:18px 18px 22px}
+.wz-entrada p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--tx2);text-wrap:pretty}
+.wz-entrada .wz-ok{display:block;width:100%}
+
+/* ---------- celular: pop-up ---------- */
+html.wz-trava,html.wz-trava body{overflow:hidden}
+.wz-pop{position:fixed;top:calc(var(--topo,0px) + 10px);right:0;bottom:auto;left:0;width:100%;max-width:none;height:calc(var(--vh,100dvh) - 10px);max-height:none;margin:0;padding:0;border:0;
+  overflow:hidden;border-radius:24px 24px 0 0;background:#0c0c0d;color:#f4f4f2;font-family:"Plus Jakarta Sans",sans-serif;overscroll-behavior:contain}
+.wz-pop[open]{animation:wzSobe .5s cubic-bezier(.22,.8,.24,1)}
+@keyframes wzSobe{from{transform:translateY(100%)}}
+.wz-pop::backdrop{background:rgba(0,0,0,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wz-pop .wz{height:100%}
+.wz-pop .wz-card{display:flex;flex-direction:column;height:100%;border-radius:0}
+.wz-pop .wz-palco{flex:none;height:clamp(176px,34%,330px)}
+.wz-pop :is(.wz-nav,.wz-rodape){flex:none}
+.wz-pop .wz-corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wz-pop .wz-rodape{position:relative}
+.wz-pop-x,.wz-pop-tour{position:absolute;top:12px;z-index:30;height:44px;border:0;border-radius:22px;background:rgba(12,12,13,.62);color:#fff;font:500 13.5px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wz-pop-x,.wz-pop-tour{width:44px;padding:0;display:grid;place-items:center;font-size:18px}
+.wz-pop-x{right:12px}.wz-pop-tour{left:12px}
+.wz-pop.teclado .wz-palco{height:150px}
+.wz-pop.teclado :is(.wz-nav,.wz-rodape,.wz-tit,.wz-sub){display:none}
+
+/* tour */
+.wz-tour{position:absolute;inset:0;z-index:40;overflow:hidden}
+.wz-foco{position:absolute;left:6px;right:6px;border-radius:18px;box-shadow:0 0 0 200vmax rgba(0,0,0,.76),inset 0 0 0 1.5px rgba(255,255,255,.75);transition:top .45s cubic-bezier(.22,.8,.24,1),height .45s cubic-bezier(.22,.8,.24,1)}
+.wz-balao{position:absolute;left:16px;right:16px;padding:18px 18px 14px;border-radius:18px;background:#f4f4f2;color:#0c0c0d;transition:top .45s cubic-bezier(.22,.8,.24,1)}
+.wz-balao small{font-size:13px;color:#66666a}
+.wz-balao b{display:block;margin-top:4px;font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.15;outline:none}
+.wz-balao p{margin:6px 0 0;font-size:15px;line-height:1.45;color:#3d3d40;text-wrap:pretty}
+.wz-balao div{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px}
+.wz-balao button{min-height:46px;padding:0 20px;border:0;border-radius:12px;font:600 15px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;touch-action:manipulation}
+.wz-balao [data-t=prox]{background:#0c0c0d;color:#fff}
+.wz-balao [data-t=pular]{margin-right:auto;padding:0 6px 0 0;background:none;color:#66666a;font-weight:500}
+.wz-balao [hidden]{display:none}
+.wz-balao button:focus-visible{outline:2px solid #0c0c0d;outline-offset:2px}
+
 /* computador: palco à esquerda, ficha à direita, mais largo que a coluna do site */
 @media (min-width:900px){
   .plm-inline #escolher-plano-panel{--w:min(1080px,calc(100vw - 64px));width:var(--w);max-width:none;margin-left:calc(50% - var(--w)/2)}
@@ -136,7 +182,7 @@ a.wz-link{display:inline-flex;align-items:center}
   .wz-rod strong{font-size:27px}.wz-rod small{font-size:13px}
   .wz-legenda{left:28px;bottom:24px;font-size:13.5px}
 }
-@media (prefers-reduced-motion:reduce){.wz-passo{animation:none}.wz-cena > *{transition:opacity .3s}}
+@media (prefers-reduced-motion:reduce){.wz-passo{animation:none}.wz-cena > *{transition:opacity .3s}.wz-pop[open]{animation:none}.wz-foco,.wz-balao{transition:none}}
 
 /* ---------- a mesma compra em lista, mais abaixo na página ---------- */
 #monte-plano > header{margin-bottom:28px}

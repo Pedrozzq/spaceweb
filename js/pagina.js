@@ -813,7 +813,7 @@
                 function idxDe(id) { var ps = passos(); for (var k = 0; k < ps.length; k++) if (ps[k][0] === id) return k; return 0; }
 
                 var nome = '';
-                try { nome = sessionStorage.getItem('saturno_nome') || ''; } catch (err) {}
+                try { nome = sessionStorage.getItem('saturno_empresa_cartao') || ''; } catch (err) {}
                 var atual = 0, visto = 0;
                 var NFC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 8.5a7 7 0 0 1 0 7M10 6a11 11 0 0 1 0 12M14 3.5a15.5 15.5 0 0 1 0 17"/></svg>';
 
@@ -946,6 +946,7 @@
                 function vai(i) {
                     atual = Math.max(0, Math.min(passos().length - 1, i)); giraCartoes(); render();
                     var t = corpo.querySelector('.wz-tit'); if (t) t.focus({preventScroll: true});
+                    if (host.closest('.wz-pop')) { corpo.scrollTop = 0; return; }   // no pop-up do celular só a ficha rola
                     var top = host.getBoundingClientRect().top;
                     if (top < -20 || top > innerHeight * .45) window.scrollTo({top: scrollY + top - 16, behavior: reduz ? 'auto' : 'smooth'});
                 }
@@ -953,7 +954,7 @@
                 host.addEventListener('input', function (ev) {
                     if (ev.target.id !== 'wz-nome') return;
                     nome = ev.target.value.replace(/\s+/g, ' ').trim();
-                    try { sessionStorage.setItem('saturno_nome', nome); } catch (err) {}
+                    try { sessionStorage.setItem('saturno_empresa_cartao', nome); } catch (err) {}
                     pintaPalco();
                 });
                 host.addEventListener('keydown', function (ev) { if (ev.target.id === 'wz-nome' && ev.key === 'Enter') { ev.preventDefault(); ev.target.blur(); } });
@@ -966,8 +967,7 @@
                     if (a === 'reinicia') return vai(0);
                     if (a === 'prox') return vai(atual + 1);
                     if (a === 'pedir') {
-                        var emp = $('orbEmpresa');
-                        if (emp && nome && !emp.value) emp.value = nome;
+                        document.dispatchEvent(new Event('saturno-plano-pedir'));
                         if (total()) $('sp-pedir').click();
                         return;
                     }
@@ -987,6 +987,20 @@
                 render();
                 document.addEventListener('saturno-plano', function () { if (passos()[atual][0] === 'resumo') render(); else atualiza(); });
                 document.addEventListener('saturno-cfg', render);
+                // usado pelo pop-up e pelo tour do celular (js/plano-popup.js)
+                window.saturnoPlano = {
+                    resumo: function () { var e = est(), t = total(); return t ? M.resumo(e.c, e.g, e.crm, e.site, e.k) + '. ' + M.brl(t) : ''; },
+                    empresa: function () { return nome; },   // o checkout usa e não pergunta de novo
+                    etapa: function (i) { atual = i; giraCartoes(); render(); },
+                    fim: function () { atual = passos().length - 1; giraCartoes(); render(); },
+                    demo: function (on) {
+                        if (!on) return pintaPalco();
+                        cena.setAttribute('data-p', 'resumo'); cena.classList.remove('sem-site');
+                        cartoes.forEach(function (c, i) { c.classList.toggle('on', i < 2); });
+                        cena.querySelector('.wz-chav').classList.add('on'); cena.querySelector('.wz-tag').classList.add('on');
+                        legenda.textContent = '';
+                    }
+                };
             })();
 
             })();
