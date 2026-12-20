@@ -797,7 +797,7 @@
 
                 // trabalhos reais da Saturno
                 var SITES = [['img/mockup-terapya.webp', 'Terapya Bar'], ['img/mockup-por-elas.webp', 'PorElas Sem Glúten'], ['img/mockup-botanico.webp', 'Botânico'],
-                    ['img/mockup-venus.webp', 'Vênus Distribuidora'], ['img/mockup-jolly.webp', 'The Jolly Washer']];
+                    ['img/mockup-venus.webp', 'Vênus Distribuidora'], ['img/mockup-prime-perfumes.webp', 'Prime Perfumes']];
                 var CARTOES = [['img/wz/cartao-terapya.webp', 'Terapya Bar'], ['img/wz/cartao-prime.webp', 'Prime Perfumes'], ['img/wz/cartao-zoo.webp', 'Zoo Tabacaria'],
                     ['img/wz/cartao-carol.webp', 'Carol Faria'], ['img/wz/cartao-forma.webp', 'Forma Máxima']];
                 var EXTRAS = [
@@ -927,6 +927,7 @@
                     var mostra = t || (p === 'site' ? P().site : 0);
                     host.querySelector('[data-v="total"]').textContent = M.brl(mostra);
                     host.querySelector('[data-v="parc"]').textContent = mostra ? parc(mostra) : 'Nada escolhido ainda';
+                    host.querySelector('[data-v="parc"]').classList.toggle('wz-parc', !!mostra);
                     pula.hidden = p !== 'site';
                     var algo = p === 'cartao' ? e.c : p === 'extras' ? e.k || e.g : 1;
                     ok.textContent = p === 'site' ? (e.site ? 'Continuar' : 'Quero o site') : p === 'resumo' ? (t ? 'Fazer meu pedido' : 'Começar') : algo ? 'Continuar' : 'Pular';
