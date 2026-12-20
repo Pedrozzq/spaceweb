@@ -939,10 +939,10 @@
                         o.textContent = q;
                         corpo.querySelector('[data-a="menos"][data-c="' + c + '"]').disabled = q <= 0;
                     });
-                    if (p === 'cartao') v('nota').textContent = e.site && gr
-                        ? (e.c > gr ? gr + ' de presente, ' + plural(e.c - gr, 'adicional', 'adicionais') + ' por ' + M.brl((e.c - gr) * um) : gr + ' de presente. Adicional, ' + M.brl(um))
-                        : M.brl(um) + ' cada';
-                    if (p === 'cartao') v('nota').textContent = v('nota').textContent.replace(/R\$ /g, 'R$\u00a0');
+                    if (p === 'cartao') v('nota').innerHTML = (e.site && gr
+                        ? '<span class="wz-presente"><span aria-hidden="true">🎁</span> ' + gr + ' de presente</span>' +
+                            (e.c > gr ? plural(e.c - gr, 'adicional', 'adicionais') + ' por ' + M.brl((e.c - gr) * um) : 'Adicional, ' + M.brl(um))
+                        : M.brl(um) + ' cada').replace(/R\$ /g, 'R$\u00a0');
                     pintaPalco();
                 }
                 function vai(i) {
